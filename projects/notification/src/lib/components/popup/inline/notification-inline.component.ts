@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, effect, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -15,7 +15,6 @@ import { ErrorBoxModal } from '../../error-box/error-box.component';
   selector: 'ta-notification-inline',
   templateUrl: './notification-inline.component.html',
   styleUrl: './notification-inline.component.scss',
-  standalone: true,
   imports: [ErrorBoxModal, FontIconComponent, LinkComponent, NgClass, TranslateModule],
 })
 export class NotificationInlineComponent extends TaBaseComponent {
@@ -27,32 +26,19 @@ export class NotificationInlineComponent extends TaBaseComponent {
 
   askClose = output<void>();
 
-  public showMessage = false;
+  public readonly showMessage = computed(() => !!this.messageInput());
 
   public errorModal = new ModalState<null, null>();
 
-  get message(): string {
-    return this.messageInput();
-  }
-  get isError(): boolean {
-    return this.code() === ENotificationCode.error;
-  }
-  get isWarning(): boolean {
-    return this.code() === ENotificationCode.warning;
-  }
-  get isInformation(): boolean {
-    return this.code() === ENotificationCode.information;
-  }
-  get isSuccess(): boolean {
-    return this.code() === ENotificationCode.success;
-  }
+  readonly message = computed<string>(() => this.messageInput());
+  readonly isError = computed<boolean>(() => this.code() === ENotificationCode.error);
+  readonly isWarning = computed<boolean>(() => this.code() === ENotificationCode.warning);
+  readonly isInformation = computed<boolean>(() => this.code() === ENotificationCode.information);
+  readonly isSuccess = computed<boolean>(() => this.code() === ENotificationCode.success);
 
   constructor() {
     super();
     TaTranslationNotification.getInstance();
-    effect(() => {
-      this.showMessage = !!this.messageInput();
-    });
   }
 
   public close = () => {
@@ -60,26 +46,26 @@ export class NotificationInlineComponent extends TaBaseComponent {
   };
 
   public getIcon(): string {
-    if (this.isError) {
+    if (this.isError()) {
       return 'close-tool';
     }
-    if (this.isWarning) {
+    if (this.isWarning()) {
       return 'warning';
     }
-    if (this.isSuccess) {
+    if (this.isSuccess()) {
       return 'checked';
     }
     return 'help';
   }
 
   public getTypeClass(): string {
-    if (this.isError) {
+    if (this.isError()) {
       return 'danger';
-    } else if (this.isWarning) {
+    } else if (this.isWarning()) {
       return 'warning';
-    } else if (this.isInformation) {
+    } else if (this.isInformation()) {
       return 'info';
-    } else if (this.isSuccess) {
+    } else if (this.isSuccess()) {
       return 'success';
     } else {
       return '';
@@ -87,10 +73,10 @@ export class NotificationInlineComponent extends TaBaseComponent {
   }
 
   public getTypeKey(): string {
-    if (this.isError) return 'error';
-    if (this.isWarning) return 'warning';
-    if (this.isInformation) return 'info';
-    if (this.isSuccess) return 'success';
+    if (this.isError()) return 'error';
+    if (this.isWarning()) return 'warning';
+    if (this.isInformation()) return 'info';
+    if (this.isSuccess()) return 'success';
     return '';
   }
 

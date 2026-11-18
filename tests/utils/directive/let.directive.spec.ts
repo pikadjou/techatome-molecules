@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LetDirective } from '@lib/utils/directive/let.directive';
 
 @Component({
-  standalone: true,
   imports: [LetDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-container *ngLet="value() as val">
       <span class="output">{{ val }}</span>

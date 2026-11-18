@@ -1,4 +1,4 @@
-@if (this.content$ | async; as content) {
+@if (this.content$() | async; as content) {
 <ta-loader [isLoading]="this.requestState.isLoading()">
   <ta-error
     [message]="this.requestState.getErrorMessage()"

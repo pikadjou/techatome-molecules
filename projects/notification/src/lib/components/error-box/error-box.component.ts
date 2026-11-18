@@ -12,7 +12,6 @@ import { LAZY_SERVICE_TOKEN } from '../../services/notification.service';
   selector: 'ta-error-box',
   templateUrl: './error-box.component.html',
   styleUrl: './error-box.component.scss',
-  standalone: true,
   imports: [ButtonComponent, ExpandableTextComponent, JsonPipe, TaModalComponent, TextComponent, TitleComponent],
 })
 /** Liste des erreurs serveur ; sans entrée ni résultat. */

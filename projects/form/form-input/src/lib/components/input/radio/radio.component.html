@@ -1,14 +1,14 @@
 <div class="radio-label">
-  <ta-form-label [input]="this.input"></ta-form-label>
+  <ta-form-label [input]="this.input()"></ta-form-label>
 </div>
 
 <div class="radio-container">
-  @for (option of this.input.options | async; track option.id) {
+  @for (option of this.input().options | async; track option.id) {
   <div
     class="radio-element"
     [ngClass]="{
-        validated: this.input.value === option.id,
-        disabled: this.input.disabled,
+        validated: this.input().value === option.id,
+        disabled: this.input().disabled,
       }"
     (click)="this.onOptionClicked(option.id)"
   >

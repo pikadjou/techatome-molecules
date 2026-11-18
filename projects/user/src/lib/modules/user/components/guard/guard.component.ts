@@ -15,7 +15,6 @@ import { Level, TaPermissionsService } from '../../services/permissions.service'
   selector: 'ta-guard',
   templateUrl: './guard.component.html',
   styleUrl: './guard.component.scss',
-  standalone: true,
   imports: [AsyncPipe, FontIconComponent, ButtonComponent, TranslatePipe],
 })
 export class GuardComponent extends TaAbstractComponent {

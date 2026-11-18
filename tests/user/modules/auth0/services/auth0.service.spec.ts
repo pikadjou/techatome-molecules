@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 
 import { AuthClientConfig, AuthService } from '@auth0/auth0-angular';
@@ -27,7 +27,7 @@ describe('TaAuth0Service.logout', () => {
     });
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         TaAuth0Service,
         { provide: AuthService, useValue: auth },
         { provide: AuthClientConfig, useValue: { get: () => ({}) } },

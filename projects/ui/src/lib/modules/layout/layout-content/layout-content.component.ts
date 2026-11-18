@@ -1,9 +1,9 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
 @Component({
-  selector: "ta-layout-content",
-  templateUrl: "./layout-content.component.html",
-  styleUrl: "./layout-content.component.scss",
+  selector: 'ta-layout-content',
+  templateUrl: './layout-content.component.html',
+  styleUrl: './layout-content.component.scss',
   standalone: true,
 })
 export class LayoutContentComponent {

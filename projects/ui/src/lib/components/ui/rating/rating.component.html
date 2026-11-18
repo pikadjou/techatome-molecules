@@ -23,7 +23,7 @@
 } @else if (this.value() || !this.readonly()) {
   <div class="align-center g-space-sm" [class]="this.containerClass()">
     <div class="ta-rating-container" (mouseleave)="this.onMouseLeave()" [ngStyle]="{ cursor: this.getCursorStyle() }">
-      @for (star of this.stars; track star) {
+      @for (star of this.stars(); track star) {
         <div
           class="ta-rating-star"
           [ngClass]="{ 'ta-rating-star--readonly': this.readonly() }"

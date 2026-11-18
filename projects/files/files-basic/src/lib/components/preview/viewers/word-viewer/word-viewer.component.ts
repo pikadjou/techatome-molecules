@@ -11,7 +11,6 @@ import { PreviewDocumentDto } from '../../type';
   selector: 'ta-word-viewer',
   templateUrl: './word-viewer.component.html',
   styleUrl: './word-viewer.component.scss',
-  standalone: true,
   imports: [NgxDocViewerModule, LoaderComponent],
 })
 export class WordViewerComponent extends TaAbstractComponent {

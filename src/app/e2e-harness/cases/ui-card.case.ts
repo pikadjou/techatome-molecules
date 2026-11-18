@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   CardComponent,
@@ -10,16 +10,15 @@ import {
   CardTagComponent,
   CardTitleComponent,
   DashboardCardComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « card » @ta/ui — carte composée + dashboard-card.
  * Route: /e2e-harness/ui-card
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-card",
+  selector: 'app-case-ui-card',
   imports: [
     CardComponent,
     CardContentComponent,

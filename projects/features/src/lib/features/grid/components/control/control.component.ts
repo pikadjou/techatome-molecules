@@ -19,7 +19,6 @@ import { TaGridFormComponent } from '../form/form.component';
   selector: 'ta-grid-filters-panel',
   templateUrl: './filters-panel.component.html',
   styleUrl: './filters-panel.component.scss',
-  standalone: true,
   imports: [TaGridFormComponent, ButtonComponent, LayoutFullPanelComponent, TranslatePipe, PluralTranslatePipe],
 })
 export class TaGridFiltersPanelComponent extends TaAbstractGridComponent<unknown> {
@@ -39,8 +38,14 @@ export class TaGridFiltersPanelComponent extends TaAbstractGridComponent<unknown
   selector: 'ta-grid-control',
   templateUrl: './control.component.html',
   styleUrl: './control.component.scss',
-  standalone: true,
-  imports: [AsyncPipe, FontIconComponent, ButtonComponent, TaOverlayPanelComponent, TaGridFiltersPanelComponent, TranslatePipe],
+  imports: [
+    AsyncPipe,
+    FontIconComponent,
+    ButtonComponent,
+    TaOverlayPanelComponent,
+    TaGridFiltersPanelComponent,
+    TranslatePipe,
+  ],
 })
 export class TaGridControlComponent extends TaAbstractGridComponent<any> implements OnInit {
   show = input<{
@@ -95,7 +100,7 @@ export class TaGridControlComponent extends TaAbstractGridComponent<any> impleme
 
   public activeSortLabel(): string | null {
     const key = this.activeSort();
-    return key ? this.grid()?.cols[key]?.inputLabel() ?? key : null;
+    return key ? (this.grid()?.cols[key]?.inputLabel() ?? key) : null;
   }
 
   public activeGroup(): string | null {
@@ -104,7 +109,7 @@ export class TaGridControlComponent extends TaAbstractGridComponent<any> impleme
 
   public activeGroupLabel(): string | null {
     const key = this.activeGroup();
-    return key ? this.grid()?.cols[key]?.inputLabel() ?? key : null;
+    return key ? (this.grid()?.cols[key]?.inputLabel() ?? key) : null;
   }
 
   public hasPresets(): boolean {

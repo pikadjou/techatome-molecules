@@ -1,16 +1,15 @@
-import { AsyncPipe } from "@angular/common";
-import { Component, input } from "@angular/core";
+import { AsyncPipe } from '@angular/common';
+import { Component, input } from '@angular/core';
 
-import { Observable } from "rxjs";
+import { Observable } from 'rxjs';
 
-import { UserLogoData } from "../user-logo/user-logo.component";
-import { UserLogoComponent } from "../user-logo/user-logo.component";
+import { UserLogoData } from '../user-logo/user-logo.component';
+import { UserLogoComponent } from '../user-logo/user-logo.component';
 
 @Component({
-  selector: "ta-users-list",
-  templateUrl: "./users-list.component.html",
-  styleUrl: "./users-list.component.scss",
-  standalone: true,
+  selector: 'ta-users-list',
+  templateUrl: './users-list.component.html',
+  styleUrl: './users-list.component.scss',
   imports: [AsyncPipe, UserLogoComponent],
 })
 export class UsersListComponent {

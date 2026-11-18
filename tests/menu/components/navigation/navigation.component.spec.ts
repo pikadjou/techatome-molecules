@@ -1,6 +1,6 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
@@ -16,8 +16,8 @@ import { MenuIcon } from '@lib/menu/models/menu/item/icon';
 import { Menu } from '@lib/menu/models/menu/menu';
 
 @Component({
-  standalone: true,
   imports: [NavigationComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<ta-menu-navigation
     [menu]="menu"
     [container]="container"
@@ -69,7 +69,7 @@ describe('NavigationComponent', () => {
         TestHostComponent,
       ],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: Apollo, useValue: {} },
         {

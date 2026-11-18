@@ -1,15 +1,14 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 
-import { FileEditComponent } from "@ta/files-basic";
-import { ButtonComponent } from "@ta/ui";
+import { FileEditComponent } from '@ta/files-basic';
+import { ButtonComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-files-edit-default",
+  selector: 'app-ex-ta-files-edit-default',
   imports: [ButtonComponent, FileEditComponent],
   template: `
     <div class="flex-column g-space-sm">
@@ -31,7 +30,7 @@ import { ComponentDemo } from "../../demo.types";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaFilesEditDefaultExample {
-  imagePath = "/assets/partners/logo/logo.png";
+  imagePath = '/assets/partners/logo/logo.png';
 
   // `ta-files-edit` n'a pas de bouton de validation propre à ce périmètre :
   // c'est le parent qui pousse dans `saveImage$` pour déclencher `onSaveClick()`.
@@ -58,15 +57,15 @@ export class TaFilesEditDefaultExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-files-edit",
-  group: "Fichiers",
+  id: 'ta-files-edit',
+  group: 'Fichiers',
   summary: "Éditeur d'image (tui-image-editor intégré) : dessin, formes, texte, undo/redo, puis export en `Blob`.",
   examples: [
     {
-      title: "Retouche et export",
-      layout: "stack",
+      title: 'Retouche et export',
+      layout: 'stack',
       description:
-        "`saveImage$`, un `Observable<null>` fourni par le parent (ici déclenché par le bouton au-dessus), fait appeler `onSaveClick()` ; `savedImage` émet ensuite le `Blob` obtenu via `tuiImageEditor.toDataURL()`.",
+        '`saveImage$`, un `Observable<null>` fourni par le parent (ici déclenché par le bouton au-dessus), fait appeler `onSaveClick()` ; `savedImage` émet ensuite le `Blob` obtenu via `tuiImageEditor.toDataURL()`.',
       component: TaFilesEditDefaultExample,
     },
   ],

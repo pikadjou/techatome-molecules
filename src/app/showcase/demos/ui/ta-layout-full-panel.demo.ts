@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
-import { ButtonComponent, LayoutFullPanelComponent, TextComponent, TitleComponent } from "@ta/ui";
+import { ButtonComponent, LayoutFullPanelComponent, TextComponent, TitleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-layout-full-panel-working",
+  selector: 'app-ex-ta-layout-full-panel-working',
   imports: [LayoutFullPanelComponent, TitleComponent, TextComponent, ButtonComponent],
   template: `
     <ta-button type="secondary" (action)="this.isOpen.set(true)">Ouvrir le panneau</ta-button>
@@ -36,19 +35,20 @@ export class TaLayoutFullPanelWorkingExample {
   readonly lastAction = signal<string | null>(null);
 
   confirm(): void {
-    this.lastAction.set("Commande confirmée.");
+    this.lastAction.set('Commande confirmée.');
     this.isOpen.set(false);
   }
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-layout-full-panel",
-  group: "Mise en page",
-  summary: "Panneau plein hauteur en overlay fixe depuis la droite, avec fond semi-transparent, en-tête titré et pieds de panneau projetés.",
+  id: 'ta-layout-full-panel',
+  group: 'Mise en page',
+  summary:
+    'Panneau plein hauteur en overlay fixe depuis la droite, avec fond semi-transparent, en-tête titré et pieds de panneau projetés.',
   examples: [
     {
-      title: "Ouverture, fermeture, contenu et pied projetés",
-      layout: "stack",
+      title: 'Ouverture, fermeture, contenu et pied projetés',
+      layout: 'stack',
       description:
         "`ta-layout-full-panel` n'a pas d'état ouvert/fermé propre : dès qu'il est monté, il s'affiche en `position: fixed` par-dessus toute la page (fond à 50% d'opacité inclus) — c'est donc l'appelant qui le monte/démonte avec un `@if`, comme ci-dessus. Cliquer le fond semi-transparent ou l'icône de fermeture appellent tous deux `askClose()` (vérifié dans layout-full-panel.component.ts), qui émet `closeEvent` sans rien fermer lui-même ; le bouton « Annuler » du pied projeté est câblé indépendamment par cette démo, pas par le composant. `width` (défaut `400px`) fixe la largeur du panneau ; `title` passe par le pipe `translate` (aucune clé ne correspond ici, ngx-translate affiche donc la chaîne telle quelle).",
       component: TaLayoutFullPanelWorkingExample,

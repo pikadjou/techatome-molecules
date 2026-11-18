@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent } from "@ta/ui";
+import { CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-title-basic",
+  selector: 'app-ex-ta-card-title-basic',
   imports: [CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent],
   template: `
     <ta-card>
@@ -21,8 +20,9 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCardTitleBasicExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-card-title",
-  group: "Cartes",
-  summary: "Titre d'une carte, projeté dans `ta-card-header` (sélecteur `ta-card-title`) et rendu sans mise en forme propre.",
-  examples: [{ title: "Dans un en-tête", component: TaCardTitleBasicExample }],
+  id: 'ta-card-title',
+  group: 'Cartes',
+  summary:
+    "Titre d'une carte, projeté dans `ta-card-header` (sélecteur `ta-card-title`) et rendu sans mise en forme propre.",
+  examples: [{ title: 'Dans un en-tête', component: TaCardTitleBasicExample }],
 };

@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, InjectionToken, inject, input } from '@angular/core';
+import { Component, InjectionToken, inject, input, signal } from '@angular/core';
 
 import { FlagIconComponent, FontIconComponent } from '@ta/icons';
 import { TaTranslationService, TranslatePipe } from '@ta/translation';
@@ -25,7 +25,6 @@ export const TA_LANGUAGES = new InjectionToken<TaLanguageConfig[]>('TaLanguages'
   selector: 'ta-switch-language',
   templateUrl: './switch-language.component.html',
   styleUrl: './switch-language.component.scss',
-  standalone: true,
   imports: [
     FlagIconComponent,
     FontIconComponent,
@@ -45,18 +44,18 @@ export class SwitchLanguageComponent {
   private _translateService = inject(TaTranslationService);
   readonly languages = inject(TA_LANGUAGES);
 
-  public activeLanguage = this._translateService.getLanguage();
-  public dropdownOpen = false;
+  public readonly activeLanguage = signal(this._translateService.getLanguage());
+  public readonly dropdownOpen = signal(false);
   public panelConfig: OverlayMenuConfig = { matchTriggerWidth: false };
 
   public toggleDropdown() {
-    this.dropdownOpen = !this.dropdownOpen;
+    this.dropdownOpen.update(open => !open);
   }
 
   public changeLanguage(language: string) {
-    if (this.activeLanguage !== language) {
-      this.activeLanguage = language;
-      this.dropdownOpen = false;
+    if (this.activeLanguage() !== language) {
+      this.activeLanguage.set(language);
+      this.dropdownOpen.set(false);
       this._translateService.use(language);
     }
   }

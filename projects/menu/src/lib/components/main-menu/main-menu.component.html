@@ -2,12 +2,12 @@
   <ta-logo class="oneline" [type]="'oneline'"></ta-logo>
 </ng-template>
 
-@if (this.breakpoints.isMobile) {
+@if (this.isMobileView()) {
   <!-- Mobile layout with custom panel -->
-  @if (this.isPanelOpen) {
+  @if (this.isPanelOpen()) {
     <div class="mobile-backdrop" (click)="this.closeMobilePanel()"></div>
   }
-  <div class="mobile-panel" [ngClass]="{ open: this.isPanelOpen }">
+  <div class="mobile-panel" [ngClass]="{ open: this.isPanelOpen() }">
     <div class="mobile-panel-content">
       <div class="mobile-panel-header">
         <ta-logo class="oneline" [type]="'oneline'"></ta-logo>

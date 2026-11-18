@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { LayoutHeaderComponent, LayoutHeaderDefaultComponent } from "@ta/ui";
+import { LayoutHeaderComponent, LayoutHeaderDefaultComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-layout-header-composition",
+  selector: 'app-ex-ta-layout-header-composition',
   imports: [LayoutHeaderComponent, LayoutHeaderDefaultComponent],
   template: `
     <ta-layout-header>
@@ -18,9 +17,10 @@ import { ComponentDemo } from "../../demo.types";
 export class TaLayoutHeaderCompositionExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-layout-header",
-  group: "Mise en page",
-  summary: "Bandeau d'en-tête sans mise en forme propre : `<div class=\"header\"><ng-content></ng-content></div>` (vérifié dans layout-header.component.html), destiné à recevoir `ta-layout-header-default`, `ta-layout-header-logo` et/ou `ta-layout-title`.",
+  id: 'ta-layout-header',
+  group: 'Mise en page',
+  summary:
+    'Bandeau d\'en-tête sans mise en forme propre : `<div class="header"><ng-content></ng-content></div>` (vérifié dans layout-header.component.html), destiné à recevoir `ta-layout-header-default`, `ta-layout-header-logo` et/ou `ta-layout-title`.',
   examples: [
     {
       title: "Enveloppe autour d'un en-tête par défaut",

@@ -1,3 +1,4 @@
+import { NgClass } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -7,40 +8,27 @@ import {
   input,
   output,
   viewChild,
-} from "@angular/core";
+  signal,
+} from '@angular/core';
 
-import { NgClass } from "@angular/common";
-import { FontIconComponent, MaterialIconComponent } from "@ta/icons";
-import { InputSlider } from "@ta/form-model";
-import { LoaderComponent } from "@ta/ui";
-import {
-  TaBaseComponent,
-  determineNewSize,
-  getBlobImage,
-  isLight,
-} from "@ta/utils";
-import { Observable } from "rxjs";
-import ImageEditor from "tui-image-editor";
+import { Observable } from 'rxjs';
+import ImageEditor from 'tui-image-editor';
 
-type Selection = "line" | "shape" | "text" | "";
-type ShapeSelection = "rect" | "triangle" | "circle" | "line" | "";
+import { InputSlider } from '@ta/form-model';
+import { FontIconComponent, MaterialIconComponent } from '@ta/icons';
+import { LoaderComponent } from '@ta/ui';
+import { TaBaseComponent, determineNewSize, getBlobImage, isLight } from '@ta/utils';
+
+type Selection = 'line' | 'shape' | 'text' | '';
+type ShapeSelection = 'rect' | 'triangle' | 'circle' | 'line' | '';
 
 @Component({
-  selector: "ta-files-edit",
-  templateUrl: "./files-edit.component.html",
-  styleUrl: "./files-edit.component.scss",
-  standalone: true,
-  imports: [
-    NgClass,
-    FontIconComponent,
-    LoaderComponent,
-    MaterialIconComponent,
-  ],
+  selector: 'ta-files-edit',
+  templateUrl: './files-edit.component.html',
+  styleUrl: './files-edit.component.scss',
+  imports: [NgClass, FontIconComponent, LoaderComponent, MaterialIconComponent],
 })
-export class FileEditComponent
-  extends TaBaseComponent
-  implements OnInit, AfterViewInit, OnDestroy
-{
+export class FileEditComponent extends TaBaseComponent implements OnInit, AfterViewInit, OnDestroy {
   imagePath = input.required<string>();
 
   saveImage$ = input.required<Observable<null>>();
@@ -50,36 +38,36 @@ export class FileEditComponent
   public tuiImageEditor!: ImageEditor;
 
   // control
-  public selection: Selection = "";
-  public shapeSelection: ShapeSelection = "";
+  public readonly selection = signal<Selection>('');
+  public readonly shapeSelection = signal<ShapeSelection>('');
 
-  public colorHexa: string = "#000000";
+  public readonly colorHexa = signal<string>('#000000');
   public colorList: string[] = [
-    "#ff0d00",
-    "#ffa200",
-    "#f4ff1f",
-    "#34e610",
-    "#147001",
-    "#00cad1",
-    "#0034d1",
-    "#3d009e",
-    "#000000",
-    "#ffffff",
+    '#ff0d00',
+    '#ffa200',
+    '#f4ff1f',
+    '#34e610',
+    '#147001',
+    '#00cad1',
+    '#0034d1',
+    '#3d009e',
+    '#000000',
+    '#ffffff',
   ];
 
-  public objectActivated = null;
+  public readonly objectActivated = signal<any>(null);
 
   public brushSize: number = 20;
   public slider = new InputSlider({
-    key: "slider",
-    class: "w-100",
+    key: 'slider',
+    class: 'w-100',
     max: 50,
   });
 
   public readonly isLight = isLight;
 
-  private readonly _containerRef = viewChild.required<ElementRef<HTMLDivElement>>("containerRef");
-  private readonly _tuiRef = viewChild.required<ElementRef<HTMLDivElement>>("tuiRef");
+  private readonly _containerRef = viewChild.required<ElementRef<HTMLDivElement>>('containerRef');
+  private readonly _tuiRef = viewChild.required<ElementRef<HTMLDivElement>>('tuiRef');
   private _canvasSize: { width: number; height: number } = {
     width: 0,
     height: 0,
@@ -92,13 +80,9 @@ export class FileEditComponent
 
     this.slider.value = this.brushSize;
     this.slider.createFormControl();
-    this._registerSubscription(
-      this.slider.changeValue$.subscribe((value) =>
-        this.changeBrushSize(value ?? 0)
-      )
-    );
+    this._registerSubscription(this.slider.changeValue$.subscribe(value => this.changeBrushSize(value ?? 0)));
 
-    window.addEventListener("keyup", this.keyPress);
+    window.addEventListener('keyup', this.keyPress);
   }
 
   ngOnInit() {
@@ -113,7 +97,7 @@ export class FileEditComponent
   }
 
   override ngOnDestroy(): void {
-    window.removeEventListener("keyup", this.keyPress);
+    window.removeEventListener('keyup', this.keyPress);
 
     this.tuiImageEditor.destroy();
   }
@@ -129,53 +113,53 @@ export class FileEditComponent
   }
 
   public keyPress(event: KeyboardEvent): void {
-    if (event.key === "Enter") {
+    if (event.key === 'Enter') {
       this._stopDrawing();
     }
   }
   // control
   public showPanel() {
-    return this.selection !== "" && !this._intoDrawing;
+    return this.selection() !== '' && !this._intoDrawing;
   }
   public changeSelection(newSelection: Selection) {
-    this.selection = newSelection;
+    this.selection.set(newSelection);
     this._intoDrawing = false;
 
-    if (!this.selection) {
+    if (!this.selection()) {
       this._stopDrawing();
       return;
     }
 
-    if (this.selection === "line") {
-      this.drawing("FREE_DRAWING");
-      this.changeShapeSelection("");
+    if (this.selection() === 'line') {
+      this.drawing('FREE_DRAWING');
+      this.changeShapeSelection('');
       return;
     }
-    if (this.selection === "shape") {
-      if (!this.shapeSelection) {
-        this.changeShapeSelection("line");
+    if (this.selection() === 'shape') {
+      if (!this.shapeSelection()) {
+        this.changeShapeSelection('line');
       }
       return;
     }
-    if (this.selection === "text") {
+    if (this.selection() === 'text') {
       this.text();
-      this.changeShapeSelection("");
+      this.changeShapeSelection('');
 
       return;
     }
   }
   public changeShapeSelection(newSelection: ShapeSelection) {
-    this.shapeSelection = newSelection;
+    this.shapeSelection.set(newSelection);
 
-    if (!this.shapeSelection) {
+    if (!newSelection) {
       return;
     }
-    if (this.shapeSelection === "line") {
-      this.drawing("LINE_DRAWING");
+    if (newSelection === 'line') {
+      this.drawing('LINE_DRAWING');
       return;
     }
 
-    this.shape(this.shapeSelection);
+    this.shape(newSelection);
   }
 
   public undo() {
@@ -187,24 +171,24 @@ export class FileEditComponent
     this.tuiImageEditor.redo();
   }
 
-  public shape(type: "rect" | "circle" | "triangle") {
+  public shape(type: 'rect' | 'circle' | 'triangle') {
     this._stopDrawing();
     this.tuiImageEditor.setDrawingShape(type, this._getSettings());
-    this.tuiImageEditor.startDrawingMode("SHAPE");
+    this.tuiImageEditor.startDrawingMode('SHAPE');
   }
 
-  public drawing(type: "LINE_DRAWING" | "FREE_DRAWING") {
+  public drawing(type: 'LINE_DRAWING' | 'FREE_DRAWING') {
     this._stopDrawing();
     this.tuiImageEditor.startDrawingMode(type, this._getSettings());
   }
 
   public text() {
     this._stopDrawing();
-    this.tuiImageEditor.startDrawingMode("TEXT", this._getSettings());
+    this.tuiImageEditor.startDrawingMode('TEXT', this._getSettings());
   }
 
   public changeColor(color: string) {
-    this.colorHexa = color;
+    this.colorHexa.set(color);
     this._reflow();
   }
   public changeBrushSize(size: number) {
@@ -213,7 +197,7 @@ export class FileEditComponent
   }
 
   public clear() {
-    if (this.objectActivated) {
+    if (this.objectActivated()) {
       this.tuiImageEditor.removeActiveObject();
     }
   }
@@ -225,7 +209,7 @@ export class FileEditComponent
     this.requestState.asked();
 
     const data = this.tuiImageEditor.toDataURL({
-      format: "png",
+      format: 'png',
       quality: 0.4,
     });
 
@@ -238,10 +222,7 @@ export class FileEditComponent
     this.tuiImageEditor = new ImageEditor(this._tuiRef().nativeElement, {
       usageStatistics: false,
     });
-    const crop = await this.tuiImageEditor.loadImageFromURL(
-      this.imagePath(),
-      "default"
-    );
+    const crop = await this.tuiImageEditor.loadImageFromURL(this.imagePath(), 'default');
     this._canvasSize = determineNewSize(
       crop.newHeight,
       crop.newWidth,
@@ -252,14 +233,14 @@ export class FileEditComponent
       width: this._canvasSize.width,
       height: this._canvasSize.height,
     });
-    this.tuiImageEditor.on("mousedown", () => {
+    this.tuiImageEditor.on('mousedown', () => {
       this._intoDrawing = true;
     });
-    this.tuiImageEditor.on("objectActivated", (data: any) => {
-      this.objectActivated = data;
+    this.tuiImageEditor.on('objectActivated', (data: any) => {
+      this.objectActivated.set(data);
     });
-    this.tuiImageEditor.on("addText", (pos: any) => {
-      this.tuiImageEditor.addText("TEXTE", {
+    this.tuiImageEditor.on('addText', (pos: any) => {
+      this.tuiImageEditor.addText('TEXTE', {
         ...this._getSettings(),
         ...{ position: pos.originPosition },
       });
@@ -268,32 +249,32 @@ export class FileEditComponent
 
   private _stopDrawing() {
     this.tuiImageEditor.stopDrawingMode();
-    this.objectActivated = null;
+    this.objectActivated.set(null);
   }
   private _reflow() {
-    if (this.selection === "line") {
+    if (this.selection() === 'line') {
       this.tuiImageEditor.setBrush({
-        color: this.colorHexa,
+        color: this.colorHexa(),
         width: this.brushSize,
       });
       return;
     }
 
-    if (this.selection === "shape") {
+    if (this.selection() === 'shape') {
       this._stopDrawing();
-      this.changeShapeSelection(this.shapeSelection);
+      this.changeShapeSelection(this.shapeSelection());
       return;
     }
   }
   private _getSettings() {
     return {
-      color: this.colorHexa,
+      color: this.colorHexa(),
       width: this.brushSize,
-      fill: "transparent",
-      stroke: this.colorHexa,
+      fill: 'transparent',
+      stroke: this.colorHexa(),
       strokeWidth: this.brushSize,
       styles: {
-        fill: this.colorHexa,
+        fill: this.colorHexa(),
         fontSize: this.brushSize * 8,
       },
     };

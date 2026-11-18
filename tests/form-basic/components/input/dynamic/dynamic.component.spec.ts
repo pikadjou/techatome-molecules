@@ -1,22 +1,22 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Location } from '@angular/common';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ChangeDetectionStrategy, Component, TemplateRef, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Location } from '@angular/common';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { InputDynamic, InputTextBox } from '@ta/form-model';
-import { TaGraphService, TaStrapiService, TaServerSevice } from '@ta/server';
+import { TaGraphService, TaServerSevice, TaStrapiService } from '@ta/server';
 import { TaTranslationRegistryService } from '@ta/translation';
 
 import { DynamicComponent } from '@lib/form-basic/components/input/dynamic/dynamic.component';
 
 @Component({
-  standalone: true,
   imports: [DynamicComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #inputsTpl let-input="input">
       <div class="mock-input">{{ input?.key }}</div>
@@ -30,9 +30,7 @@ class TestHostComponent {
   dynamicInput = new InputDynamic({
     key: 'items',
     label: 'Items',
-    template: [
-      { type: 'InputTextBox', options: { key: 'itemName', label: 'Item Name' } },
-    ],
+    template: [{ type: 'InputTextBox', options: { key: 'itemName', label: 'Item Name' } }],
     inputsGroup: {},
   });
 
@@ -112,9 +110,7 @@ describe('DynamicComponent (standalone)', () => {
     dynamicInput = new InputDynamic({
       key: 'items',
       label: 'Items',
-      template: [
-        { type: 'InputTextBox', options: { key: 'itemName', label: 'Item Name' } },
-      ],
+      template: [{ type: 'InputTextBox', options: { key: 'itemName', label: 'Item Name' } }],
       inputsGroup: {
         existing: [new InputTextBox({ key: 'itemName', label: 'Item Name', value: 'First' })],
       },

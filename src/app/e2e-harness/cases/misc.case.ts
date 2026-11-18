@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { of } from "rxjs";
+import { of } from 'rxjs';
 
-import { PwaComponent } from "@ta/ui";
-import { TaPwaService } from "@ta/capacitor";
-import { TaTestIdDirective } from "@ta/utils";
+import { TaPwaService } from '@ta/capacitor';
+import { PwaComponent } from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /** TaPwaService factice : neutralise la détection PWA / l'installation. */
 const MOCK_PWA_SERVICE = {
@@ -20,8 +20,7 @@ const MOCK_PWA_SERVICE = {
  * Route: /e2e-harness/misc
  */
 @Component({
-  standalone: true,
-  selector: "app-case-misc",
+  selector: 'app-case-misc',
   imports: [PwaComponent, TaTestIdDirective],
   providers: [{ provide: TaPwaService, useValue: MOCK_PWA_SERVICE }],
   template: ` <ta-pwa taTestId="ta-pwa"></ta-pwa> `,

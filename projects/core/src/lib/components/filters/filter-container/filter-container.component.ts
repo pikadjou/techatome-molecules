@@ -21,7 +21,6 @@ import { TaTranslationCore } from '../../../translation.service';
   selector: 'ta-filter-container',
   templateUrl: './filter-container.component.html',
   styleUrl: './filter-container.component.scss',
-  standalone: true,
   imports: [
     FontIconComponent,
     LinkComponent,

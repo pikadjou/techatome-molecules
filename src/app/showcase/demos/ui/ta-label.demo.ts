@@ -5,7 +5,6 @@ import { LabelComponent } from '@ta/ui';
 import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-label-types',
   imports: [LabelComponent],
   template: `
@@ -22,7 +21,6 @@ import { ComponentDemo } from '../../demo.types';
 export class TaLabelTypesExample {}
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-label-sizes',
   imports: [LabelComponent],
   template: `
@@ -39,7 +37,6 @@ export class TaLabelTypesExample {}
 export class TaLabelSizesExample {}
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-label-icon-shape',
   imports: [LabelComponent],
   template: `

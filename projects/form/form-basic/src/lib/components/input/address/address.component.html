@@ -1,7 +1,7 @@
-<ta-form-label [input]="this.input"></ta-form-label>
+<ta-form-label [input]="this.input()"></ta-form-label>
 
 <div class="address-form flex-column g-space-md">
-  @if (this.searchEnabled) {
+  @if (this.searchEnabled()) {
     <div class="address-search">
       <ta-font-icon class="address-search__icon" name="search" type="sm"></ta-font-icon>
       <input

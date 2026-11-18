@@ -1,18 +1,17 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { Observable, of } from "rxjs";
+import { Observable, of } from 'rxjs';
 
-import { FilesDisplayComponent, UploadComponent } from "@ta/files-extended";
-import { Menu } from "@ta/menu";
-import { FileData, TaTestIdDirective } from "@ta/utils";
+import { FilesDisplayComponent, UploadComponent } from '@ta/files-extended';
+import { Menu } from '@ta/menu';
+import { FileData, TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « files-extended » @ta/files-extended — montés à partir de données.
  * Route: /e2e-harness/files-extended
  */
 @Component({
-  standalone: true,
-  selector: "app-case-files-extended",
+  selector: 'app-case-files-extended',
   imports: [FilesDisplayComponent, UploadComponent, TaTestIdDirective],
   template: `
     <ta-files-display

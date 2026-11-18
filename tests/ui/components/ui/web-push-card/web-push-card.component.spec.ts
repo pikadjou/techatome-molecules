@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -42,7 +42,7 @@ describe('WebPushCardComponent', () => {
         WebPushCardComponent,
       ],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideRouter([]),
         { provide: Apollo, useValue: {} },
         { provide: TRANSLATION_SOURCE_CONFIG, useValue: { filePath: '', type: TranslationSourceType.FILE } },

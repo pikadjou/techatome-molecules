@@ -1,23 +1,23 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { of } from "rxjs";
+import { of } from 'rxjs';
 
-import { CmsComponent, TaCmsService } from "@ta/cms";
-import { TENANT_CONFIG_TOKEN } from "@ta/server";
-import { TaTestIdDirective } from "@ta/utils";
+import { CmsComponent, TaCmsService } from '@ta/cms';
+import { TENANT_CONFIG_TOKEN } from '@ta/server';
+import { TaTestIdDirective } from '@ta/utils';
 
 /** Contenu CMS factice (forme `Cms`) — aucun appel Strapi. */
 const MOCK_CMS_CONTENT = {
-  Title: "Titre CMS",
+  Title: 'Titre CMS',
   Description: [
     {
-      type: "paragraph",
+      type: 'paragraph',
       level: 1,
-      children: [{ type: "text", text: "Contenu riche mocké.", bold: false, italic: false, underline: false }],
+      children: [{ type: 'text', text: 'Contenu riche mocké.', bold: false, italic: false, underline: false }],
     },
   ],
-  Tenant: "default",
-  Type: "page",
+  Tenant: 'default',
+  Type: 'page',
 };
 
 /** TaCmsService factice : renvoie le contenu sans backend Strapi/Apollo. */
@@ -33,8 +33,7 @@ const MOCK_CMS_SERVICE = {
  * Route: /e2e-harness/cms
  */
 @Component({
-  standalone: true,
-  selector: "app-case-cms",
+  selector: 'app-case-cms',
   imports: [CmsComponent, TaTestIdDirective],
   providers: [
     { provide: TENANT_CONFIG_TOKEN, useValue: { tenantId: 1 } },

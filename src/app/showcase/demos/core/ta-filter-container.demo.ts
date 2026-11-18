@@ -1,16 +1,15 @@
-import { JsonPipe } from "@angular/common";
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { of } from "rxjs";
+import { of } from 'rxjs';
 
-import { FilterContainerComponent } from "@ta/core";
-import { InputBase, InputDropdown, InputTextBox } from "@ta/form-model";
+import { FilterContainerComponent } from '@ta/core';
+import { InputBase, InputDropdown, InputTextBox } from '@ta/form-model';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-filter-container-form",
+  selector: 'app-ex-ta-filter-container-form',
   imports: [FilterContainerComponent, JsonPipe],
   template: `
     <div style="max-width: 360px">
@@ -27,14 +26,14 @@ import { ComponentDemo } from "../../demo.types";
 export class TaFilterContainerFormExample {
   readonly form: InputBase<any>[] = [
     new InputDropdown({
-      key: "status",
-      label: "Statut",
+      key: 'status',
+      label: 'Statut',
       options$: of([
-        { id: "active", name: "Actif" },
-        { id: "inactive", name: "Inactif" },
+        { id: 'active', name: 'Actif' },
+        { id: 'inactive', name: 'Inactif' },
       ]),
     }),
-    new InputTextBox({ key: "city", label: "Ville" }),
+    new InputTextBox({ key: 'city', label: 'Ville' }),
   ];
 
   result: unknown = null;
@@ -45,16 +44,16 @@ export class TaFilterContainerFormExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-filter-container",
-  group: "Filtres",
+  id: 'ta-filter-container',
+  group: 'Filtres',
   summary:
-    "Panneau de filtres plein hauteur (`ta-layout-side`) rendant un `ta-form` depuis `form`, avec un lien « Effacer » et un bouton « Valider ».",
+    'Panneau de filtres plein hauteur (`ta-layout-side`) rendant un `ta-form` depuis `form`, avec un lien « Effacer » et un bouton « Valider ».',
   examples: [
     {
-      title: "Formulaire de filtres",
-      layout: "stack",
+      title: 'Formulaire de filtres',
+      layout: 'stack',
       description:
-        "« Valider » soumet le `ta-form` interne et émet `filtersSelected` avec sa valeur ; « Effacer » (icône + lien) émet `filtersSelected` avec `null` directement, sans passer par la validation du formulaire.",
+        '« Valider » soumet le `ta-form` interne et émet `filtersSelected` avec sa valeur ; « Effacer » (icône + lien) émet `filtersSelected` avec `null` directement, sans passer par la validation du formulaire.',
       component: TaFilterContainerFormExample,
     },
   ],

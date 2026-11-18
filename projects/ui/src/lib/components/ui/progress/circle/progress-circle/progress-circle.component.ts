@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, computed } from '@angular/core';
 
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -15,7 +15,6 @@ export type ProgressCircleTrack = 'default' | 'invert';
   selector: 'ta-progress-circle',
   templateUrl: './progress-circle.component.html',
   styleUrl: './progress-circle.component.scss',
-  standalone: true,
   imports: [TranslateModule, DecimalPipe],
   host: {
     '[class.invert]': "this.track() === 'invert'",
@@ -52,18 +51,12 @@ export class ProgressCircleComponent {
 
   track = input<ProgressCircleTrack>('default');
 
-  get circumference() {
-    return 2 * Math.PI * this.radius;
-  }
+  readonly circumference = computed(() => 2 * Math.PI * this.radius());
 
-  get canDisplayText() {
-    return !this.hideValue() && !Number.isNaN(this.progress());
-  }
+  readonly canDisplayText = computed(() => !this.hideValue() && !Number.isNaN(this.progress()));
 
   /** Rayon ajusté à l'épaisseur pour rester dans le `viewBox`. */
-  get radius() {
-    return 50 - this.thickness() / 2;
-  }
+  readonly radius = computed(() => 50 - this.thickness() / 2);
 
   constructor() {
     TaTranslationUI.getInstance();

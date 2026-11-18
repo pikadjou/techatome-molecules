@@ -1,7 +1,7 @@
-import { Component, input, output } from "@angular/core";
+import { Component, input, output, computed } from '@angular/core';
 
-import { FontIconComponent, LocalIconComponent } from "@ta/icons";
-import { TaIconType } from "@ta/icons";
+import { FontIconComponent, LocalIconComponent } from '@ta/icons';
+import { TaIconType } from '@ta/icons';
 import {
   BadgeComponent,
   CardComponent,
@@ -12,14 +12,13 @@ import {
   CardTitleComponent,
   TitleComponent,
   TrigramComponent,
-} from "@ta/ui";
-import { EFileExtension, FileData } from "@ta/utils";
+} from '@ta/ui';
+import { EFileExtension, FileData } from '@ta/utils';
 
 @Component({
-  selector: "ta-file-card",
-  templateUrl: "./file-card.component.html",
-  styleUrl: "./file-card.component.scss",
-  standalone: true,
+  selector: 'ta-file-card',
+  templateUrl: './file-card.component.html',
+  styleUrl: './file-card.component.scss',
   imports: [
     BadgeComponent,
     CardComponent,
@@ -41,7 +40,7 @@ export class FileCardComponent {
 
   moreInformationSelected = output<FileData>();
 
-  get localIcon() {
+  readonly localIcon = computed(() => {
     switch (this.file().fileExtension) {
       case EFileExtension.PDF:
         return TaIconType.Pdf;
@@ -54,23 +53,15 @@ export class FileCardComponent {
       default:
         return TaIconType.UnknownFile;
     }
-  }
+  });
 
-  get fileType(): string | null {
-    return this.file().fileMetaData?.fileType?.translatedValue || null;
-  }
+  readonly fileType = computed<string | null>(() => this.file().fileMetaData?.fileType?.translatedValue || null);
 
-  get userTrigram(): string | null {
-    return this.file().fileMetaData?.owner?.naming?.trigram || null;
-  }
+  readonly userTrigram = computed<string | null>(() => this.file().fileMetaData?.owner?.naming?.trigram || null);
 
-  get fileSize(): number | null {
-    return this.file().fileMetaData?.fileSize || null;
-  }
+  readonly fileSize = computed<number | null>(() => this.file().fileMetaData?.fileSize || null);
 
-  get fileName(): string | null {
-    return this.file().fileMetaData?.fileName || null;
-  }
+  readonly fileName = computed<string | null>(() => this.file().fileMetaData?.fileName || null);
 
   public onHeaderClicked() {
     this.moreInformationSelected.emit(this.file());

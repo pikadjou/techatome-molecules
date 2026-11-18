@@ -1,20 +1,19 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   BulletComponent,
   NotificationBadgeComponent,
   NotificationBadgeContainerComponent,
   ToastComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « notification » (composants @ta/ui).
  * Route: /e2e-harness/ui-notification
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-notification",
+  selector: 'app-case-ui-notification',
   imports: [
     BulletComponent,
     NotificationBadgeComponent,

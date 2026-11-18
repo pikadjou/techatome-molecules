@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TypedMessageComponent } from "@ta/ui";
+import { TypedMessageComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-typed-message-types",
+  selector: 'app-ex-ta-typed-message-types',
   imports: [TypedMessageComponent],
   template: `
     <ta-typed-message type="info" text="Les modifications sont enregistrées automatiquement."></ta-typed-message>
@@ -19,15 +18,15 @@ import { ComponentDemo } from "../../demo.types";
 export class TaTypedMessageTypesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-typed-message",
-  group: "Affichage",
+  id: 'ta-typed-message',
+  group: 'Affichage',
   summary: "Message d'alerte typé, avec icône assortie au niveau (`MessageLevel`).",
   examples: [
     {
-      title: "Types",
-      layout: "stack",
+      title: 'Types',
+      layout: 'stack',
       description:
-        "Les quatre valeurs de `type` (`MessageLevel`, @ta/utils), chacune avec son icône (`help_outline`/`check_circle_outline`/`warning_amber`/`error_outline`) et sa classe `alert-<type>`. `text` passe par `translate`.",
+        'Les quatre valeurs de `type` (`MessageLevel`, @ta/utils), chacune avec son icône (`help_outline`/`check_circle_outline`/`warning_amber`/`error_outline`) et sa classe `alert-<type>`. `text` passe par `translate`.',
       component: TaTypedMessageTypesExample,
     },
   ],

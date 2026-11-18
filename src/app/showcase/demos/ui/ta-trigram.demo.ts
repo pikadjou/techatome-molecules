@@ -5,7 +5,6 @@ import { TrigramComponent } from '@ta/ui';
 import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-trigram-values',
   imports: [TrigramComponent],
   template: `
@@ -18,7 +17,6 @@ import { ComponentDemo } from '../../demo.types';
 export class TaTrigramValuesExample {}
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-trigram-sizes',
   imports: [TrigramComponent],
   template: `
@@ -31,7 +29,6 @@ export class TaTrigramValuesExample {}
 export class TaTrigramSizesExample {}
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-trigram-tones',
   imports: [TrigramComponent],
   template: `

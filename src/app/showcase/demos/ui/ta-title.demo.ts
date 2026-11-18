@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TitleComponent } from "@ta/ui";
+import { TitleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-title-levels",
+  selector: 'app-ex-ta-title-levels',
   imports: [TitleComponent],
   template: `
     <ta-title [level]="1">Titre niveau 1</ta-title>
@@ -21,8 +20,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaTitleLevelsExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-title-icon-and-styles",
+  selector: 'app-ex-ta-title-icon-and-styles',
   imports: [TitleComponent],
   template: `
     <ta-title [level]="2" icon="build">Avec icône</ta-title>
@@ -34,20 +32,20 @@ export class TaTitleLevelsExample {}
 export class TaTitleIconAndStylesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-title",
-  group: "Bases",
-  summary: "Titre `h1`-`h6` avec icône optionnelle, graisse et thème contrôlés indépendamment du niveau.",
+  id: 'ta-title',
+  group: 'Bases',
+  summary: 'Titre `h1`-`h6` avec icône optionnelle, graisse et thème contrôlés indépendamment du niveau.',
   examples: [
     {
-      title: "Niveaux",
-      layout: "stack",
+      title: 'Niveaux',
+      layout: 'stack',
       description:
         "`level` (1 à 6) choisit la balise (`h1`-`h6`) via `@switch`. `title.component.scss` ne définit une taille dédiée (`fontSizeHeader`) que pour `h1`-`h4` ; `h5` et `h6` n'ont aucune règle et retombent donc sur le style par défaut du navigateur, nettement plus petit que `h4` — vérifié dans `title.component.scss`.",
       component: TaTitleLevelsExample,
     },
     {
-      title: "Icône, gras, thème",
-      layout: "stack",
+      title: 'Icône, gras, thème',
+      layout: 'stack',
       description:
         "`icon` (nom Material) précède le contenu projeté. `isBold` n'a d'effet visuel que sur `h2`-`h4` (seuls niveaux avec un sélecteur `.bold` dans le SCSS, testé ici sur `level=2`) ; `isTheme` (classe `.theme-title`, couleur de marque) s'applique quel que soit le niveau.",
       component: TaTitleIconAndStylesExample,

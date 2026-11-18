@@ -1,18 +1,23 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 
-import { ENotificationCode, NotificationInlineComponent } from "@ta/notification";
-import { ButtonComponent } from "@ta/ui";
+import { ENotificationCode, NotificationInlineComponent } from '@ta/notification';
+import { ButtonComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-notification-inline-types",
+  selector: 'app-ex-ta-notification-inline-types',
   imports: [NotificationInlineComponent],
   template: `
-    <ta-notification-inline message="Une mise à jour est disponible." [code]="this.information"></ta-notification-inline>
+    <ta-notification-inline
+      message="Une mise à jour est disponible."
+      [code]="this.information"
+    ></ta-notification-inline>
     <ta-notification-inline message="Enregistrement effectué." [code]="this.success"></ta-notification-inline>
-    <ta-notification-inline message="Vérifiez les champs avant de continuer." [code]="this.warning"></ta-notification-inline>
+    <ta-notification-inline
+      message="Vérifiez les champs avant de continuer."
+      [code]="this.warning"
+    ></ta-notification-inline>
     <ta-notification-inline message="Échec de la sauvegarde." [code]="this.error"></ta-notification-inline>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,8 +43,7 @@ export class TaNotificationInlineTypesExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-notification-inline-empty",
+  selector: 'app-ex-ta-notification-inline-empty',
   imports: [NotificationInlineComponent],
   template: `
     <ta-notification-inline>
@@ -51,8 +55,7 @@ export class TaNotificationInlineTypesExample {
 export class TaNotificationInlineEmptyExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-notification-inline-close",
+  selector: 'app-ex-ta-notification-inline-close',
   imports: [NotificationInlineComponent, ButtonComponent],
   template: `
     <div class="flex-column g-space-sm">
@@ -94,11 +97,14 @@ export class TaNotificationInlineCloseExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-notification-inline-error-details",
+  selector: 'app-ex-ta-notification-inline-error-details',
   imports: [NotificationInlineComponent],
   template: `
-    <ta-notification-inline message="La synchronisation a échoué." [code]="this.error" [showClose]="false"></ta-notification-inline>
+    <ta-notification-inline
+      message="La synchronisation a échoué."
+      [code]="this.error"
+      [showClose]="false"
+    ></ta-notification-inline>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -113,29 +119,31 @@ export class TaNotificationInlineErrorDetailsExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-notification-inline",
-  group: "Notifications",
+  id: 'ta-notification-inline',
+  group: 'Notifications',
   summary: "Bannière d'alerte contextuelle, déclinée en quatre intentions, avec fermeture et détails d'erreur.",
   examples: [
     {
-      title: "Quatre types",
-      description: "Chaque code (`information`, `success`, `warning`, `error`) porte sa propre icône, sa couleur et son titre traduit.",
+      title: 'Quatre types',
+      description:
+        'Chaque code (`information`, `success`, `warning`, `error`) porte sa propre icône, sa couleur et son titre traduit.',
       component: TaNotificationInlineTypesExample,
     },
     {
-      title: "Sans message : contenu projeté",
+      title: 'Sans message : contenu projeté',
       description:
         "Sans `message`, `showMessage` reste à `false` dès le montage : le contenu projeté (`<ng-content>`) s'affiche à la place de la bannière — c'est l'état par défaut, il ne dépend d'aucun second passage de détection de changements.",
       component: TaNotificationInlineEmptyExample,
     },
     {
-      title: "Fermeture",
-      description: "`showClose` affiche la croix ; son clic émet `askClose`, que le parent traduit ici en un masquage.",
+      title: 'Fermeture',
+      description: '`showClose` affiche la croix ; son clic émet `askClose`, que le parent traduit ici en un masquage.',
       component: TaNotificationInlineCloseExample,
     },
     {
-      title: "Erreur avec détails",
-      description: "Le code `error` ajoute un lien « Voir les détails » qui ouvre `ta-error-box`, une modale interne au composant.",
+      title: 'Erreur avec détails',
+      description:
+        'Le code `error` ajoute un lien « Voir les détails » qui ouvre `ta-error-box`, une modale interne au composant.',
       component: TaNotificationInlineErrorDetailsExample,
     },
   ],

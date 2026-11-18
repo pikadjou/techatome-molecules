@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { WrappedIconComponent } from "@ta/ui";
+import { WrappedIconComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-wrapped-icon-types",
+  selector: 'app-ex-ta-wrapped-icon-types',
   imports: [WrappedIconComponent],
   template: `
     <ta-wrapped-icon type="default" icon="home"></ta-wrapped-icon>
@@ -22,8 +21,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaWrappedIconTypesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-wrapped-icon-sizes",
+  selector: 'app-ex-ta-wrapped-icon-sizes',
   imports: [WrappedIconComponent],
   template: `
     <ta-wrapped-icon type="success" icon="check" size="xs"></ta-wrapped-icon>
@@ -36,19 +34,20 @@ export class TaWrappedIconTypesExample {}
 export class TaWrappedIconSizesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-wrapped-icon",
-  group: "Affichage",
-  summary: "Icône Material dans un fond coloré arrondi (`ColorType`), en quatre tailles.",
+  id: 'ta-wrapped-icon',
+  group: 'Affichage',
+  summary: 'Icône Material dans un fond coloré arrondi (`ColorType`), en quatre tailles.',
   examples: [
     {
-      title: "Types",
+      title: 'Types',
       description:
-        "Six des sept valeurs de `type` ont une classe `wrapped-icon-<type>` dédiée dans le SCSS ; `\"new\"` (dernier ici) n'en a pas et retombe donc sur le fond neutre du conteneur, sans couleur de fond ni de texte propre — vérifié dans `wrapped-icon.component.scss`.",
+        'Six des sept valeurs de `type` ont une classe `wrapped-icon-<type>` dédiée dans le SCSS ; `"new"` (dernier ici) n\'en a pas et retombe donc sur le fond neutre du conteneur, sans couleur de fond ni de texte propre — vérifié dans `wrapped-icon.component.scss`.',
       component: TaWrappedIconTypesExample,
     },
     {
-      title: "Tailles",
-      description: "`xs`/`sm`/`lg` ont un padding et une échelle d'icône dédiés ; `md`, la valeur par défaut, retombe sur le padding de base du conteneur — aucune classe `.md` n'existe.",
+      title: 'Tailles',
+      description:
+        "`xs`/`sm`/`lg` ont un padding et une échelle d'icône dédiés ; `md`, la valeur par défaut, retombe sur le padding de base du conteneur — aucune classe `.md` n'existe.",
       component: TaWrappedIconSizesExample,
     },
   ],

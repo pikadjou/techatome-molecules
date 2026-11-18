@@ -1,15 +1,14 @@
-import { Component, input, output } from "@angular/core";
+import { Component, input, output } from '@angular/core';
 
-import { BadgeComponent } from "@ta/ui";
-import { TaBaseComponent } from "@ta/utils";
+import { BadgeComponent } from '@ta/ui';
+import { TaBaseComponent } from '@ta/utils';
 
-import { ActiveFilterTag } from "../types";
+import { ActiveFilterTag } from '../types';
 
 @Component({
-  selector: "ta-filters-tag",
-  templateUrl: "./filters-tag.component.html",
-  styleUrl: "./filters-tag.component.scss",
-  standalone: true,
+  selector: 'ta-filters-tag',
+  templateUrl: './filters-tag.component.html',
+  styleUrl: './filters-tag.component.scss',
   imports: [BadgeComponent],
 })
 export class FiltersTagComponent extends TaBaseComponent {

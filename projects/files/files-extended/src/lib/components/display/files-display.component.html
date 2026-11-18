@@ -2,7 +2,7 @@
   <ta-menu-navigation [menu]="this.menu()" [container]="'tab'"></ta-menu-navigation>
 </div>
 
-@if (this.canDisplayTempsFiles) {
+@if (this.canDisplayTempsFiles()) {
   <div>
     <ta-files-list [files]="this.tempFiles()"></ta-files-list>
     <hr />
@@ -25,7 +25,7 @@
   <div class="floating-add">
     <ta-files-upload
       [features]="this.getFeature()"
-      [canSelectMultipleFiles]="this.canSelectMultipleFiles"
+      [canSelectMultipleFiles]="this.canSelectMultipleFiles()"
       (filesPicked)="this.fileUploading.emit($event)"
     ></ta-files-upload>
   </div>

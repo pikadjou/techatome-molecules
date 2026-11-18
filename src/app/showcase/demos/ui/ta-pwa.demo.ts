@@ -1,19 +1,18 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { of } from "rxjs";
-import { LocalStorage } from "storage-manager-js";
+import { of } from 'rxjs';
+import { LocalStorage } from 'storage-manager-js';
 
-import { PwaComponent } from "@ta/ui";
-import { TaPwaService } from "@ta/capacitor";
+import { TaPwaService } from '@ta/capacitor';
+import { PwaComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 /** Service factice : simule un navigateur qui propose l'installation PWA (évènement `beforeinstallprompt`). */
 const MOCK_PWA_SERVICE = { isPWaCapability$: of(true), launchInstall: () => undefined };
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-pwa-prompt",
+  selector: 'app-ex-ta-pwa-prompt',
   imports: [PwaComponent],
   providers: [{ provide: TaPwaService, useValue: MOCK_PWA_SERVICE }],
   template: `<ta-pwa></ta-pwa>`,
@@ -25,14 +24,15 @@ export class TaPwaPromptExample {
     // à partir de `capability && !LocalStorage.get('askForPwaAbility')` : un clic
     // précédent sur « Ne plus demander » (`dontAsk()`) mémorise ce refus dans le
     // navigateur et masquerait cet exemple sans ce nettoyage.
-    LocalStorage.delete("askForPwaAbility");
+    LocalStorage.delete('askForPwaAbility');
   }
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-pwa",
-  group: "Overlays",
-  summary: "Bandeau flottant proposant l'installation en PWA, affiché quand le navigateur signale la capacité d'installation.",
+  id: 'ta-pwa',
+  group: 'Overlays',
+  summary:
+    "Bandeau flottant proposant l'installation en PWA, affiché quand le navigateur signale la capacité d'installation.",
   examples: [
     {
       title: "Invite d'installation",

@@ -1,9 +1,9 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
 @Component({
-  selector: "ta-layout-side-cta",
-  templateUrl: "./layout-side-cta.component.html",
-  styleUrl: "./layout-side-cta.component.scss",
+  selector: 'ta-layout-side-cta',
+  templateUrl: './layout-side-cta.component.html',
+  styleUrl: './layout-side-cta.component.scss',
   standalone: true,
 })
 export class LayoutSideCtaComponent {

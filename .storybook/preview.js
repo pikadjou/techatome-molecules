@@ -8,8 +8,6 @@ import { LAZY_SERVICE_TOKEN } from "../projects/notification/src/lib/services/no
 // Import des providers officiels des librairies
 import { provideServer } from "../projects/server/src/lib/provider";
 import { provideTranslation } from "../projects/translation/src/lib/provider";
-// Import des services nécessaires pour les mocks spécifiques
-import { TaTranslationUI } from "../projects/ui/src/lib/components/ui/translation.service";
 import {
   APPLICATION_CONFIG,
   LOCAL,
@@ -67,7 +65,6 @@ const preview = {
     }),
   ],
   parameters: {
-    actions: { argTypesRegex: "^on[A-Z].*" },
     controls: {
       matchers: {
         color: /(background|color)$/i,

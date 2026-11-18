@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ListContainerComponent, ListElementComponent, ListSubTitleComponent, ListTitleComponent } from "@ta/ui";
+import { ListContainerComponent, ListElementComponent, ListSubTitleComponent, ListTitleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-sub-title-present",
+  selector: 'app-ex-ta-list-sub-title-present',
   imports: [ListContainerComponent, ListElementComponent, ListSubTitleComponent, ListTitleComponent],
   template: `
     <ta-list-container>
@@ -21,8 +20,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaListSubTitlePresentExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-sub-title-absent",
+  selector: 'app-ex-ta-list-sub-title-absent',
   imports: [ListContainerComponent, ListElementComponent, ListTitleComponent],
   template: `
     <ta-list-container>
@@ -36,11 +34,12 @@ export class TaListSubTitlePresentExample {}
 export class TaListSubTitleAbsentExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-list-sub-title",
-  group: "Listes",
-  summary: "Sous-titre facultatif d'une ligne de liste, projeté sous le titre dans `ta-list-element` (sélecteur `ta-list-sub-title`).",
+  id: 'ta-list-sub-title',
+  group: 'Listes',
+  summary:
+    "Sous-titre facultatif d'une ligne de liste, projeté sous le titre dans `ta-list-element` (sélecteur `ta-list-sub-title`).",
   examples: [
-    { title: "Avec sous-titre", component: TaListSubTitlePresentExample },
-    { title: "Sans sous-titre", component: TaListSubTitleAbsentExample },
+    { title: 'Avec sous-titre', component: TaListSubTitlePresentExample },
+    { title: 'Sans sous-titre', component: TaListSubTitleAbsentExample },
   ],
 };

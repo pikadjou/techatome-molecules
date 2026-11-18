@@ -1,10 +1,10 @@
-import { registerLocaleData } from "@angular/common";
-import localeFr from "@angular/common/locales/fr";
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { FilesPreviewComponent, PreviewDocumentDto } from "@ta/files-basic";
+import { FilesPreviewComponent, PreviewDocumentDto } from '@ta/files-basic';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 // `preview.component.html` affiche `uploadedDate | date: 'shortDate'`. Sans
 // `registerLocaleData`, absent de `app.config.ts`/`main.ts` alors que
@@ -12,8 +12,7 @@ import { ComponentDemo } from "../../demo.types";
 registerLocaleData(localeFr);
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-files-preview-pdf",
+  selector: 'app-ex-ta-files-preview-pdf',
   imports: [FilesPreviewComponent],
   template: `
     <div style="height: 460px">
@@ -26,16 +25,15 @@ export class TaFilesPreviewPdfExample {
   // `getFileExtension()` (@ta/utils) déduit le visualiseur du dernier segment
   // de `url` après un `.` : l'extension doit donc être réelle dans l'URL.
   initial: PreviewDocumentDto = {
-    filename: "rapport-financier-2025.pdf",
-    url: "/assets/showcase/files-basic/rapport-financier-2025.pdf",
+    filename: 'rapport-financier-2025.pdf',
+    url: '/assets/showcase/files-basic/rapport-financier-2025.pdf',
     size: 842_311,
-    uploadedDate: "2025-11-03T09:15:00",
+    uploadedDate: '2025-11-03T09:15:00',
   };
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-files-preview-image",
+  selector: 'app-ex-ta-files-preview-image',
   imports: [FilesPreviewComponent],
   template: `
     <div style="height: 460px">
@@ -46,16 +44,15 @@ export class TaFilesPreviewPdfExample {
 })
 export class TaFilesPreviewImageExample {
   initial: PreviewDocumentDto = {
-    filename: "logo.png",
-    url: "/assets/partners/logo/logo.png",
+    filename: 'logo.png',
+    url: '/assets/partners/logo/logo.png',
     size: 24_600,
-    uploadedDate: "2025-09-30T08:47:00",
+    uploadedDate: '2025-09-30T08:47:00',
   };
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-files-preview-unsupported",
+  selector: 'app-ex-ta-files-preview-unsupported',
   imports: [FilesPreviewComponent],
   template: `
     <div style="height: 460px">
@@ -68,23 +65,23 @@ export class TaFilesPreviewUnsupportedExample {
   // `.zip` n'est reconnu par aucun des quatre cas du `@switch` : le composant
   // retombe sur le message `files.slide.no-viewer` traduit.
   initial: PreviewDocumentDto = {
-    filename: "plans-archives-2024.zip",
-    url: "/assets/showcase/files-basic/plans-archives-2024.zip",
+    filename: 'plans-archives-2024.zip',
+    url: '/assets/showcase/files-basic/plans-archives-2024.zip',
     size: 12_480_500,
-    uploadedDate: "2025-06-12T16:00:00",
+    uploadedDate: '2025-06-12T16:00:00',
   };
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-files-preview",
-  group: "Visionneuses",
+  id: 'ta-files-preview',
+  group: 'Visionneuses',
   summary: "Aperçu d'un document : titre, date, poids, visualiseur adapté à l'extension, et téléchargement.",
   examples: [
-    { title: "PDF", layout: "stack", component: TaFilesPreviewPdfExample },
-    { title: "Image", layout: "stack", component: TaFilesPreviewImageExample },
+    { title: 'PDF', layout: 'stack', component: TaFilesPreviewPdfExample },
+    { title: 'Image', layout: 'stack', component: TaFilesPreviewImageExample },
     {
-      title: "Extension non prise en charge",
-      layout: "stack",
+      title: 'Extension non prise en charge',
+      layout: 'stack',
       description:
         "`getFileExtension()` ne reconnaît que pdf/docx/xls(x)/jpg/jpeg/png (voir `projects/utils/src/lib/utils/string.ts`) : toute autre extension affiche `files.slide.no-viewer` à la place d'un visualiseur.",
       component: TaFilesPreviewUnsupportedExample,

@@ -13,7 +13,6 @@ import { TaTranslationUI } from '../../../../translation.service';
   selector: 'ta-layout-header-default',
   templateUrl: './layout-header-default.component.html',
   styleUrl: './layout-header-default.component.scss',
-  standalone: true,
   imports: [NgTemplateOutlet, FontIconComponent, TranslateModule, MatMenuModule],
 })
 export class LayoutHeaderDefaultComponent extends TaBaseComponent {

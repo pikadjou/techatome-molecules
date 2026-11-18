@@ -1,25 +1,24 @@
-import { NgClass } from "@angular/common";
+import { NgClass } from '@angular/common';
 import {
   AfterViewInit,
   Component,
-  input,
   OnChanges,
   SimpleChanges,
+  input,
   viewChild,
-} from "@angular/core";
-import { MatDrawer, MatDrawerContainer } from "@angular/material/sidenav";
+} from '@angular/core';
+import { MatDrawer, MatDrawerContainer } from '@angular/material/sidenav';
 
 @Component({
-  selector: "ta-layout-with-panel",
-  templateUrl: "./layout-with-panel.component.html",
-  styleUrl: "./layout-with-panel.component.scss",
-  standalone: true,
+  selector: 'ta-layout-with-panel',
+  templateUrl: './layout-with-panel.component.html',
+  styleUrl: './layout-with-panel.component.scss',
   imports: [NgClass, MatDrawer, MatDrawerContainer],
 })
 export class LayoutWithPanelComponent implements OnChanges, AfterViewInit {
   open = input.required<boolean>();
 
-  drawer = viewChild<MatDrawer>("drawer");
+  drawer = viewChild<MatDrawer>('drawer');
 
   constructor() {}
 

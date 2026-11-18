@@ -1,14 +1,13 @@
-import { Component, input } from "@angular/core";
+import { Component, input, computed } from '@angular/core';
 
-import { TaSizes } from "@ta/styles";
+import { TaSizes } from '@ta/styles';
 
-import { BadgeComponent } from "../../badge/badge.component";
+import { BadgeComponent } from '../../badge/badge.component';
 
 @Component({
-  selector: "ta-department-professions",
-  templateUrl: "./professions.component.html",
-  styleUrl: "./professions.component.scss",
-  standalone: true,
+  selector: 'ta-department-professions',
+  templateUrl: './professions.component.html',
+  styleUrl: './professions.component.scss',
   imports: [BadgeComponent],
 })
 export class DepartmentProfessionsComponent {
@@ -20,16 +19,16 @@ export class DepartmentProfessionsComponent {
   /**
    * font-size
    */
-  fontSize = input<TaSizes>("xs");
+  fontSize = input<TaSizes>('xs');
 
   maxVisible = input<number | undefined>(undefined);
 
-  get visibleProfessions() {
+  readonly visibleProfessions = computed(() => {
     if (this.maxVisible()) {
       return this.professions().slice(0, this.maxVisible());
     }
     return this.professions();
-  }
+  });
 
   constructor() {}
 }

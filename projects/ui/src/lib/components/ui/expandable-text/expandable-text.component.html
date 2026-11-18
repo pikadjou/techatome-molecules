@@ -11,7 +11,7 @@
   @if (this.hasTooBigText) {
   <button (click)="this.toggleText()">
     {{
-      (this.showFullText
+      (this.showFullText()
         ? "ui.expandabletext.seeless"
         : "ui.expandabletext.seemore"
       ) | translate

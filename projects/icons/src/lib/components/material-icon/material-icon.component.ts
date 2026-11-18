@@ -11,7 +11,6 @@ import { TaSizes } from '@ta/styles';
   selector: 'ta-material-icon',
   templateUrl: './material-icon.component.html',
   styleUrl: './material-icon.component.scss',
-  standalone: true,
   imports: [NgClass, MatIconModule],
 })
 export class MaterialIconComponent {

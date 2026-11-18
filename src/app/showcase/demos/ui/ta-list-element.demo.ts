@@ -1,12 +1,19 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { BadgeComponent, ListContainerComponent, ListElementComponent, ListExtraInformationComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent } from "@ta/ui";
+import {
+  BadgeComponent,
+  ListContainerComponent,
+  ListElementComponent,
+  ListExtraInformationComponent,
+  ListSubTitleComponent,
+  ListTagComponent,
+  ListTitleComponent,
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-element-separator",
+  selector: 'app-ex-ta-list-element-separator',
   imports: [ListContainerComponent, ListElementComponent, ListSubTitleComponent, ListTitleComponent],
   template: `
     <ta-list-container>
@@ -25,9 +32,15 @@ import { ComponentDemo } from "../../demo.types";
 export class TaListElementSeparatorExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-element-flex-column",
-  imports: [BadgeComponent, ListContainerComponent, ListElementComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent],
+  selector: 'app-ex-ta-list-element-flex-column',
+  imports: [
+    BadgeComponent,
+    ListContainerComponent,
+    ListElementComponent,
+    ListSubTitleComponent,
+    ListTagComponent,
+    ListTitleComponent,
+  ],
   template: `
     <ta-list-container>
       <ta-list-element [flexColumn]="true">
@@ -42,9 +55,14 @@ export class TaListElementSeparatorExample {}
 export class TaListElementFlexColumnExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-element-action",
-  imports: [ListContainerComponent, ListElementComponent, ListExtraInformationComponent, ListSubTitleComponent, ListTitleComponent],
+  selector: 'app-ex-ta-list-element-action',
+  imports: [
+    ListContainerComponent,
+    ListElementComponent,
+    ListExtraInformationComponent,
+    ListSubTitleComponent,
+    ListTitleComponent,
+  ],
   template: `
     <ta-list-container>
       <ta-list-element (action)="this.clicks = this.clicks + 1">
@@ -61,19 +79,20 @@ export class TaListElementActionExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-list-element",
-  group: "Listes",
-  summary: "Ligne d'une liste : assemble titre, sous-titre, étiquette et information annexe projetés, avec un output `action`.",
+  id: 'ta-list-element',
+  group: 'Listes',
+  summary:
+    "Ligne d'une liste : assemble titre, sous-titre, étiquette et information annexe projetés, avec un output `action`.",
   examples: [
     {
-      title: "Séparateur",
-      description: "withSeparator (true par défaut) ajoute la bordure basse `.list-border` séparant les lignes.",
+      title: 'Séparateur',
+      description: 'withSeparator (true par défaut) ajoute la bordure basse `.list-border` séparant les lignes.',
       component: TaListElementSeparatorExample,
     },
     {
-      title: "Disposition en colonne",
+      title: 'Disposition en colonne',
       description:
-        "flexColumn ajoute `.responsive-container`, qui empile titres et étiquette en colonne sous 768px de large puis revient en ligne au-delà : sur cette page, en résolution bureau, le rendu ne se distingue pas de la disposition par défaut — vérifié dans list-element.component.scss.",
+        'flexColumn ajoute `.responsive-container`, qui empile titres et étiquette en colonne sous 768px de large puis revient en ligne au-delà : sur cette page, en résolution bureau, le rendu ne se distingue pas de la disposition par défaut — vérifié dans list-element.component.scss.',
       component: TaListElementFlexColumnExample,
     },
     {

@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ProgressCircleComponent } from "@ta/ui";
+import { ProgressCircleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-progress-circle-values",
+  selector: 'app-ex-ta-progress-circle-values',
   imports: [ProgressCircleComponent],
   template: `
     <div class="flex-row g-space-lg">
@@ -20,13 +19,14 @@ import { ComponentDemo } from "../../demo.types";
 export class TaProgressCircleValuesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-progress-circle",
-  group: "Progression",
-  summary: "Anneau de progression SVG, avec un pourcentage centré et un libellé optionnel au-dessus et en dessous.",
+  id: 'ta-progress-circle',
+  group: 'Progression',
+  summary: 'Anneau de progression SVG, avec un pourcentage centré et un libellé optionnel au-dessus et en dessous.',
   examples: [
     {
-      title: "Valeurs",
-      description: "`stroke-dashoffset` de l'anneau est calculé à partir de `progress` (0-100) ; le texte centré n'apparaît que si `progress` est un nombre valide (`canDisplayText`).",
+      title: 'Valeurs',
+      description:
+        "`stroke-dashoffset` de l'anneau est calculé à partir de `progress` (0-100) ; le texte centré n'apparaît que si `progress` est un nombre valide (`canDisplayText`).",
       component: TaProgressCircleValuesExample,
     },
   ],

@@ -7,7 +7,6 @@ import { FontIconComponent } from '@ta/icons';
   selector: 'ta-checkbox',
   templateUrl: './checkbox.component.html',
   styleUrl: './checkbox.component.scss',
-  standalone: true,
   imports: [FontIconComponent],
 })
 export class CheckboxComponent {

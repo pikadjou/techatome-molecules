@@ -2,37 +2,34 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  InputSignal,
   OnDestroy,
   SimpleChanges,
   input,
   viewChild,
-} from "@angular/core";
+} from '@angular/core';
 
-import {
-  ChartConfiguration,
-  ChartDataset,
-  ChartType,
-  DefaultDataPoint,
-} from "chart.js";
-import Chart from "chart.js/auto";
-import deepEqual from "fast-deep-equal";
+import { ChartConfiguration, ChartDataset, ChartType, DefaultDataPoint } from 'chart.js';
+import Chart from 'chart.js/auto';
+import deepEqual from 'fast-deep-equal';
 
-@Component({ standalone: true, template: "" })
+@Component({ standalone: true, template: '' })
 export abstract class BaseChartComponent<
   TType extends ChartType = ChartType,
   TData = DefaultDataPoint<TType>,
-  TLabel = unknown
-> implements AfterViewInit, OnDestroy
+  TLabel = unknown,
+>
+  implements AfterViewInit, OnDestroy
 {
   labels = input.required<TLabel[]>();
 
   datasets = input.required<ChartDataset<ChartType, TData>[]>();
 
-  chartOptions = input<ChartConfiguration["options"]>({});
+  chartOptions: InputSignal<ChartConfiguration['options']> = input<ChartConfiguration['options']>({});
 
   chartHeight = input<number>();
 
-  chartCanvas = viewChild.required<ElementRef<HTMLCanvasElement>>("chartCanvas");
+  chartCanvas = viewChild.required<ElementRef<HTMLCanvasElement>>('chartCanvas');
 
   public type!: TType;
 
@@ -50,14 +47,8 @@ export abstract class BaseChartComponent<
   }
   ngOnChanges(changes: SimpleChanges) {
     if (
-      !deepEqual(
-        changes["labels"]?.previousValue,
-        changes["labels"]?.currentValue
-      ) ||
-      !deepEqual(
-        changes["datasets"]?.previousValue,
-        changes["datasets"]?.currentValue
-      )
+      !deepEqual(changes['labels']?.previousValue, changes['labels']?.currentValue) ||
+      !deepEqual(changes['datasets']?.previousValue, changes['datasets']?.currentValue)
     ) {
       this.refreshChart();
     }

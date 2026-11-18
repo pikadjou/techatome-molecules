@@ -2,7 +2,7 @@
   @if (this.showToolbar()) {
     <ta-cms-editor-toolbar
       [activeTool]="this.activeTool()"
-      [labels]="this.toolbarLabels"
+      [labels]="this.toolbarLabels()"
       [enabledTools]="this.enabledTools()"
       (blockTool)="this.applyBlockTool($event)"
       (blockCommand)="this.applyBlockCommand($event)"

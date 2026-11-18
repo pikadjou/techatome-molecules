@@ -1,31 +1,30 @@
-import { NgClass } from "@angular/common";
-import { Component, input, output } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input, output } from '@angular/core';
 
-import { TaState } from "@ta/styles";
-import { StopPropagationDirective } from "@ta/utils";
+import { TaState } from '@ta/styles';
+import { StopPropagationDirective } from '@ta/utils';
 
 @Component({
-  selector: "ta-whatsapp-button",
-  templateUrl: "./whatsapp-button.component.html",
-  styleUrl: "./whatsapp-button.component.scss",
-  standalone: true,
+  selector: 'ta-whatsapp-button',
+  templateUrl: './whatsapp-button.component.html',
+  styleUrl: './whatsapp-button.component.scss',
   imports: [NgClass, StopPropagationDirective],
 })
 export class WhatsappButtonComponent {
   /**
    * Button state
    */
-  state = input<TaState>("classic");
+  state = input<TaState>('classic');
 
   /**
    * Button size
    */
-  size = input<"small" | "medium" | "large">("medium");
+  size = input<'small' | 'medium' | 'large'>('medium');
 
   /**
    * Display mode: 'full' shows logo + text, 'logo' shows only the logo
    */
-  mode = input<"full" | "logo">("full");
+  mode = input<'full' | 'logo'>('full');
 
   /**
    * Message to share via WhatsApp. If provided, clicking opens WhatsApp with this message.
@@ -42,7 +41,7 @@ export class WhatsappButtonComponent {
   constructor() {}
 
   public handleClick() {
-    if (this.state() === "classic") {
+    if (this.state() === 'classic') {
       const msg = this.message();
       if (msg) {
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');

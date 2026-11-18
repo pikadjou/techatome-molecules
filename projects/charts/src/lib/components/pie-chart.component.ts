@@ -1,20 +1,19 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { BaseChartComponent } from "./base-chart/base-chart.component";
+import { BaseChartComponent } from './base-chart/base-chart.component';
 
 @Component({
-  selector: "ta-pie-chart",
-  templateUrl: "./base-chart/base-chart.component.html",
-  styleUrl: "./base-chart/base-chart.component.scss",
-  standalone: true,
+  selector: 'ta-pie-chart',
+  templateUrl: './base-chart/base-chart.component.html',
+  styleUrl: './base-chart/base-chart.component.scss',
   imports: [],
 })
-export class TaChartPieComponent extends BaseChartComponent<"pie"> {
+export class TaChartPieComponent extends BaseChartComponent<'pie'> {
   radius = input<number>();
 
   constructor() {
     super();
 
-    this.type = "pie";
+    this.type = 'pie';
   }
 }

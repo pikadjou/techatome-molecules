@@ -2,8 +2,8 @@
   "name": "@ta/claude-plugin",
   "version": "3.31.0-beta.11",
   "peerDependencies": {
-    "@angular/common": "^18.2.0",
-    "@angular/core": "^18.2.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

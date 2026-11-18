@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TypedTemplateDirective } from '@lib/utils/directive/type-template-directive';
@@ -8,8 +8,8 @@ interface TestContext {
 }
 
 @Component({
-  standalone: true,
   imports: [TypedTemplateDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template [typedTemplate]="typeToken" let-item>
       <span>{{ item.name }}</span>
@@ -40,10 +40,7 @@ describe('TypedTemplateDirective', () => {
   });
 
   it('should return true from template context guard', () => {
-    const result = TypedTemplateDirective.ngTemplateContextGuard(
-      {} as any,
-      {} as any
-    );
+    const result = TypedTemplateDirective.ngTemplateContextGuard({} as any, {} as any);
     expect(result).toBe(true);
   });
 });

@@ -3,8 +3,8 @@
     <img
       [src]="this.user().picture"
       [ngStyle]="{
-        'width.px': this.sizeValue ?? 48,
-        'height.px': this.sizeValue ?? 48,
+        'width.px': this.sizeValue() ?? 48,
+        'height.px': this.sizeValue() ?? 48,
       }"
       class="user-image"
       [class.squircle]="this.shape() === 'squircle'"
@@ -13,14 +13,14 @@
 } @else if (this.defaultType() === 'trigram') {
   <ta-trigram
     [value]="this.getTrigram()"
-    [size]="this.sizeValue ?? 48"
+    [size]="this.sizeValue() ?? 48"
     [shape]="this.shape()"
     [tone]="this.tone()"
   ></ta-trigram>
 } @else if (this.defaultType() === 'initials') {
   <ta-trigram
     [value]="this.getInitials()"
-    [size]="this.sizeValue ?? 48"
+    [size]="this.sizeValue() ?? 48"
     [shape]="this.shape()"
     [tone]="this.tone()"
   ></ta-trigram>
@@ -28,8 +28,8 @@
   <div
     class="profile-icon"
     [ngStyle]="{
-      'width.px': this.sizeValue ?? 48,
-      'height.px': this.sizeValue ?? 48,
+      'width.px': this.sizeValue() ?? 48,
+      'height.px': this.sizeValue() ?? 48,
     }"
   >
     <ta-font-icon name="profil-picture" [type]="this.size()"></ta-font-icon>

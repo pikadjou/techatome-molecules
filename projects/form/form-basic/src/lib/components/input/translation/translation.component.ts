@@ -1,5 +1,5 @@
 import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { Component, OnInit, TemplateRef, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, input, signal } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { InputBase, InputTranslation } from '@ta/form-model';
@@ -13,7 +13,6 @@ import { Culture, TaBaseComponent, extractEnum } from '@ta/utils';
   selector: 'ta-input-translation',
   templateUrl: './translation.component.html',
   styleUrl: './translation.component.scss',
-  standalone: true,
   imports: [
     NgClass,
     NgTemplateOutlet,
@@ -26,18 +25,13 @@ import { Culture, TaBaseComponent, extractEnum } from '@ta/utils';
   ],
 })
 export class InputTranslationComponent extends TaBaseComponent implements OnInit {
-  inputModel = input.required<InputTranslation>({ alias: 'input' });
+  input = input.required<InputTranslation>();
   inputsTemplate = input.required<TemplateRef<any>>();
 
-  // Getter for backward compatibility
-  get input(): InputTranslation {
-    return this.inputModel();
-  }
-
   public cultureList = extractEnum(Culture, true);
-  public cultureMenu: Menu | null = null;
+  public readonly cultureMenu = signal<Menu | null>(null);
 
-  public currentCulture: string = Culture[Culture.FR_BE];
+  public readonly currentCulture = signal<string>(Culture[Culture.FR_BE]);
 
   constructor() {
     super();
@@ -45,7 +39,7 @@ export class InputTranslationComponent extends TaBaseComponent implements OnInit
 
   ngOnInit() {
     this._registerSubscription(
-      this.input.listChanged$.subscribe({
+      this.input().listChanged$.subscribe({
         next: () => this._renderMenu(),
       })
     );
@@ -53,27 +47,27 @@ export class InputTranslationComponent extends TaBaseComponent implements OnInit
   }
 
   public changeSelection(culture: string) {
-    this.currentCulture = culture;
+    this.currentCulture.set(culture);
   }
 
   public add(culture: string) {
-    this.input.add(culture);
+    this.input().add(culture);
     this.changeSelection(culture);
   }
 
   public remove(culture: string) {
-    this.input.remove(culture);
+    this.input().remove(culture);
   }
 
   public hasKey(culture: string) {
     return this.getKeys().includes(culture);
   }
   public getKeys() {
-    return Object.keys(this.input.inputsGroup);
+    return Object.keys(this.input().inputsGroup);
   }
 
   public getInputs(culture: string) {
-    return this.input.inputsGroup[culture];
+    return this.input().inputsGroup[culture];
   }
 
   public trackByFn(_: number, key: string) {
@@ -85,18 +79,20 @@ export class InputTranslationComponent extends TaBaseComponent implements OnInit
   }
 
   private _renderMenu() {
-    this.cultureMenu = new Menu({
+    this.cultureMenu.set(
+      new Menu({
       elements: this.getKeys().map(
         cul =>
           new MenuBase({
             key: cul,
             label: cul,
             order: 1,
-            defaultOpen: this.currentCulture === cul,
+            defaultOpen: this.currentCulture() === cul,
             callback: () => this.changeSelection(cul),
           })
       ),
       direction: 'horizontal',
-    });
+    })
+    );
   }
 }

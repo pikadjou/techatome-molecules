@@ -1,36 +1,24 @@
-import { AsyncPipe } from "@angular/common";
-import { Component, input } from "@angular/core";
-import { RouterModule } from "@angular/router";
+import { AsyncPipe } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { FontIconComponent, LocalIconComponent } from "@ta/icons";
-import { TaBaseComponent } from "@ta/utils";
+import { FontIconComponent, LocalIconComponent } from '@ta/icons';
+import { TaBaseComponent } from '@ta/utils';
 
-import {
-  getFontIcon,
-  getIcon,
-  hasFontIcon,
-  hasIconImage,
-} from "../../helpers/icon-manager";
-import { MenuAction } from "../../models/menu/item/action";
-import { MenuBase } from "../../models/menu/item/base";
-import { MenuIcon } from "../../models/menu/item/icon";
-import { Menu } from "../../models/menu/menu";
-import { TaTranslationMenu } from "../../translation.service";
+import { getFontIcon, getIcon, hasFontIcon, hasIconImage } from '../../helpers/icon-manager';
+import { MenuAction } from '../../models/menu/item/action';
+import { MenuBase } from '../../models/menu/item/base';
+import { MenuIcon } from '../../models/menu/item/icon';
+import { Menu } from '../../models/menu/menu';
+import { TaTranslationMenu } from '../../translation.service';
 
 @Component({
-  selector: "ta-context-menu",
-  templateUrl: "./context-menu.component.html",
-  styleUrl: "./context-menu.component.scss",
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    RouterModule,
-    TranslateModule,
-    FontIconComponent,
-    LocalIconComponent,
-  ],
+  selector: 'ta-context-menu',
+  templateUrl: './context-menu.component.html',
+  styleUrl: './context-menu.component.scss',
+  imports: [AsyncPipe, RouterModule, TranslateModule, FontIconComponent, LocalIconComponent],
 })
 export class ContextMenuComponent extends TaBaseComponent {
   menu = input.required<Menu>();
@@ -57,9 +45,9 @@ export class ContextMenuComponent extends TaBaseComponent {
   }
 
   public getLink(item: MenuIcon | MenuAction | MenuBase) {
-    if (item.link && item.link !== "") return item.link;
+    if (item.link && item.link !== '') return item.link;
 
-    return "";
+    return '';
   }
 
   public getRoute(item: MenuIcon | MenuAction | MenuBase) {

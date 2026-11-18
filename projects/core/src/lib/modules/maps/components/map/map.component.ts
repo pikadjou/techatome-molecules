@@ -1,5 +1,14 @@
 import { HttpClient } from '@angular/common/http';
-import { AfterViewInit, Component, computed, inject, input, signal, viewChild, viewChildren } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
 import { GoogleMap, GoogleMapsModule, MapInfoWindow, MapMarker } from '@angular/google-maps';
 
 import { MarkerClusterer } from '@googlemaps/markerclusterer';
@@ -40,7 +49,6 @@ interface RoutesApiResponse {
 
 @Component({
   selector: 'ta-google-maps',
-  standalone: true,
   imports: [GoogleMapsModule, TranslatePipe],
   templateUrl: './map.component.html',
   styleUrl: './map.component.scss',

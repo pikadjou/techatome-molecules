@@ -1,21 +1,15 @@
-import { JsonPipe } from "@angular/common";
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 
-import { ButtonComponent } from "@ta/ui";
-import {
-  EditorInputComponent,
-  EditorInputSavedData,
-  EditorToolType,
-  WysiswgBlockData,
-} from "@ta/wysiswyg";
+import { ButtonComponent } from '@ta/ui';
+import { EditorInputComponent, EditorInputSavedData, EditorToolType, WysiswgBlockData } from '@ta/wysiswyg';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-cms-editor-input-empty",
+  selector: 'app-ex-ta-cms-editor-input-empty',
   imports: [EditorInputComponent],
   template: ` <ta-cms-editor-input [placeholder]="'Commencez à écrire…'"></ta-cms-editor-input> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,8 +17,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCmsEditorInputEmptyExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-cms-editor-input-initial",
+  selector: 'app-ex-ta-cms-editor-input-initial',
   imports: [EditorInputComponent],
   template: `
     <ta-cms-editor-input
@@ -38,27 +31,27 @@ export class TaCmsEditorInputEmptyExample {}
 })
 export class TaCmsEditorInputInitialExample {
   initialBlocks: WysiswgBlockData[] = [
-    { id: "h1", type: "header", data: { text: "Article d'exemple", level: 2 } },
+    { id: 'h1', type: 'header', data: { text: "Article d'exemple", level: 2 } },
     {
-      id: "p1",
-      type: "paragraph",
-      data: { text: "Cet éditeur repose sur <b>EditorJS</b> et prend en charge plusieurs types de blocs." },
+      id: 'p1',
+      type: 'paragraph',
+      data: { text: 'Cet éditeur repose sur <b>EditorJS</b> et prend en charge plusieurs types de blocs.' },
     },
     {
-      id: "l1",
-      type: "list",
+      id: 'l1',
+      type: 'list',
       data: {
-        style: "unordered",
-        items: ["Titres", "Mise en forme (gras, italique)", "Citations et séparateurs", "Mentions d'utilisateur (@)"],
+        style: 'unordered',
+        items: ['Titres', 'Mise en forme (gras, italique)', 'Citations et séparateurs', "Mentions d'utilisateur (@)"],
       },
     },
   ];
 
   // `users` alimente l'outil de mention : taper « @ » dans l'éditeur propose cette liste.
   users = [
-    { id: "u1", name: "Alice Martin" },
-    { id: "u2", name: "Bob Dupont" },
-    { id: "u3", name: "Claire Fontaine" },
+    { id: 'u1', name: 'Alice Martin' },
+    { id: 'u2', name: 'Bob Dupont' },
+    { id: 'u3', name: 'Claire Fontaine' },
   ];
 
   blockCount = signal(this.initialBlocks.length);
@@ -69,8 +62,7 @@ export class TaCmsEditorInputInitialExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-cms-editor-input-save",
+  selector: 'app-ex-ta-cms-editor-input-save',
   imports: [EditorInputComponent, ButtonComponent, JsonPipe],
   template: `
     <div class="flex-row g-space-sm">
@@ -91,7 +83,7 @@ export class TaCmsEditorInputInitialExample {
 })
 export class TaCmsEditorInputSaveExample {
   initialBlocks: WysiswgBlockData[] = [
-    { id: "p1", type: "paragraph", data: { text: "Modifiez ce texte, puis cliquez sur « Enregistrer »." } },
+    { id: 'p1', type: 'paragraph', data: { text: 'Modifiez ce texte, puis cliquez sur « Enregistrer ».' } },
   ];
 
   // `requestSave$` et `clear$` pilotent l'éditeur depuis l'extérieur — une barre
@@ -107,8 +99,7 @@ export class TaCmsEditorInputSaveExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-cms-editor-input-max-height",
+  selector: 'app-ex-ta-cms-editor-input-max-height',
   imports: [EditorInputComponent],
   template: `
     <ta-cms-editor-input [initValue]="this.blocks" [maxHeight]="true" [enabledTools]="this.tools">
@@ -120,44 +111,44 @@ export class TaCmsEditorInputMaxHeightExample {
   // `maxHeight` limite l'éditeur à 300px avec défilement interne (voir la classe
   // `.max-height` dans input.component.scss).
   blocks: WysiswgBlockData[] = [
-    { id: "h1", type: "header", data: { text: "Sommaire", level: 2 } },
-    { id: "p1", type: "paragraph", data: { text: "Premier paragraphe." } },
-    { id: "p2", type: "paragraph", data: { text: "Deuxième paragraphe." } },
-    { id: "p3", type: "paragraph", data: { text: "Troisième paragraphe." } },
+    { id: 'h1', type: 'header', data: { text: 'Sommaire', level: 2 } },
+    { id: 'p1', type: 'paragraph', data: { text: 'Premier paragraphe.' } },
+    { id: 'p2', type: 'paragraph', data: { text: 'Deuxième paragraphe.' } },
+    { id: 'p3', type: 'paragraph', data: { text: 'Troisième paragraphe.' } },
     {
-      id: "p4",
-      type: "paragraph",
+      id: 'p4',
+      type: 'paragraph',
       data: { text: "Quatrième paragraphe : le défilement apparaît dans le cadre de l'éditeur, pas dans la page." },
     },
   ];
 
   // `enabledTools` restreint la palette de blocs proposée par le bouton « + ».
-  tools: EditorToolType[] = ["header", "list", "quote"];
+  tools: EditorToolType[] = ['header', 'list', 'quote'];
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-cms-editor-input",
-  group: "Éditeur riche",
-  summary: "Éditeur de contenu riche (EditorJS), piloté par un modèle de blocs et une sauvegarde externe.",
+  id: 'ta-cms-editor-input',
+  group: 'Éditeur riche',
+  summary: 'Éditeur de contenu riche (EditorJS), piloté par un modèle de blocs et une sauvegarde externe.',
   examples: [
-    { title: "Vide", layout: "stack", component: TaCmsEditorInputEmptyExample },
+    { title: 'Vide', layout: 'stack', component: TaCmsEditorInputEmptyExample },
     {
-      title: "Contenu initial et mentions",
-      layout: "stack",
-      description: "Le compteur se met à jour à chaque modification, via la sortie `changed`.",
+      title: 'Contenu initial et mentions',
+      layout: 'stack',
+      description: 'Le compteur se met à jour à chaque modification, via la sortie `changed`.',
       component: TaCmsEditorInputInitialExample,
     },
     {
-      title: "Sauvegarde pilotée",
-      layout: "stack",
+      title: 'Sauvegarde pilotée',
+      layout: 'stack',
       description:
         "« Enregistrer » déclenche `save()` via l'entrée `requestSave$` ; « Vider » vide l'éditeur via `clear$`. Le JSON affiché est le dernier événement `saved`.",
       component: TaCmsEditorInputSaveExample,
     },
     {
-      title: "Hauteur limitée et outils restreints",
-      layout: "stack",
-      description: "Cadre limité à 300px avec défilement ; seuls Titre, Liste et Citation restent disponibles.",
+      title: 'Hauteur limitée et outils restreints',
+      layout: 'stack',
+      description: 'Cadre limité à 300px avec défilement ; seuls Titre, Liste et Citation restent disponibles.',
       component: TaCmsEditorInputMaxHeightExample,
     },
   ],

@@ -11,7 +11,6 @@ import { ComponentDemo } from '../../demo.types';
 registerLocaleData(localeFr);
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-files-preview-modal-toggle',
   imports: [ButtonComponent, PreviewModal],
   template: `
@@ -36,7 +35,6 @@ export class TaFilesPreviewModalToggleExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-files-preview-modal-gallery',
   imports: [ButtonComponent, PreviewModal],
   template: `
@@ -90,7 +88,6 @@ export class TaFilesPreviewModalGalleryExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-files-preview-modal-signed',
   imports: [ButtonComponent, PreviewModal],
   template: `

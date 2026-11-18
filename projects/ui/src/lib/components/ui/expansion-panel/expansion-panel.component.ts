@@ -1,7 +1,7 @@
-import { Component, input, TemplateRef } from "@angular/core";
-import { MatExpansionModule } from "@angular/material/expansion";
+import { Component, TemplateRef, input } from '@angular/core';
+import { MatExpansionModule } from '@angular/material/expansion';
 
-import { TaBaseComponent } from "@ta/utils";
+import { TaBaseComponent } from '@ta/utils';
 
 export interface ExpansionPanelInput {
   title: TemplateRef<any>;
@@ -9,10 +9,9 @@ export interface ExpansionPanelInput {
   context?: object;
 }
 @Component({
-  selector: "ta-expansion-panel",
-  templateUrl: "./expansion-panel.component.html",
-  styleUrl: "./expansion-panel.component.scss",
-  standalone: true,
+  selector: 'ta-expansion-panel',
+  templateUrl: './expansion-panel.component.html',
+  styleUrl: './expansion-panel.component.scss',
   imports: [MatExpansionModule],
 })
 export class TaExpansionPanelComponent extends TaBaseComponent {

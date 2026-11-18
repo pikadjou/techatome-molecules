@@ -12,7 +12,6 @@ import { TaTranslationUI } from '../../../../translation.service';
   selector: 'ta-layout-not-found',
   templateUrl: './not-found.component.html',
   styleUrl: './not-found.component.scss',
-  standalone: true,
   imports: [FontIconComponent, TranslateModule, ButtonComponent],
 })
 export class LayoutNotFoundComponent extends TaBaseComponent {

@@ -18,7 +18,6 @@ export type InputImagesModalInput = {
   selector: 'ta-input-images-modal',
   styleUrl: './input-images-modal.component.scss',
   templateUrl: './input-images-modal.component.html',
-  standalone: true,
   imports: [AsyncPipe, DualButtonComponent, FileListComponent, TaModalComponent],
 })
 export class InputImageModal extends TaBaseModal<InputImagesModalInput, string[]> {

@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { UploadComponent } from "@ta/form-input";
-import { InputUpload } from "@ta/form-model";
+import { UploadComponent } from '@ta/form-input';
+import { InputUpload } from '@ta/form-model';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-input-upload-basic",
+  selector: 'app-ex-ta-input-upload-basic',
   imports: [UploadComponent],
   template: ` <ta-input-upload [input]="this.model" [standalone]="true"></ta-input-upload> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,30 +14,31 @@ import { ComponentDemo } from "../../demo.types";
 export class TaInputUploadBasicExample {
   // Sans `confirmButton`, chaque fichier déposé est validé (`this.input.confirmValue(...)`)
   // dès la fin de son téléversement, sans étape de confirmation manuelle.
-  model = new InputUpload({ key: "documents", label: "Documents" });
+  model = new InputUpload({ key: 'documents', label: 'Documents' });
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-input-upload-confirm",
+  selector: 'app-ex-ta-input-upload-confirm',
   imports: [UploadComponent],
   template: ` <ta-input-upload [input]="this.model" [standalone]="true"></ta-input-upload> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaInputUploadConfirmExample {
-  model = new InputUpload({ key: "documents-confirm", label: "Documents (validation manuelle)", confirmButton: true });
+  model = new InputUpload({ key: 'documents-confirm', label: 'Documents (validation manuelle)', confirmButton: true });
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-input-upload",
-  group: "Média",
-  summary: "Zone de dépôt de fichiers, avec barre de progression simulée et téléversement réel via `TaDocumentsService`.",
+  id: 'ta-input-upload',
+  group: 'Média',
+  summary:
+    'Zone de dépôt de fichiers, avec barre de progression simulée et téléversement réel via `TaDocumentsService`.',
   examples: [
-    { title: "Zone de dépôt", layout: "stack", component: TaInputUploadBasicExample },
+    { title: 'Zone de dépôt', layout: 'stack', component: TaInputUploadBasicExample },
     {
-      title: "Avec confirmation manuelle",
-      layout: "stack",
-      description: "`confirmButton: true` fait apparaître un bouton « Valider », désactivé tant qu'un fichier de la liste n'a pas atteint 100 %.",
+      title: 'Avec confirmation manuelle',
+      layout: 'stack',
+      description:
+        "`confirmButton: true` fait apparaître un bouton « Valider », désactivé tant qu'un fichier de la liste n'a pas atteint 100 %.",
       component: TaInputUploadConfirmExample,
     },
   ],

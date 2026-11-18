@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   BannerComponent,
@@ -7,16 +7,15 @@ import {
   LinkComponent,
   LogoComponent,
   NewComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « basics » @ta/ui — composants de base sans dépendance.
  * Route: /e2e-harness/ui-basics
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-basics",
+  selector: 'app-case-ui-basics',
   imports: [
     BannerComponent,
     BenefitItemComponent,

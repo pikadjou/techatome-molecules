@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   ButtonComponent,
@@ -11,13 +11,12 @@ import {
   LayoutTitleComponent,
   TextComponent,
   TitleComponent,
-} from "@ta/ui";
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-layout-page-anatomy",
+  selector: 'app-ex-ta-layout-page-anatomy',
   imports: [
     LayoutPageComponent,
     LayoutHeaderComponent,
@@ -50,7 +49,10 @@ import { ComponentDemo } from "../../demo.types";
 
       <ta-card>
         <ta-card-content>
-          <ta-text>Contenu principal — projeté sans sélecteur, il tombe dans la zone .layout-page-content (max-width via .max-container).</ta-text>
+          <ta-text
+            >Contenu principal — projeté sans sélecteur, il tombe dans la zone .layout-page-content (max-width via
+            .max-container).</ta-text
+          >
         </ta-card-content>
       </ta-card>
     </ta-layout-page>
@@ -60,13 +62,14 @@ import { ComponentDemo } from "../../demo.types";
 export class TaLayoutPageAnatomyExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-layout-page",
-  group: "Mise en page",
-  summary: "Squelette de page complète : distribue son contenu projeté en quatre zones fixes — en-tête, titre, contenu principal et navigation.",
+  id: 'ta-layout-page',
+  group: 'Mise en page',
+  summary:
+    'Squelette de page complète : distribue son contenu projeté en quatre zones fixes — en-tête, titre, contenu principal et navigation.',
   examples: [
     {
-      title: "Composition complète",
-      layout: "stack",
+      title: 'Composition complète',
+      layout: 'stack',
       description:
         "`ta-layout-page` route son contenu projeté par sélecteur (vérifié dans layout-page.component.html) : `ta-layout-header` et `ta-layout-title` vont chacun dans leur zone nommée, tout le reste (ici la carte de contenu) tombe dans la zone par défaut `.layout-page-content`. `ta-layout-nav` a un traitement particulier : le composant récupère l'élément `ta-layout-nav` projeté puis le réinjecte à l'intérieur de son **propre** `ta-layout-nav` interne — la barre d'onglets se retrouve donc doublement enveloppée par la classe `.header` de `LayoutNavComponent`, sans effet visuel puisque ce composant n'a aucun style propre.",
       component: TaLayoutPageAnatomyExample,

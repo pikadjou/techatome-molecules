@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { BulletComponent } from "@ta/ui";
+import { BulletComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-bullet-types",
+  selector: 'app-ex-ta-bullet-types',
   imports: [BulletComponent],
   template: `
     <ta-bullet type="default"></ta-bullet>
@@ -22,8 +21,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaBulletTypesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-bullet-sizes",
+  selector: 'app-ex-ta-bullet-sizes',
   imports: [BulletComponent],
   template: `
     <ta-bullet type="success" size="xs"></ta-bullet>
@@ -36,8 +34,7 @@ export class TaBulletTypesExample {}
 export class TaBulletSizesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-bullet-notif",
+  selector: 'app-ex-ta-bullet-notif',
   imports: [BulletComponent],
   template: `<ta-bullet type="notif">12</ta-bullet>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,15 +42,24 @@ export class TaBulletSizesExample {}
 export class TaBulletNotifExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-bullet",
-  group: "Affichage",
-  summary: "Puce colorée, ronde par défaut, avec un contenu projeté pour le type `notif`.",
+  id: 'ta-bullet',
+  group: 'Affichage',
+  summary: 'Puce colorée, ronde par défaut, avec un contenu projeté pour le type `notif`.',
   examples: [
-    { title: "Types", description: "Les huit valeurs de `type` (`ColorType | \"notif\"`), chacune stylée dans `bullet.component.scss`.", component: TaBulletTypesExample },
-    { title: "Tailles", description: "`size` (`xs`/`sm`/`md`/`lg` ici) fixe le diamètre.", component: TaBulletSizesExample },
     {
-      title: "Avec contenu",
-      description: "`type=\"notif\"` fixe une taille de 16px indépendante de `size` et est pensé pour projeter un court contenu, ici un compteur.",
+      title: 'Types',
+      description: 'Les huit valeurs de `type` (`ColorType | "notif"`), chacune stylée dans `bullet.component.scss`.',
+      component: TaBulletTypesExample,
+    },
+    {
+      title: 'Tailles',
+      description: '`size` (`xs`/`sm`/`md`/`lg` ici) fixe le diamètre.',
+      component: TaBulletSizesExample,
+    },
+    {
+      title: 'Avec contenu',
+      description:
+        '`type="notif"` fixe une taille de 16px indépendante de `size` et est pensé pour projeter un court contenu, ici un compteur.',
       component: TaBulletNotifExample,
     },
   ],

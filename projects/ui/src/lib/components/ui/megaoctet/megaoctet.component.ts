@@ -1,17 +1,16 @@
-import { Component, input } from "@angular/core";
+import { Component, input, computed } from '@angular/core';
 
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { FontIconComponent } from "@ta/icons";
-import { octetsToMo, roundToDecimal } from "@ta/utils";
+import { FontIconComponent } from '@ta/icons';
+import { octetsToMo, roundToDecimal } from '@ta/utils';
 
-import { TaTranslationUI } from "../../../translation.service";
+import { TaTranslationUI } from '../../../translation.service';
 
 @Component({
-  selector: "ta-megaoctet",
-  templateUrl: "./megaoctet.component.html",
-  styleUrl: "./megaoctet.component.scss",
-  standalone: true,
+  selector: 'ta-megaoctet',
+  templateUrl: './megaoctet.component.html',
+  styleUrl: './megaoctet.component.scss',
   imports: [FontIconComponent, TranslateModule],
 })
 export class MegaoctetComponent {
@@ -23,7 +22,5 @@ export class MegaoctetComponent {
     TaTranslationUI.getInstance();
   }
 
-  get megaoctet() {
-    return roundToDecimal(octetsToMo(this.octet()), 2);
-  }
+  readonly megaoctet = computed(() => roundToDecimal(octetsToMo(this.octet()), 2));
 }

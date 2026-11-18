@@ -1,34 +1,36 @@
-import { Component } from "@angular/core";
+import { Component, computed } from '@angular/core';
 
-import { InputImages } from "@ta/form-model";
-import { UserLogoComponent } from "@ta/ui";
+import { InputImages } from '@ta/form-model';
+import { UserLogoComponent } from '@ta/ui';
 
-import { TaAbstractInputComponent } from "../../abstract.component";
+import { TaAbstractInputComponent } from '../../abstract.component';
+import { inputValue } from '../../../helpers/input-signals';
 
 @Component({
-  selector: "ta-input-image",
-  templateUrl: "./input-image.component.html",
-  styleUrl: "./input-image.component.scss",
-  standalone: true,
+  selector: 'ta-input-image',
+  templateUrl: './input-image.component.html',
+  styleUrl: './input-image.component.scss',
   imports: [UserLogoComponent],
 })
 export class InputImageComponent extends TaAbstractInputComponent<InputImages> {
-  get selection() {
-    return this.input.value?.map((value) => value.url);
-  }
+  private readonly _value = inputValue(this.input);
 
-  get userInfo() {
-    return this.selection?.map((selection) => ({
-      picture: selection,
-      firstname: "",
-      lastname: "",
-    }))[0];
-  }
+  public readonly selection = computed(() => this._value()?.map(value => value.url));
 
-  get isLimitReached(): boolean {
-    if (this.input.limit == null) {
+  public readonly userInfo = computed(
+    () =>
+      this.selection()?.map(selection => ({
+        picture: selection,
+        firstname: '',
+        lastname: '',
+      }))[0]
+  );
+
+  public readonly isLimitReached = computed(() => {
+    const limit = this.input().limit;
+    if (limit == null) {
       return false;
     }
-    return (this.input.value?.length ?? 0) >= this.input.limit;
-  }
+    return (this._value()?.length ?? 0) >= limit;
+  });
 }

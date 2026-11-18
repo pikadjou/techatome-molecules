@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ButtonComponent, LayoutFlexComponent, TextComponent, TitleComponent } from "@ta/ui";
+import { ButtonComponent, LayoutFlexComponent, TextComponent, TitleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-layout-flex-panels",
+  selector: 'app-ex-ta-layout-flex-panels',
   imports: [LayoutFlexComponent, TitleComponent, TextComponent, ButtonComponent],
   template: `
     <ta-layout-flex [allowClose]="true">
@@ -33,13 +32,14 @@ import { ComponentDemo } from "../../demo.types";
 export class TaLayoutFlexPanelsExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-layout-flex",
-  group: "Mise en page",
-  summary: "Disposition à trois zones (gauche, centre, droite) repliables, chacune projetée via un attribut `left` / `center` / `right`.",
+  id: 'ta-layout-flex',
+  group: 'Mise en page',
+  summary:
+    'Disposition à trois zones (gauche, centre, droite) repliables, chacune projetée via un attribut `left` / `center` / `right`.',
   examples: [
     {
-      title: "Trois zones repliables (allowClose=true)",
-      layout: "stack",
+      title: 'Trois zones repliables (allowClose=true)',
+      layout: 'stack',
       description:
         "Bug de bibliothèque vérifié en conditions réelles (chargement de src/app/e2e-harness/cases/ui-layout.case.ts dans le navigateur) : le template de `LayoutFlexComponent` instancie chaque zone via `<ng-template [ngTemplateOutlet]=\"...\">`, mais `NgTemplateOutlet` est absent du tableau `imports` du composant (layout-flex.component.ts) — Angular lève `NG0303` pour les trois zones et **aucun contenu projeté (`left` / `center` / `right`) ne s'affiche**, quel que soit ce qu'on y place ci-dessus. Seuls le squelette à deux colonnes (`.main` / `.second`, bordures) et les boutons de bascule à droite de chaque zone (visibles avec `allowClose=true`, appelant `toggle()` qui ne dépend pas du template cassé) restent fonctionnels : cliquer une icône change bien de sens (flèche d'expansion / de réduction). Sous 1400px de large, `.center` passe sous `.left` (media query dans layout-flex.component.scss) ; sous 992px (`isLessThanLG$`), le composant réduit `view` à `['left']` seul à l'initialisation. Bug hors périmètre de cette vitrine, signalé ici plutôt que corrigé.",
       component: TaLayoutFlexPanelsExample,

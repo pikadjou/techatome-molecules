@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { OnRenderDirective } from '@lib/utils/directive/on-render.directive';
 
 @Component({
-  standalone: true,
   imports: [OnRenderDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div TaOnRender [onRender]="renderTrigger()" (rendered)="onRendered()">Content</div>`,
 })
 class TestHostComponent {

@@ -1,21 +1,21 @@
-import { Component, TemplateRef } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component, TemplateRef } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
+import { MenuItemComponent } from '@lib/menu/components/menu/item/menu-item.component';
 import { MenuAction } from '@lib/menu/models/menu/item/action';
 import { MenuBase } from '@lib/menu/models/menu/item/base';
 import { MenuIcon } from '@lib/menu/models/menu/item/icon';
 import { MenuPanel } from '@lib/menu/models/menu/item/panel';
-import { MenuItemComponent } from '@lib/menu/components/menu/item/menu-item.component';
 
 @Component({
-  standalone: true,
   imports: [MenuItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<ta-menu-item [item]="item" [styleType]="styleType"></ta-menu-item>',
 })
 class TestHostComponent {

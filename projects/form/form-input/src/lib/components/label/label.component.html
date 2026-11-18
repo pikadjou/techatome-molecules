@@ -1,11 +1,11 @@
-@if(this.inputModel().label) {
+@if(this.input().label) {
 <label
   class="form-label"
   [class.form-label--choice]="this.variant() === 'choice'"
   [class.mb-space-sm]="this.withMarginBottom()"
 >
-  {{ this.inputModel().label | translate }}
-  @for (validator of this.inputModel().validators; track validator) {
+  {{ this.input().label | translate }}
+  @for (validator of this.input().validators; track validator) {
   <span>
     @if(validator === validators.required) {
     <span> * </span>

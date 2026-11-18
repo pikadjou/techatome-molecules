@@ -21,7 +21,6 @@ const OPERATOR_SYMBOLS: Partial<Record<FilterType, string>> = {
   selector: 'ta-grid-tags',
   templateUrl: './tags.component.html',
   styleUrl: './tags.component.scss',
-  standalone: true,
   imports: [TranslatePipe, PluralTranslatePipe, BadgeComponent, TextComponent, ButtonComponent],
 })
 export class TaGridTagsComponent extends TaAbstractGridComponent<unknown> {

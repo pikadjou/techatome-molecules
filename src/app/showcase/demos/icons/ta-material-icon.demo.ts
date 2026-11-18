@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { MaterialIconComponent } from "@ta/icons";
-import { TextComponent } from "@ta/ui";
+import { MaterialIconComponent } from '@ta/icons';
+import { TextComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-material-icon-styles",
+  selector: 'app-ex-ta-material-icon-styles',
   imports: [MaterialIconComponent, TextComponent],
   template: `
     <div class="flex-column align-center g-space-xs">
@@ -36,8 +35,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaMaterialIconStylesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-material-icon-sizes",
+  selector: 'app-ex-ta-material-icon-sizes',
   imports: [MaterialIconComponent, TextComponent],
   template: `
     <div class="flex-column align-center g-space-xs">
@@ -62,18 +60,19 @@ export class TaMaterialIconStylesExample {}
 export class TaMaterialIconSizesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-material-icon",
-  group: "Icônes",
-  summary: "Icône Material rendue par un `<mat-icon>` dont le nom de ligature est projeté, en quatre variantes de style.",
+  id: 'ta-material-icon',
+  group: 'Icônes',
+  summary:
+    'Icône Material rendue par un `<mat-icon>` dont le nom de ligature est projeté, en quatre variantes de style.',
   examples: [
     {
-      title: "Styles",
+      title: 'Styles',
       description:
         "Le nom de la ligature est projeté (`<ng-content>`), pas passé en input, à la différence de `ta-font-icon`. `outline`/`sharp`/`round`/`dualTone` sélectionnent chacun une classe CSS distincte (`getDisplayStyle()`) ; si plusieurs sont à `true` en même temps, seul le premier dans cet ordre l'emporte. Seule la police Google `Material Icons` par défaut est importée dans ce dépôt (`ta/_index.scss`) — les polices `Material Icons Outlined/Sharp/Round/Two-tone` que ces classes attendent ne le sont pas, donc ces quatre variantes restent ici visuellement identiques au style par défaut.",
       component: TaMaterialIconStylesExample,
     },
     {
-      title: "Tailles",
+      title: 'Tailles',
       description:
         "`type` compose la classe `icon-${type}` (`getTypeStyle()`). Sur les sept valeurs de `TaSizes` plus la chaîne vide par défaut, seules `sm` (20px), `xl` (45px) et `xxl` (90px) trouvent une règle dans `material-icon.component.scss` ; `xs`, `md`, `lg`, `big` et la valeur par défaut produisent une classe sans règle correspondante et n'ont donc aucun effet de taille constaté.",
       component: TaMaterialIconSizesExample,

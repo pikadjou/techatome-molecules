@@ -1,15 +1,14 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ExpandableTextComponent, TaExpansionPanelComponent, ToggleCardComponent } from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+import { ExpandableTextComponent, TaExpansionPanelComponent, ToggleCardComponent } from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « interactive » @ta/ui.
  * Route: /e2e-harness/ui-interactive
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-interactive",
+  selector: 'app-case-ui-interactive',
   imports: [ExpandableTextComponent, TaExpansionPanelComponent, ToggleCardComponent, TaTestIdDirective],
   template: `
     <ta-expansion-panel taTestId="ta-expansion-panel">

@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
-import { toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
-import { map } from "rxjs";
+import { map } from 'rxjs';
 
-import { TextComponent, TitleComponent } from "@ta/ui";
+import { TextComponent, TitleComponent } from '@ta/ui';
 
-import { PageLayoutComponent } from "../../layout/page-layout.component";
-import { DEMO_INDEX } from "../generated/demo-index";
-import { entriesOfPackage, RegistryEntry } from "../registry";
+import { PageLayoutComponent } from '../../layout/page-layout.component';
+import { DEMO_INDEX } from '../generated/demo-index';
+import { RegistryEntry, entriesOfPackage } from '../registry';
 
 interface IndexGroup {
   name: string;
@@ -16,22 +16,20 @@ interface IndexGroup {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-package-index",
+  selector: 'app-package-index',
   imports: [PageLayoutComponent, RouterLink, TextComponent, TitleComponent],
-  templateUrl: "./package-index.component.html",
-  styleUrl: "./package-index.component.scss",
+  templateUrl: './package-index.component.html',
+  styleUrl: './package-index.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PackageIndexPage {
-  private _short = toSignal(
-    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get("pkg") ?? "")),
-    { initialValue: "" }
-  );
+  private _short = toSignal(inject(ActivatedRoute).paramMap.pipe(map(params => params.get('pkg') ?? '')), {
+    initialValue: '',
+  });
 
   readonly short = computed(() => this._short());
 
-  readonly pkg = computed(() => entriesOfPackage(this._short())[0]?.pkg ?? "");
+  readonly pkg = computed(() => entriesOfPackage(this._short())[0]?.pkg ?? '');
 
   readonly groups = computed<IndexGroup[]>(() => {
     const byGroup = new Map<string, RegistryEntry[]>();
@@ -46,6 +44,6 @@ export class PackageIndexPage {
   });
 
   summaryOf(id: string): string {
-    return DEMO_INDEX[id]?.summary ?? "";
+    return DEMO_INDEX[id]?.summary ?? '';
   }
 }

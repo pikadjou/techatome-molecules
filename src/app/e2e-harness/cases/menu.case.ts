@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   ContextMenuComponent,
@@ -8,8 +8,8 @@ import {
   MenuIcon,
   MenuItemComponent,
   NavigationComponent,
-} from "@ta/menu";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/menu';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « menu » @ta/menu — composants pilotés par des modèles Menu.
@@ -21,8 +21,7 @@ import { TaTestIdDirective } from "@ta/utils";
  * `MatBottomSheet`, pas en standalone.
  */
 @Component({
-  standalone: true,
-  selector: "app-case-menu",
+  selector: 'app-case-menu',
   imports: [
     ContextMenuComponent,
     MainMenuComponent,
@@ -41,6 +40,6 @@ import { TaTestIdDirective } from "@ta/utils";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuCase {
-  readonly item = new MenuIcon({ key: "home", label: "Accueil", icon: "user", link: "/home" });
+  readonly item = new MenuIcon({ key: 'home', label: 'Accueil', icon: 'user', link: '/home' });
   readonly menu = new Menu({ elements: [this.item] });
 }

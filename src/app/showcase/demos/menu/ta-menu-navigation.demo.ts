@@ -1,86 +1,84 @@
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
-import { Menu, MenuIcon, NavigationComponent } from "@ta/menu";
-import { TaSizes } from "@ta/styles";
-import { TextComponent } from "@ta/ui";
+import { Menu, MenuIcon, NavigationComponent } from '@ta/menu';
+import { TaSizes } from '@ta/styles';
+import { TextComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-menu-navigation-tabs",
+  selector: 'app-ex-ta-menu-navigation-tabs',
   imports: [NavigationComponent, TextComponent],
   template: `
     <div class="flex-column g-space-sm">
       <ta-menu-navigation [menu]="this.menu" container="tab"></ta-menu-navigation>
-      <ta-text size="sm">Onglet actif : {{ this.activeLabel() || "(pas encore rendu)" }}</ta-text>
+      <ta-text size="sm">Onglet actif : {{ this.activeLabel() || '(pas encore rendu)' }}</ta-text>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaMenuNavigationTabsExample {
-  protected readonly activeLabel = signal("");
+  protected readonly activeLabel = signal('');
 
   readonly menu = new Menu<MenuIcon>({
     elements: [
       new MenuIcon({
-        key: "contacts",
-        label: "Contacts",
-        icon: "person",
+        key: 'contacts',
+        label: 'Contacts',
+        icon: 'person',
         defaultOpen: true,
-        callback: () => this.activeLabel.set("Contacts"),
+        callback: () => this.activeLabel.set('Contacts'),
       }),
       new MenuIcon({
-        key: "notifications",
-        label: "Notifications",
-        icon: "notifications",
-        callback: () => this.activeLabel.set("Notifications"),
+        key: 'notifications',
+        label: 'Notifications',
+        icon: 'notifications',
+        callback: () => this.activeLabel.set('Notifications'),
       }),
       new MenuIcon({
-        key: "settings",
-        label: "Paramètres",
-        icon: "settings",
-        callback: () => this.activeLabel.set("Paramètres"),
+        key: 'settings',
+        label: 'Paramètres',
+        icon: 'settings',
+        callback: () => this.activeLabel.set('Paramètres'),
       }),
     ],
   });
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-menu-navigation-tags",
+  selector: 'app-ex-ta-menu-navigation-tags',
   imports: [NavigationComponent],
   template: `<ta-menu-navigation [menu]="this.menu" container="tags" [options]="this.options"></ta-menu-navigation>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaMenuNavigationTagsExample {
-  protected readonly options: { spaceElement: TaSizes } = { spaceElement: "sm" };
+  protected readonly options: { spaceElement: TaSizes } = { spaceElement: 'sm' };
 
   readonly menu = new Menu<MenuIcon>({
     elements: [
-      new MenuIcon({ key: "actifs", label: "Actifs", defaultOpen: true, callback: () => {} }),
-      new MenuIcon({ key: "archives", label: "Archivés", callback: () => {} }),
-      new MenuIcon({ key: "supprimes", label: "Supprimés", disabled: true, callback: () => {} }),
+      new MenuIcon({ key: 'actifs', label: 'Actifs', defaultOpen: true, callback: () => {} }),
+      new MenuIcon({ key: 'archives', label: 'Archivés', callback: () => {} }),
+      new MenuIcon({ key: 'supprimes', label: 'Supprimés', disabled: true, callback: () => {} }),
     ],
   });
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-menu-navigation",
-  group: "Navigation",
+  id: 'ta-menu-navigation',
+  group: 'Navigation',
   summary:
     "Navigation en onglets, étiquettes ou sous-menu, avec suivi interne de l'élément actif — sans dépendre du routeur quand les éléments portent un `callback`.",
   examples: [
     {
       title: "Onglets (`container: 'tab'`)",
-      layout: "stack",
+      layout: 'stack',
       description:
-        "Chaque élément porte un `callback` : `isActive()` compare `item.key` à `activeKey`, mis à jour au clic — un état réellement suivi, indépendant du routeur.",
+        'Chaque élément porte un `callback` : `isActive()` compare `item.key` à `activeKey`, mis à jour au clic — un état réellement suivi, indépendant du routeur.',
       component: TaMenuNavigationTabsExample,
     },
     {
       title: "Étiquettes (`container: 'tags'`), espacement réduit",
-      layout: "stack",
+      layout: 'stack',
       description:
         "`options.spaceElement` pilote le `gap` entre étiquettes (classe `g-space-{taille}`, `lg` par défaut). L'élément « Supprimés » est `disabled` : `callback()` retourne avant de changer `activeKey`, le clic n'a donc aucun effet.",
       component: TaMenuNavigationTagsExample,

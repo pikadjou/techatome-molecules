@@ -1,3 +1,5 @@
+import { signal } from "@angular/core";
+
 import { Meta, StoryObj, moduleMetadata } from "@storybook/angular";
 
 import { PwaComponent } from "./pwa.component";
@@ -34,7 +36,7 @@ export const Shown: StoryObj<StoryType> = {
   render: (args) => ({
     props: {
       ...args,
-      isShowed: true,
+      isShowed: signal(true),
     },
   }),
 };

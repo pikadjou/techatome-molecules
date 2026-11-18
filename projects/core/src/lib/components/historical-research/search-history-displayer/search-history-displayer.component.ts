@@ -1,19 +1,13 @@
-import { NgTemplateOutlet } from "@angular/common";
-import {
-  Component,
-  ElementRef,
-  input,
-  output,
-  viewChild,
-} from "@angular/core";
-import { Validators } from "@angular/forms";
-import { MatMenu, MatMenuTrigger } from "@angular/material/menu";
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { Validators } from '@angular/forms';
+import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 
-import { LocalStorage } from "storage-manager-js";
+import { LocalStorage } from 'storage-manager-js';
 
-import { SearchFieldComponent } from "@ta/form-input";
-import { InputTextBox } from "@ta/form-model";
-import { FontIconComponent } from "@ta/icons";
+import { SearchFieldComponent } from '@ta/form-input';
+import { InputTextBox } from '@ta/form-model';
+import { FontIconComponent } from '@ta/icons';
 import {
   ContactInformationComponent,
   EmptyComponent,
@@ -21,13 +15,12 @@ import {
   ListElementComponent,
   ListTagComponent,
   ListTitleComponent,
-} from "@ta/ui";
+} from '@ta/ui';
 
 @Component({
-  selector: "ta-search-history-displayer",
-  templateUrl: "./search-history-displayer.component.html",
-  styleUrl: "./search-history-displayer.component.scss",
-  standalone: true,
+  selector: 'ta-search-history-displayer',
+  templateUrl: './search-history-displayer.component.html',
+  styleUrl: './search-history-displayer.component.scss',
   imports: [
     FontIconComponent,
     ContactInformationComponent,
@@ -47,14 +40,14 @@ export class SearchHistoryDisplayerComponent {
     type: string;
   }>();
 
-  placeholder = input<string>("");
+  placeholder = input<string>('');
 
   isDropDown = input<boolean>(false);
 
   valueCompleted = output<any>();
 
-  searchField = viewChild("searchField", { read: ElementRef });
-  searchTrigger = viewChild("searchField", { read: MatMenuTrigger });
+  searchField = viewChild('searchField', { read: ElementRef });
+  searchTrigger = viewChild('searchField', { read: MatMenuTrigger });
 
   get searchFieldWidth() {
     return this.searchField()?.nativeElement.offsetWidth;
@@ -62,10 +55,8 @@ export class SearchHistoryDisplayerComponent {
   get listRecentSearches() {
     const searchHistoryValue = this.searchHistory();
     if (searchHistoryValue?.type) {
-      const storedSearches: { research: string }[] = this._getFromLocalStorage(
-        searchHistoryValue.type
-      );
-      const searches: string[] = storedSearches.map((obj) => obj.research);
+      const storedSearches: { research: string }[] = this._getFromLocalStorage(searchHistoryValue.type);
+      const searches: string[] = storedSearches.map(obj => obj.research);
       return searches;
     }
     return null;
@@ -81,22 +72,23 @@ export class SearchHistoryDisplayerComponent {
     if (searchHistoryValue?.type) {
       this._saveInLocalStorage(search);
     }
-    this.input.value = "";
+    this.input.value = '';
     this.searchTrigger()?.closeMenu();
     this.valueCompleted.emit(search);
     return;
   }
 
   private _getFromLocalStorage(type: string) {
-    return JSON.parse(LocalStorage.get("search-" + type) || "[]");
+    return JSON.parse(LocalStorage.get('search-' + type) || '[]');
   }
 
   private _saveInLocalStorage(searchValue: string) {
     const searchHistoryValue = this.searchHistory();
     if (searchHistoryValue?.type) {
-      let storedSearches: { research: string; storageTime: Date }[] =
-        this._getFromLocalStorage(searchHistoryValue.type);
-      const search = storedSearches.find((s) => s.research === searchValue);
+      let storedSearches: { research: string; storageTime: Date }[] = this._getFromLocalStorage(
+        searchHistoryValue.type
+      );
+      const search = storedSearches.find(s => s.research === searchValue);
       if (search) {
         search.storageTime = new Date();
       } else {
@@ -106,10 +98,7 @@ export class SearchHistoryDisplayerComponent {
         });
       }
       this.orderAndSelect(storedSearches);
-      LocalStorage.set(
-        "search-" + searchHistoryValue.type || "",
-        JSON.stringify(storedSearches.slice(0, 5))
-      );
+      LocalStorage.set('search-' + searchHistoryValue.type || '', JSON.stringify(storedSearches.slice(0, 5)));
     }
   }
 

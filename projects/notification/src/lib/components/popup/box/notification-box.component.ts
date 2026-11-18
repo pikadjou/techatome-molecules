@@ -1,22 +1,18 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal } from '@angular/core';
 
-import { tap } from "rxjs/operators";
+import { tap } from 'rxjs/operators';
 
-import { TaBaseComponent } from "@ta/utils";
+import { TaBaseComponent } from '@ta/utils';
 
-import {
-  NotificationItem,
-  TaNotificationService,
-} from "../../../services/notification.service";
-import { NotificationInlineComponent } from "../inline/notification-inline.component";
+import { NotificationItem, TaNotificationService } from '../../../services/notification.service';
+import { NotificationInlineComponent } from '../inline/notification-inline.component';
 
 const AUTO_DISMISS_DELAY = 3000;
 
 @Component({
-  selector: "ta-notification-box",
-  templateUrl: "./notification-box.component.html",
-  styleUrl: "./notification-box.component.scss",
-  standalone: true,
+  selector: 'ta-notification-box',
+  templateUrl: './notification-box.component.html',
+  styleUrl: './notification-box.component.scss',
   imports: [NotificationInlineComponent],
 })
 export class NotificationBoxComponent extends TaBaseComponent {
@@ -31,8 +27,8 @@ export class NotificationBoxComponent extends TaBaseComponent {
     this._registerSubscription(
       this._notificationService.newNotification$
         .pipe(
-          tap((notification) => {
-            this.list.update((list) => [...list, notification]);
+          tap(notification => {
+            this.list.update(list => [...list, notification]);
 
             if (!notification.persistent) {
               setTimeout(() => {
@@ -45,9 +41,7 @@ export class NotificationBoxComponent extends TaBaseComponent {
     );
 
     this._registerSubscription(
-      this._notificationService.removeNotification$
-        .pipe(tap((id) => this._remove(id)))
-        .subscribe()
+      this._notificationService.removeNotification$.pipe(tap(id => this._remove(id))).subscribe()
     );
   }
 
@@ -56,6 +50,6 @@ export class NotificationBoxComponent extends TaBaseComponent {
   }
 
   private _remove(id: string) {
-    this.list.update((list) => list.filter((item) => item.id !== id));
+    this.list.update(list => list.filter(item => item.id !== id));
   }
 }

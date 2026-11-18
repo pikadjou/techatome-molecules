@@ -1,22 +1,15 @@
-import { Component, input, output } from "@angular/core";
+import { Component, input, output } from '@angular/core';
 
-import { FontIconComponent, LocalIconComponent } from "@ta/icons";
-import { EmptyComponent } from "@ta/ui";
-import {
-  FileData,
-  FileType,
-  SafePipe,
-  StopPropagationDirective,
-  TaBaseComponent,
-} from "@ta/utils";
+import { FontIconComponent, LocalIconComponent } from '@ta/icons';
+import { EmptyComponent } from '@ta/ui';
+import { FileData, FileType, SafePipe, StopPropagationDirective, TaBaseComponent } from '@ta/utils';
 
-import { FileCardComponent } from "./card/file/file-card.component";
+import { FileCardComponent } from './card/file/file-card.component';
 
 @Component({
-  selector: "ta-files-list",
-  templateUrl: "./files-list.component.html",
-  styleUrl: "./files-list.component.scss",
-  standalone: true,
+  selector: 'ta-files-list',
+  templateUrl: './files-list.component.html',
+  styleUrl: './files-list.component.scss',
   imports: [
     EmptyComponent,
     FileCardComponent,

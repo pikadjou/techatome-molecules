@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ButtonComponent, LayoutSideCtaComponent, TextComponent } from "@ta/ui";
+import { ButtonComponent, LayoutSideCtaComponent, TextComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-layout-side-cta-flags",
+  selector: 'app-ex-ta-layout-side-cta-flags',
   imports: [LayoutSideCtaComponent, ButtonComponent, TextComponent],
   template: `
     <div class="flex-column g-space-xs">
@@ -35,14 +34,15 @@ import { ComponentDemo } from "../../demo.types";
 export class TaLayoutSideCtaFlagsExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-layout-side-cta",
-  group: "Mise en page",
-  summary: "Pied d'action pour une colonne latérale : fond optionnel et coins inférieurs arrondis optionnels autour du contenu projeté.",
+  id: 'ta-layout-side-cta',
+  group: 'Mise en page',
+  summary:
+    "Pied d'action pour une colonne latérale : fond optionnel et coins inférieurs arrondis optionnels autour du contenu projeté.",
   examples: [
     {
-      title: "background et rounded",
+      title: 'background et rounded',
       description:
-        "Vérifié dans layout-side-cta.component.scss : `background` (défaut `true`) applique `common.get-var(surface, brand, tertiary)` en fond ; `rounded` (défaut `false`) arrondit les deux coins inférieurs (`0 0 radius radius`), utile pour refermer visuellement un bloc situé au-dessus, comme dans `ta-layout-side`.",
+        'Vérifié dans layout-side-cta.component.scss : `background` (défaut `true`) applique `common.get-var(surface, brand, tertiary)` en fond ; `rounded` (défaut `false`) arrondit les deux coins inférieurs (`0 0 radius radius`), utile pour refermer visuellement un bloc situé au-dessus, comme dans `ta-layout-side`.',
       component: TaLayoutSideCtaFlagsExample,
     },
   ],

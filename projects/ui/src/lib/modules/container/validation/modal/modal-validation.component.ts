@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -15,17 +15,12 @@ import { ModalParameter } from '../common-modal';
   selector: 'ta-validation-modal',
   templateUrl: './modal-validation.component.html',
   styleUrl: './modal-validation.component.scss',
-  standalone: true,
   imports: [TranslateModule, ButtonComponent, TextComponent, TaModalComponent],
 })
 export class ValidationModal extends TaBaseModal<ModalParameter | undefined, boolean> {
-  public get title(): string {
-    return this.modalState()?.input()?.title ?? 'validation.modal.title';
-  }
+  public readonly title = computed<string>(() => this.modalState()?.input()?.title ?? 'validation.modal.title');
 
-  public get subtitle(): string {
-    return this.modalState()?.input()?.subtitle ?? 'validation.modal.content';
-  }
+  public readonly subtitle = computed<string>(() => this.modalState()?.input()?.subtitle ?? 'validation.modal.content');
 
   constructor() {
     super();

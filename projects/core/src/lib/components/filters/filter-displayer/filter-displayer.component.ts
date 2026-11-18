@@ -1,74 +1,54 @@
-import {
-  Component,
-  TemplateRef,
-  inject,
-  input,
-  output,
-  viewChild,
-} from "@angular/core";
-import { MatBottomSheet } from "@angular/material/bottom-sheet";
+import { Component, TemplateRef, inject, input, output, viewChild, signal } from '@angular/core';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
-import { InputBase } from "@ta/form-model";
-import { FontIconComponent } from "@ta/icons";
-import {
-  BottomSheetTemplateGenericComponent,
-  BottomSheetTemplateGenericParams,
-} from "@ta/menu";
-import { ButtonComponent, LayoutFullPanelComponent } from "@ta/ui";
-import { TaBaseComponent } from "@ta/utils";
+import { InputBase } from '@ta/form-model';
+import { FontIconComponent } from '@ta/icons';
+import { BottomSheetTemplateGenericComponent, BottomSheetTemplateGenericParams } from '@ta/menu';
+import { ButtonComponent, LayoutFullPanelComponent } from '@ta/ui';
+import { TaBaseComponent } from '@ta/utils';
 
-import { FilterContainerComponent } from "../filter-container/filter-container.component";
+import { FilterContainerComponent } from '../filter-container/filter-container.component';
 
 @Component({
-  selector: "ta-filter-displayer",
-  templateUrl: "./filter-displayer.component.html",
-  styleUrl: "./filter-displayer.component.scss",
-  standalone: true,
-  imports: [
-    FontIconComponent,
-    LayoutFullPanelComponent,
-    FilterContainerComponent,
-    ButtonComponent,
-  ],
+  selector: 'ta-filter-displayer',
+  templateUrl: './filter-displayer.component.html',
+  styleUrl: './filter-displayer.component.scss',
+  imports: [FontIconComponent, LayoutFullPanelComponent, FilterContainerComponent, ButtonComponent],
 })
 export class FilterDisplayerComponent extends TaBaseComponent {
   form = input<InputBase<any>[]>([]);
 
-  iconType = input<string>("filter");
+  iconType = input<string>('filter');
 
-  container = input<"button" | "link">("button");
+  container = input<'button' | 'link'>('button');
 
   filtersSelected = output<any>();
 
-  filterTemplate = viewChild.required<TemplateRef<void>>("filterTemplate");
+  filterTemplate = viewChild.required<TemplateRef<void>>('filterTemplate');
 
-  private _isFilterOpen = false;
-  get isFilterOpen() {
-    return this._isFilterOpen;
-  }
-  set isFilterOpen(value: boolean) {
-    this._isFilterOpen = value;
+  public readonly isFilterOpen = signal(false);
+
+  public readonly mobileDetection = this.breakpoints.isMobile;
+
+  private _setFilterOpen(value: boolean) {
+    this.isFilterOpen.set(value);
 
     if (this.mobileDetection) {
       if (value) {
-        this._bottomSheet.open<
+        this._bottomSheet.open<BottomSheetTemplateGenericComponent, BottomSheetTemplateGenericParams<null>>(
           BottomSheetTemplateGenericComponent,
-          BottomSheetTemplateGenericParams<null>
-        >(BottomSheetTemplateGenericComponent, {
-          panelClass: "no-padding",
-          data: {
-            template: this.filterTemplate(),
-            context: null,
-          },
-        });
+          {
+            panelClass: 'no-padding',
+            data: {
+              template: this.filterTemplate(),
+              context: null,
+            },
+          }
+        );
       } else {
         this._bottomSheet.dismiss();
       }
     }
-  }
-
-  get mobileDetection() {
-    return this.breakpoints.isMobile;
   }
 
   private _bottomSheet = inject(MatBottomSheet);
@@ -83,9 +63,9 @@ export class FilterDisplayerComponent extends TaBaseComponent {
   }
 
   public open() {
-    this.isFilterOpen = true;
+    this._setFilterOpen(true);
   }
   public close() {
-    this.isFilterOpen = false;
+    this._setFilterOpen(false);
   }
 }

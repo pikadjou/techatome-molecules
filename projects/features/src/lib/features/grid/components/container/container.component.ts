@@ -11,7 +11,6 @@ import { TaAbstractGridComponent } from '../abstract.component';
 
 @Component({
   selector: 'ta-grid-container',
-  standalone: true,
   imports: [],
   templateUrl: './container.component.html',
   styleUrl: './container.component.scss',

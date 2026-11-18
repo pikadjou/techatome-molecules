@@ -1,20 +1,19 @@
-import { NgClass } from "@angular/common";
-import { Component, input } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input } from '@angular/core';
 
-import { ColorType, TaSizes } from "@ta/styles";
-import { FontIconComponent } from "@ta/icons";
+import { FontIconComponent } from '@ta/icons';
+import { ColorType, TaSizes } from '@ta/styles';
 
 @Component({
-  selector: "ta-wrapped-icon",
-  templateUrl: "./wrapped-icon.component.html",
-  styleUrl: "./wrapped-icon.component.scss",
-  standalone: true,
+  selector: 'ta-wrapped-icon',
+  templateUrl: './wrapped-icon.component.html',
+  styleUrl: './wrapped-icon.component.scss',
   imports: [NgClass, FontIconComponent],
 })
 export class WrappedIconComponent {
-  size = input<TaSizes>("md");
+  size = input<TaSizes>('md');
 
-  type = input<ColorType>("default");
+  type = input<ColorType>('default');
 
   icon = input.required<string>();
 

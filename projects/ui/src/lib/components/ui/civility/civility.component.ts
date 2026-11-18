@@ -1,13 +1,12 @@
-import { MaterialIconComponent } from "@ta/icons";
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { Civility } from "@ta/utils";
+import { MaterialIconComponent } from '@ta/icons';
+import { Civility } from '@ta/utils';
 
 @Component({
-  selector: "ta-civility",
-  templateUrl: "./civility.component.html",
-  styleUrl: "./civility.component.scss",
-  standalone: true,
+  selector: 'ta-civility',
+  templateUrl: './civility.component.html',
+  styleUrl: './civility.component.scss',
   imports: [MaterialIconComponent],
 })
 export class CivilityComponent {
@@ -21,15 +20,15 @@ export class CivilityComponent {
   public getIcon(): string {
     switch (this.civility()) {
       case Civility.Unknown:
-        return "";
+        return '';
       case Civility.Dear:
-        return "wc";
+        return 'wc';
       case Civility.Madame:
-        return "woman";
+        return 'woman';
       case Civility.Sir:
-        return "man";
+        return 'man';
       default:
-        return "";
+        return '';
     }
   }
 }

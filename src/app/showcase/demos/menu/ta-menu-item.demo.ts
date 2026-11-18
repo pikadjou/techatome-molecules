@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal, TemplateRef } from "@angular/core";
-import { MatMenuModule } from "@angular/material/menu";
+import { ChangeDetectionStrategy, Component, TemplateRef, signal } from '@angular/core';
+import { MatMenuModule } from '@angular/material/menu';
 
-import { MenuIcon, MenuItemComponent, MenuPanel } from "@ta/menu";
-import { TextComponent } from "@ta/ui";
+import { MenuIcon, MenuItemComponent, MenuPanel } from '@ta/menu';
+import { TextComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-menu-item-badge",
+  selector: 'app-ex-ta-menu-item-badge',
   imports: [MenuItemComponent],
   template: `
     <div style="max-width: 220px">
@@ -19,16 +18,15 @@ import { ComponentDemo } from "../../demo.types";
 })
 export class TaMenuItemBadgeExample {
   readonly item = new MenuIcon({
-    key: "notifications",
-    label: "Notifications",
-    icon: "notifications",
+    key: 'notifications',
+    label: 'Notifications',
+    icon: 'notifications',
     options: { notificationBadge: { label: 5 } },
   });
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-menu-item-submenu",
+  selector: 'app-ex-ta-menu-item-submenu',
   imports: [MenuItemComponent, MatMenuModule, TextComponent],
   template: `
     <ng-template #sousMenu>
@@ -37,7 +35,7 @@ export class TaMenuItemBadgeExample {
     </ng-template>
     <div class="flex-column g-space-sm" style="max-width: 220px">
       <ta-menu-item [item]="this.buildPanel(sousMenu)" styleType="vertical"></ta-menu-item>
-      <ta-text size="sm">Choix du sous-menu : {{ this.lastChoice() ?? "aucun" }}</ta-text>
+      <ta-text size="sm">Choix du sous-menu : {{ this.lastChoice() ?? 'aucun' }}</ta-text>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,13 +51,12 @@ export class TaMenuItemSubmenuExample {
   // portée, quel que soit leur ordre d'apparition. On mémoïse pour ne pas
   // reconstruire l'objet à chaque détection de changements.
   protected buildPanel(template: TemplateRef<unknown>): MenuPanel {
-    return (this._panel ??= new MenuPanel({ key: "parametres", label: "Paramètres", icon: "settings", template }));
+    return (this._panel ??= new MenuPanel({ key: 'parametres', label: 'Paramètres', icon: 'settings', template }));
   }
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-menu-item-disabled",
+  selector: 'app-ex-ta-menu-item-disabled',
   imports: [MenuItemComponent],
   template: `
     <div style="max-width: 220px">
@@ -69,29 +66,29 @@ export class TaMenuItemSubmenuExample {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaMenuItemDisabledExample {
-  readonly item = new MenuIcon({ key: "export", label: "Exporter", icon: "download", disabled: true });
+  readonly item = new MenuIcon({ key: 'export', label: 'Exporter', icon: 'download', disabled: true });
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-menu-item",
-  group: "Menu",
+  id: 'ta-menu-item',
+  group: 'Menu',
   summary:
-    "Élément de menu unique : icône, libellé, badge de notification optionnel, lien ou action au clic, et sous-menu à deux niveaux via `MenuPanel`.",
+    'Élément de menu unique : icône, libellé, badge de notification optionnel, lien ou action au clic, et sous-menu à deux niveaux via `MenuPanel`.',
   examples: [
     {
-      title: "Avec badge de notification",
-      description: "`item.options.notificationBadge.label` affiche `ta-notification-badge` à droite du libellé.",
+      title: 'Avec badge de notification',
+      description: '`item.options.notificationBadge.label` affiche `ta-notification-badge` à droite du libellé.',
       component: TaMenuItemBadgeExample,
     },
     {
-      title: "Sous-menu à deux niveaux",
-      layout: "stack",
+      title: 'Sous-menu à deux niveaux',
+      layout: 'stack',
       description:
         "Un `MenuPanel` (sous-classe de `MenuIcon` portant un `template`) fait ouvrir un `mat-menu` au clic au lieu de suivre un lien : c'est le seul mécanisme à deux niveaux que ce composant gère réellement — `item.children`, lui, ne rend rien (voir les notes).",
       component: TaMenuItemSubmenuExample,
     },
     {
-      title: "Désactivé",
+      title: 'Désactivé',
       description:
         "`disabled` ne réduit que l'opacité (classe `.disable`, `opacity: 0.5`) : `executeCallback()` n'a aucune garde sur `disabled`, le clic reste actif — contrairement à `ta-context-menu` ou `ta-menu-navigation`, qui bloquent réellement la navigation ou le callback d'un élément désactivé.",
       component: TaMenuItemDisabledExample,

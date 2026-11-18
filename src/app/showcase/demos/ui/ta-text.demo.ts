@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TextComponent } from "@ta/ui";
+import { TextComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-text-sizes",
+  selector: 'app-ex-ta-text-sizes',
   imports: [TextComponent],
   template: `
     <ta-text size="xs">xs</ta-text>
@@ -22,8 +21,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaTextSizesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-text-colors",
+  selector: 'app-ex-ta-text-colors',
   imports: [TextComponent],
   template: `
     <ta-text color="default">Default</ta-text>
@@ -39,8 +37,7 @@ export class TaTextSizesExample {}
 export class TaTextColorsExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-text-bold",
+  selector: 'app-ex-ta-text-bold',
   imports: [TextComponent],
   template: `
     <ta-text [isBold]="false">Texte normal</ta-text>
@@ -51,12 +48,16 @@ export class TaTextColorsExample {}
 export class TaTextBoldExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-text",
-  group: "Bases",
-  summary: "Bloc de texte projeté, avec taille, couleur de token et graisse.",
+  id: 'ta-text',
+  group: 'Bases',
+  summary: 'Bloc de texte projeté, avec taille, couleur de token et graisse.',
   examples: [
-    { title: "Tailles", description: "Les sept valeurs de `size` (`TaSizes`).", component: TaTextSizesExample },
-    { title: "Couleurs", description: "Les sept valeurs de `color` (`ColorType`), chacune une classe `text-color-text-<color>`.", component: TaTextColorsExample },
-    { title: "Gras", component: TaTextBoldExample },
+    { title: 'Tailles', description: 'Les sept valeurs de `size` (`TaSizes`).', component: TaTextSizesExample },
+    {
+      title: 'Couleurs',
+      description: 'Les sept valeurs de `color` (`ColorType`), chacune une classe `text-color-text-<color>`.',
+      component: TaTextColorsExample,
+    },
+    { title: 'Gras', component: TaTextBoldExample },
   ],
 };

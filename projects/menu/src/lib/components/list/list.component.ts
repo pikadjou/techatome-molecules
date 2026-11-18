@@ -1,26 +1,16 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { FontIconComponent } from "@ta/icons";
-import {
-  ListContainerComponent,
-  ListElementComponent,
-  ListTitleComponent,
-} from "@ta/ui";
+import { FontIconComponent } from '@ta/icons';
+import { ListContainerComponent, ListElementComponent, ListTitleComponent } from '@ta/ui';
 
-import { MenuIcon } from "../../models/menu/item/icon";
-import { Menu } from "../../models/menu/menu";
+import { MenuIcon } from '../../models/menu/item/icon';
+import { Menu } from '../../models/menu/menu';
 
 @Component({
-  selector: "ta-list",
-  templateUrl: "./list.component.html",
-  styleUrl: "./list.component.scss",
-  standalone: true,
-  imports: [
-    FontIconComponent,
-    ListContainerComponent,
-    ListElementComponent,
-    ListTitleComponent,
-  ],
+  selector: 'ta-list',
+  templateUrl: './list.component.html',
+  styleUrl: './list.component.scss',
+  imports: [FontIconComponent, ListContainerComponent, ListElementComponent, ListTitleComponent],
 })
 export class ListComponent {
   menu = input.required<Menu<MenuIcon>>();

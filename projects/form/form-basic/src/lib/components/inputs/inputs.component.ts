@@ -50,7 +50,6 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   selector: 'ta-inputs',
   templateUrl: './inputs.component.html',
   styleUrl: './inputs.component.scss',
-  standalone: true,
   imports: [
     NgTemplateOutlet,
     CheckboxComponent,
@@ -84,7 +83,7 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   ],
 })
 export class InputsComponent extends TaBaseComponent {
-  inputModel = input.required<InputBase<any>>({ alias: 'input' });
+  input = input.required<InputBase<any>>();
 
   standaloneMode = input<boolean>(false, { alias: 'standalone' });
 

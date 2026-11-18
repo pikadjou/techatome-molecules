@@ -9,7 +9,6 @@
   },
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "./out-tsc",
     "forceConsistentCasingInFileNames": true,
     "strict": true,
@@ -20,7 +19,7 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
@@ -30,149 +29,152 @@
     "noUnusedLocals": false,
     "skipLibCheck": true,
     "paths": {
+      "storage-manager-js": [
+        "./node_modules/storage-manager-js/dist/index.d.ts"
+      ],
       "@angular/*": [
-        "node_modules/@angular/*"
+        "./node_modules/@angular/*"
       ],
       "@ta/ui": [
-        "projects/ui/.build"
+        "./projects/ui/.build"
       ],
       "@ta/server": [
-        "projects/server/.build"
+        "./projects/server/.build"
       ],
       "@ta/services": [
-        "projects/services/.build"
+        "./projects/services/.build"
       ],
       "@ta/utils": [
-        "projects/utils/.build"
+        "./projects/utils/.build"
       ],
       "@ta/notification": [
-        "projects/notification/.build"
+        "./projects/notification/.build"
       ],
       "@ta/menu": [
-        "projects/menu/.build"
+        "./projects/menu/.build"
       ],
       "@ta/translation": [
-        "projects/translation/.build"
+        "./projects/translation/.build"
       ],
       "@ta/form-input": [
-        "projects/form/form-input/.build"
+        "./projects/form/form-input/.build"
       ],
       "@ta/form-model": [
-        "projects/form/form-model/.build"
+        "./projects/form/form-model/.build"
       ],
       "@ta/form-basic": [
-        "projects/form/form-basic/.build"
+        "./projects/form/form-basic/.build"
       ],
       "@ta/eslint-config": [
-        "projects/config/eslint-config"
+        "./projects/config/eslint-config"
       ],
       "@ta/prettier-config": [
-        "projects/config/prettier-config"
+        "./projects/config/prettier-config"
       ],
       "@ta/styles": [
-        "projects/styles/.build"
+        "./projects/styles/.build"
       ],
       "@ta/files-basic": [
-        "projects/files/files-basic/.build"
+        "./projects/files/files-basic/.build"
       ],
       "@ta/files-extended": [
-        "projects/files/files-extended/.build"
+        "./projects/files/files-extended/.build"
       ],
       "@ta/icons": [
-        "projects/icons/.build"
+        "./projects/icons/.build"
       ],
       "@ta/capacitor": [
-        "projects/capacitor/.build"
+        "./projects/capacitor/.build"
       ],
       "@ta/core": [
-        "projects/core/.build"
+        "./projects/core/.build"
       ],
       "@ta/user": [
-        "projects/user/.build"
+        "./projects/user/.build"
       ],
       "@ta/cms": [
-        "projects/cms/.build"
+        "./projects/cms/.build"
       ],
       "@ta/wysiswyg": [
-        "projects/wysiswyg/.build"
+        "./projects/wysiswyg/.build"
       ],
       "@ta/charts": [
-        "projects/charts/.build"
+        "./projects/charts/.build"
       ],
       "@ta/features": [
-        "projects/features/.build"
+        "./projects/features/.build"
       ],
       "@ta/testing": [
-        "projects/testing/.build"
+        "./projects/testing/.build"
       ],
       "@ta/testing/e2e": [
-        "projects/testing/e2e/src/public-api.ts"
+        "./projects/testing/e2e/src/public-api.ts"
       ],
       "@lib/ui/*": [
-        "projects/ui/src/lib/*"
+        "./projects/ui/src/lib/*"
       ],
       "@lib/server/*": [
-        "projects/server/src/lib/*"
+        "./projects/server/src/lib/*"
       ],
       "@lib/services/*": [
-        "projects/services/src/lib/*"
+        "./projects/services/src/lib/*"
       ],
       "@lib/utils/*": [
-        "projects/utils/src/lib/*"
+        "./projects/utils/src/lib/*"
       ],
       "@lib/notification/*": [
-        "projects/notification/src/lib/*"
+        "./projects/notification/src/lib/*"
       ],
       "@lib/menu/*": [
-        "projects/menu/src/lib/*"
+        "./projects/menu/src/lib/*"
       ],
       "@lib/translation/*": [
-        "projects/translation/src/lib/*"
+        "./projects/translation/src/lib/*"
       ],
       "@lib/form-input/*": [
-        "projects/form/form-input/src/lib/*"
+        "./projects/form/form-input/src/lib/*"
       ],
       "@lib/form-model/*": [
-        "projects/form/form-model/src/lib/*"
+        "./projects/form/form-model/src/lib/*"
       ],
       "@lib/form-basic/*": [
-        "projects/form/form-basic/src/lib/*"
+        "./projects/form/form-basic/src/lib/*"
       ],
       "@lib/styles/*": [
-        "projects/styles/src/lib/*"
+        "./projects/styles/src/lib/*"
       ],
       "@lib/files-basic/*": [
-        "projects/files/files-basic/src/lib/*"
+        "./projects/files/files-basic/src/lib/*"
       ],
       "@lib/files-extended/*": [
-        "projects/files/files-extended/src/lib/*"
+        "./projects/files/files-extended/src/lib/*"
       ],
       "@lib/icons/*": [
-        "projects/icons/src/lib/*"
+        "./projects/icons/src/lib/*"
       ],
       "@lib/capacitor/*": [
-        "projects/capacitor/src/lib/*"
+        "./projects/capacitor/src/lib/*"
       ],
       "@lib/core/*": [
-        "projects/core/src/lib/*"
+        "./projects/core/src/lib/*"
       ],
       "@lib/user/*": [
-        "projects/user/src/lib/*"
+        "./projects/user/src/lib/*"
       ],
       "@lib/cms/*": [
-        "projects/cms/src/lib/*"
+        "./projects/cms/src/lib/*"
       ],
       "@lib/wysiswyg/*": [
-        "projects/wysiswyg/src/lib/*"
+        "./projects/wysiswyg/src/lib/*"
       ],
       "@lib/charts/*": [
-        "projects/charts/src/lib/*"
+        "./projects/charts/src/lib/*"
       ],
       "@lib/features/*": [
-        "projects/features/src/lib/*"
+        "./projects/features/src/lib/*"
       ],
       "@lib/testing/*": [
-        "projects/testing/src/lib/*"
+        "./projects/testing/src/lib/*"
       ]
     },
     "lib": [

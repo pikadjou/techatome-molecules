@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ToastComponent } from "@ta/ui";
+import { ToastComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-toast-codes",
+  selector: 'app-ex-ta-toast-codes',
   imports: [ToastComponent],
   template: `
     <div class="flex-column g-space-sm">
@@ -24,23 +23,24 @@ export class TaToastCodesExample {
   // reste assignable à un type énuméré, contrairement à la valeur d'une autre
   // énumération portant les mêmes noms.
   readonly codes: { label: string; code: number }[] = [
-    { label: "Information (par défaut)", code: 3 },
-    { label: "Succès", code: 4 },
-    { label: "Attention", code: 2 },
-    { label: "Erreur", code: 1 },
-    { label: "Neutre (none)", code: 0 },
+    { label: 'Information (par défaut)', code: 3 },
+    { label: 'Succès', code: 4 },
+    { label: 'Attention', code: 2 },
+    { label: 'Erreur', code: 1 },
+    { label: 'Neutre (none)', code: 0 },
   ];
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-toast",
-  group: "Conteneurs",
-  summary: "Carte au liseré coloré selon `code`, dont le contenu est entièrement projeté.",
+  id: 'ta-toast',
+  group: 'Conteneurs',
+  summary: 'Carte au liseré coloré selon `code`, dont le contenu est entièrement projeté.',
   examples: [
     {
-      title: "Types",
-      layout: "stack",
-      description: "`getTypeClass(code)` (importé de `../../../enum`) mappe chaque valeur vers `danger`/`warning`/`info`/`success` ; `none` ne produit aucune classe, donc aucun liseré.",
+      title: 'Types',
+      layout: 'stack',
+      description:
+        '`getTypeClass(code)` (importé de `../../../enum`) mappe chaque valeur vers `danger`/`warning`/`info`/`success` ; `none` ne produit aucune classe, donc aucun liseré.',
       component: TaToastCodesExample,
     },
   ],

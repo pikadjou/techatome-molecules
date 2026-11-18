@@ -1,10 +1,18 @@
-import { Component, OnDestroy, OnInit, TemplateRef, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  TemplateRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TouchedChangeEvent } from '@angular/forms';
 
 import { distinctUntilChanged, filter, of, switchMap, tap } from 'rxjs';
 
-import { InputChoices, InputChoicesOption, InputLocality, InputTextBox } from '@ta/form-model';
 import { InputChoicesComponent, TaAbstractInputComponent, TextBoxComponent } from '@ta/form-input';
+import { InputChoices, InputChoicesOption, InputLocality, InputTextBox } from '@ta/form-model';
 import { AddressLocality, TaAddressLookupService, isNonNullable, toArray } from '@ta/utils';
 
 import { TaTranslationForm } from '../../../translation.service';
@@ -26,7 +34,6 @@ type LocalityValue = AddressLocality | AddressLocality[] | null;
 @Component({
   imports: [InputChoicesComponent, TextBoxComponent],
   selector: 'ta-input-locality',
-  standalone: true,
   styleUrl: './locality.component.scss',
   templateUrl: './locality.component.html',
 })
@@ -61,33 +68,33 @@ export class InputLocalityComponent
     super.ngOnInit();
     this.choicesInput = new InputChoices({
       advancedSearch$: (search?: string) => of(this._searchLocalities(search)),
-      disabled: this.input.disabled,
-      key: `${this.input.key}_choices`,
-      label: this.input.label || 'form.address.locality',
-      message: this.input.message,
-      multiple: this.input.multiple,
-      validators: this.input.validators,
+      disabled: this.input().disabled,
+      key: `${this.input().key}_choices`,
+      label: this.input().label || 'form.address.locality',
+      message: this.input().message,
+      multiple: this.input().multiple,
+      validators: this.input().validators,
       withSearch: true,
     });
     this.choicesInput.choiceTemplate = { one: this._localityItemTpl() };
     this.zipCodeInput = new InputTextBox({
-      disabled: this.input.disabled,
-      key: `${this.input.key}_zipCode`,
+      disabled: this.input().disabled,
+      key: `${this.input().key}_zipCode`,
       label: 'form.address.zipCode',
-      validators: this.input.validators,
+      validators: this.input().validators,
     });
     this.cityInput = new InputTextBox({
-      disabled: this.input.disabled,
-      key: `${this.input.key}_city`,
+      disabled: this.input().disabled,
+      key: `${this.input().key}_city`,
       label: 'form.address.city',
-      validators: this.input.validators,
+      validators: this.input().validators,
     });
 
     // Une valeur posée de l'extérieur (préremplissage, recherche Google) se reflète dans les champs.
-    this._registerSubscription(this.input.changeValue$.subscribe(() => this._applyValueToFields()));
+    this._registerSubscription(this.input().changeValue$.subscribe(() => this._applyValueToFields()));
     // Une soumission invalide marque le contrôle touché : on le répercute aux champs,
     // sinon leurs messages d'erreur restent invisibles.
-    const control = this.input.formControl;
+    const control = this.input().formControl;
     if (control) {
       this._registerSubscription(
         control.events
@@ -96,7 +103,7 @@ export class InputLocalityComponent
       );
     }
     this._registerSubscription(
-      (this.input.country$ ?? of(DEFAULT_COUNTRY))
+      (this.input().country$ ?? of(DEFAULT_COUNTRY))
         .pipe(
           distinctUntilChanged(),
           // Le choix est vidé dès que le pays change, avant même que la nouvelle liste
@@ -162,16 +169,16 @@ export class InputLocalityComponent
   }
 
   private _pack(localities: AddressLocality[]): LocalityValue {
-    return this.input.multiple ? localities : (localities[0] ?? null);
+    return this.input().multiple ? localities : (localities[0] ?? null);
   }
 
   private _setValue(value: LocalityValue) {
-    this.input.value = value;
+    this.input().value = value;
   }
 
   /** Reflète `input.value` dans les champs — sans repasser par leurs `valueChanged`. */
   private _applyValueToFields() {
-    const localities = toArray(this.input.value).filter(isNonNullable);
+    const localities = toArray(this.input().value).filter(isNonNullable);
     this._orphans = new Map(
       localities
         .map(locality => [InputLocality.localityId(locality), locality] as const)
@@ -195,7 +202,7 @@ export class InputLocalityComponent
    */
   private _searchLocalities(search?: string): InputChoicesOption[] {
     const term = (search ?? '').trim().toLowerCase();
-    const selected = toArray(this.input.value).filter(isNonNullable);
+    const selected = toArray(this.input().value).filter(isNonNullable);
     const selectedIds = new Set(selected.map(locality => InputLocality.localityId(locality)));
     const matched = this._localities.filter(
       locality =>

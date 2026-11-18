@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 
-import { ENotificationCode, NotificationBoxComponent, TaNotificationService } from "@ta/notification";
-import { ButtonComponent } from "@ta/ui";
+import { ENotificationCode, NotificationBoxComponent, TaNotificationService } from '@ta/notification';
+import { ButtonComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-notification-box-stack",
+  selector: 'app-ex-ta-notification-box-stack',
   imports: [NotificationBoxComponent, ButtonComponent],
   template: `
     <div class="flex-column g-space-md">
@@ -18,10 +17,16 @@ import { ComponentDemo } from "../../demo.types";
         <ta-button size="small" type="secondary" (action)="this.push(this.success, 'Enregistrement effectué.')">
           Succès
         </ta-button>
-        <ta-button size="small" type="secondary" (action)="this.push(this.warning, 'Vérifiez les champs avant de continuer.')">
+        <ta-button
+          size="small"
+          type="secondary"
+          (action)="this.push(this.warning, 'Vérifiez les champs avant de continuer.')"
+        >
           Attention
         </ta-button>
-        <ta-button size="small" type="danger" (action)="this.push(this.error, 'Échec de la sauvegarde.')">Erreur</ta-button>
+        <ta-button size="small" type="danger" (action)="this.push(this.error, 'Échec de la sauvegarde.')"
+          >Erreur</ta-button
+        >
       </div>
       <ta-notification-box></ta-notification-box>
     </div>
@@ -52,14 +57,14 @@ export class TaNotificationBoxStackExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-notification-box",
-  group: "Notifications",
+  id: 'ta-notification-box',
+  group: 'Notifications',
   summary:
     "Pile de notifications, alimentée par `TaNotificationService` et retirée automatiquement après trois secondes — sauf les erreurs, qui restent jusqu'à fermeture manuelle.",
   examples: [
     {
-      title: "Empilement de toasts",
-      layout: "stack",
+      title: 'Empilement de toasts',
+      layout: 'stack',
       description:
         "Chaque bouton pousse une notification via `TaNotificationService.addNotification(message, code)`. `addNotification` ne rend le toast persistant par défaut que pour le code `error` ; les trois autres se retirent d'eux-mêmes après trois secondes (`AUTO_DISMISS_DELAY` dans `notification-box.component.ts`).",
       component: TaNotificationBoxStackExample,

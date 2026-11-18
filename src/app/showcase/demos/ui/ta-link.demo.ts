@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { LinkComponent } from "@ta/ui";
+import { LinkComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-link-states",
+  selector: 'app-ex-ta-link-states',
   imports: [LinkComponent],
   template: `
     <ta-link state="classic" (action)="this.clicks = this.clicks + 1">Classic</ta-link>
@@ -23,8 +22,7 @@ export class TaLinkStatesExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-link-style",
+  selector: 'app-ex-ta-link-style',
   imports: [LinkComponent],
   template: `
     <ta-link [underline]="true" [bold]="false">Souligné</ta-link>
@@ -37,8 +35,7 @@ export class TaLinkStatesExample {
 export class TaLinkStyleExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-link-icon-sizes",
+  selector: 'app-ex-ta-link-icon-sizes',
   imports: [LinkComponent],
   template: `
     <ta-link size="xs" icon="search">xs</ta-link>
@@ -50,16 +47,22 @@ export class TaLinkStyleExample {}
 export class TaLinkIconSizesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-link",
-  group: "Bases",
-  summary: "Lien de contenu projeté, avec icône optionnelle, soulignement et graisse indépendants, trois états et sept tailles.",
+  id: 'ta-link',
+  group: 'Bases',
+  summary:
+    'Lien de contenu projeté, avec icône optionnelle, soulignement et graisse indépendants, trois états et sept tailles.',
   examples: [
     {
-      title: "États",
-      description: "`disabled` et `inactive` bloquent l'émission de `action` à l'identique ; seule leur couleur diffère.",
+      title: 'États',
+      description:
+        "`disabled` et `inactive` bloquent l'émission de `action` à l'identique ; seule leur couleur diffère.",
       component: TaLinkStatesExample,
     },
-    { title: "Soulignement et gras", description: "`underline` (vrai par défaut) et `bold` se combinent librement.", component: TaLinkStyleExample },
-    { title: "Icône et tailles", component: TaLinkIconSizesExample },
+    {
+      title: 'Soulignement et gras',
+      description: '`underline` (vrai par défaut) et `bold` se combinent librement.',
+      component: TaLinkStyleExample,
+    },
+    { title: 'Icône et tailles', component: TaLinkIconSizesExample },
   ],
 };

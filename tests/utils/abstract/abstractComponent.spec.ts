@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Location } from '@angular/common';
 
 import { Subscription, of } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { TaAbstractComponent } from '@lib/utils/abstract/abstractComponent';
 @Component({
   standalone: true,
   selector: 'ta-test-abstract',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 class TestAbstractComponent extends TaAbstractComponent {

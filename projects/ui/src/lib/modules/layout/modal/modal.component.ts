@@ -17,7 +17,6 @@ export type ModalTone = 'surface' | 'brand';
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss',
   encapsulation: ViewEncapsulation.None,
-  standalone: true,
   imports: [FontIconComponent, OverlineComponent, TitleComponent],
 })
 export class TaModalComponent extends TaBaseComponent {

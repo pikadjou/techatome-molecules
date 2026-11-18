@@ -1,13 +1,26 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { BadgeComponent, ListContainerComponent, ListElementComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent } from "@ta/ui";
+import {
+  BadgeComponent,
+  ListContainerComponent,
+  ListElementComponent,
+  ListSubTitleComponent,
+  ListTagComponent,
+  ListTitleComponent,
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-container-tasks",
-  imports: [BadgeComponent, ListContainerComponent, ListElementComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent],
+  selector: 'app-ex-ta-list-container-tasks',
+  imports: [
+    BadgeComponent,
+    ListContainerComponent,
+    ListElementComponent,
+    ListSubTitleComponent,
+    ListTagComponent,
+    ListTitleComponent,
+  ],
   template: `
     <ta-list-container>
       <ta-list-element>
@@ -32,8 +45,8 @@ import { ComponentDemo } from "../../demo.types";
 export class TaListContainerTasksExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-list-container",
-  group: "Listes",
+  id: 'ta-list-container',
+  group: 'Listes',
   summary: "Conteneur d'une liste : enveloppe une suite de `ta-list-element` sans logique propre.",
-  examples: [{ title: "Liste de tâches", layout: "stack", component: TaListContainerTasksExample }],
+  examples: [{ title: 'Liste de tâches', layout: 'stack', component: TaListContainerTasksExample }],
 };

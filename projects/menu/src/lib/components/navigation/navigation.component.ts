@@ -1,5 +1,5 @@
 import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
-import { Component, OnInit, input } from '@angular/core';
+import { Component, OnInit, input, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { TranslateModule } from '@ngx-translate/core';
@@ -20,7 +20,6 @@ import { TaTranslationMenu } from '../../translation.service';
   selector: 'ta-menu-navigation',
   templateUrl: './navigation.component.html',
   styleUrl: './navigation.component.scss',
-  standalone: true,
   imports: [
     NgClass,
     NgTemplateOutlet,
@@ -49,7 +48,7 @@ export class NavigationComponent extends TaAbstractComponent implements OnInit {
   readonly getFontIcon = getFontIcon;
 
   public readonly typeItem!: { item: MenuBase | MenuAction | MenuIcon };
-  public activeKey: string = '';
+  public readonly activeKey = signal<string>('');
 
   constructor() {
     super();
@@ -97,13 +96,13 @@ export class NavigationComponent extends TaAbstractComponent implements OnInit {
     if (item.disabled) {
       return;
     }
-    this.activeKey = item.key;
+    this.activeKey.set(item.key);
     if (item.callback) {
       item.callback();
     }
   }
 
   public isActive(item: MenuBase) {
-    return item.key === this.activeKey;
+    return item.key === this.activeKey();
   }
 }

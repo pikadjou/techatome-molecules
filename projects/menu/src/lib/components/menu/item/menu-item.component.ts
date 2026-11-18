@@ -1,31 +1,26 @@
-import { NgClass, NgTemplateOutlet } from "@angular/common";
-import { Component, input, OnInit, signal, viewChild } from "@angular/core";
-import { MatMenuModule, MatMenuTrigger } from "@angular/material/menu";
-import { RouterModule } from "@angular/router";
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { Component, OnInit, input, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
+import { RouterModule } from '@angular/router';
 
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { FontIconComponent } from "@ta/icons";
-import { NotificationBadgeComponent, TaModalComponent } from "@ta/ui";
-import { TaBaseComponent, TypedTemplateDirective } from "@ta/utils";
+import { FontIconComponent } from '@ta/icons';
+import { NotificationBadgeComponent, TaModalComponent } from '@ta/ui';
+import { TaBaseComponent, TypedTemplateDirective } from '@ta/utils';
 
-import {
-  getFontIcon,
-  getIcon,
-  hasFontIcon,
-  hasIconImage,
-} from "../../../helpers/icon-manager";
-import { MenuAction } from "../../../models/menu/item/action";
-import { MenuBase } from "../../../models/menu/item/base";
-import { MenuIcon } from "../../../models/menu/item/icon";
-import { MenuPanel } from "../../../models/menu/item/panel";
-import { TaTranslationMenu } from "../../../translation.service";
+import { getFontIcon, getIcon, hasFontIcon, hasIconImage } from '../../../helpers/icon-manager';
+import { MenuAction } from '../../../models/menu/item/action';
+import { MenuBase } from '../../../models/menu/item/base';
+import { MenuIcon } from '../../../models/menu/item/icon';
+import { MenuPanel } from '../../../models/menu/item/panel';
+import { TaTranslationMenu } from '../../../translation.service';
 
 @Component({
-  selector: "ta-menu-item",
-  templateUrl: "./menu-item.component.html",
-  styleUrl: "./menu-item.component.scss",
-  standalone: true,
+  selector: 'ta-menu-item',
+  templateUrl: './menu-item.component.html',
+  styleUrl: './menu-item.component.scss',
   imports: [
     NgClass,
     NgTemplateOutlet,
@@ -41,13 +36,18 @@ import { TaTranslationMenu } from "../../../translation.service";
 export class MenuItemComponent extends TaBaseComponent implements OnInit {
   item = input.required<MenuIcon | MenuAction | MenuBase | MenuPanel>();
 
-  styleType = input<String>("bloc");
+  styleType = input<String>('bloc');
 
   triggerMenu = viewChild.required(MatMenuTrigger);
 
   public readonly typeToken!: MenuIcon | MenuAction | MenuBase | MenuPanel;
   public isOpen: boolean = false;
   public isMobileModalOpen = signal(false);
+
+  /** Suit la largeur de l'écran : `breakpoints.isLessThanXS` n'est lu qu'une fois, au chargement. */
+  public readonly isMobileView = toSignal(this.breakpoints.isLessThanXS$, {
+    initialValue: this.breakpoints.isLessThanXS,
+  });
 
   constructor() {
     super();
@@ -59,7 +59,7 @@ export class MenuItemComponent extends TaBaseComponent implements OnInit {
   }
 
   public getStyleType() {
-    return this.styleType() + " " + this.item().style;
+    return this.styleType() + ' ' + this.item().style;
   }
 
   public hasFontIcon(): boolean {
@@ -94,7 +94,7 @@ export class MenuItemComponent extends TaBaseComponent implements OnInit {
   }
 
   public trackByFn(index: any, item: MenuBase) {
-    return this.item() + "-" + item.key;
+    return this.item() + '-' + item.key;
   }
 
   /**
@@ -102,7 +102,7 @@ export class MenuItemComponent extends TaBaseComponent implements OnInit {
    * rubriques à la souris sans cliquer. Sans panneau, ou sur mobile, le survol ne fait rien.
    */
   public openPanelOnHover() {
-    if (this.getTemplate() && !this.breakpoints.isLessThanXS) {
+    if (this.getTemplate() && !this.isMobileView()) {
       this.triggerMenu().openMenu();
     }
   }
@@ -110,7 +110,7 @@ export class MenuItemComponent extends TaBaseComponent implements OnInit {
   public executeCallback() {
     if (!this.getTemplate()) {
       this.item().callback?.();
-    } else if (this.breakpoints.isLessThanXS) {
+    } else if (this.isMobileView()) {
       this.isMobileModalOpen.set(true);
     } else {
       this.openPanelOnHover();
@@ -118,8 +118,8 @@ export class MenuItemComponent extends TaBaseComponent implements OnInit {
   }
 
   public getLink() {
-    if (this.item().link && this.item().link !== "") return this.item().link;
+    if (this.item().link && this.item().link !== '') return this.item().link;
 
-    return "";
+    return '';
   }
 }

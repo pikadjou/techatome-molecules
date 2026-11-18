@@ -1,11 +1,10 @@
-import { DatePipe } from "@angular/common";
-import { Component, input } from "@angular/core";
+import { DatePipe } from '@angular/common';
+import { Component, input } from '@angular/core';
 
 @Component({
-  selector: "ta-hour-date-line",
-  templateUrl: "./hour-date-line.component.html",
-  styleUrl: "./hour-date-line.component.scss",
-  standalone: true,
+  selector: 'ta-hour-date-line',
+  templateUrl: './hour-date-line.component.html',
+  styleUrl: './hour-date-line.component.scss',
   imports: [DatePipe],
 })
 export class HourDateLineComponent {

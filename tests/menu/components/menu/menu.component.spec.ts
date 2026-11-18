@@ -1,17 +1,17 @@
-import { Component } from '@angular/core';
+import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Location } from '@angular/common';
 
 import { of } from 'rxjs';
 
+import { MenuComponent } from '@lib/menu/components/menu/menu.component';
 import { MenuBase } from '@lib/menu/models/menu/item/base';
 import { Menu } from '@lib/menu/models/menu/menu';
-import { MenuComponent } from '@lib/menu/components/menu/menu.component';
 
 @Component({
-  standalone: true,
   imports: [MenuComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<ta-menu [menu]="menu" [container]="container"></ta-menu>',
 })
 class TestHostComponent {

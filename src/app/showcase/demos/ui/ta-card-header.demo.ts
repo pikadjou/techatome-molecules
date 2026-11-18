@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   BadgeComponent,
@@ -8,13 +8,12 @@ import {
   CardSubtitleComponent,
   CardTagComponent,
   CardTitleComponent,
-} from "@ta/ui";
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-header-composition",
+  selector: 'app-ex-ta-card-header-composition',
   imports: [
     BadgeComponent,
     CardComponent,
@@ -39,8 +38,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCardHeaderCompositionExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-header-minimal",
+  selector: 'app-ex-ta-card-header-minimal',
   imports: [CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent],
   template: `
     <ta-card>
@@ -55,20 +53,21 @@ export class TaCardHeaderCompositionExample {}
 export class TaCardHeaderMinimalExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-card-header",
-  group: "Cartes",
+  id: 'ta-card-header',
+  group: 'Cartes',
   summary:
     "Zone d'en-tête d'une carte : recueille les projections nommées `ta-card-tag`, `ta-card-title` et `ta-card-subtitle` au-dessus du contenu.",
   examples: [
     {
-      title: "Composition complète",
+      title: 'Composition complète',
       description:
         "L'en-tête empile l'étiquette, le titre et le sous-titre projetés — trois `<ng-content select>` distincts dans `card-header.component.html`.",
       component: TaCardHeaderCompositionExample,
     },
     {
-      title: "Emplacements optionnels",
-      description: "Étiquette et sous-titre sont facultatifs : leur emplacement ne rend rien s'ils ne sont pas projetés.",
+      title: 'Emplacements optionnels',
+      description:
+        "Étiquette et sous-titre sont facultatifs : leur emplacement ne rend rien s'ils ne sont pas projetés.",
       component: TaCardHeaderMinimalExample,
     },
   ],

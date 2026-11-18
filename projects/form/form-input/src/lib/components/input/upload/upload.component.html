@@ -1,9 +1,9 @@
 <ta-loader [isLoading]="this.requestState.isLoading()">
   <div class="upload-container flex-column" appDnd (fileDropped)="this.onFileDropped($event)">
     <div class="flex-responsive-ctr g-space-md">
-      @if (this.inProgressFiles.length > 0) {
+      @if (this.inProgressFiles().length > 0) {
         <div class="files-list flex-column g-space-sm">
-          @for (item of this.inProgressFiles; track item) {
+          @for (item of this.inProgressFiles(); track item) {
             <div class="flex-column">
               <div class="flex-row align-center">
                 <ta-font-icon name="doc" size="xs"></ta-font-icon>
@@ -48,7 +48,7 @@
         </div>
       </div>
     </div>
-    @if (this.input.confirmButton) {
+    @if (this.input().confirmButton) {
       <div class="d-flex">
         <ta-button
           icon="check-line"

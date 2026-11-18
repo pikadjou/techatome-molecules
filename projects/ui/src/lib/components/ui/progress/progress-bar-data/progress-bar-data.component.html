@@ -7,7 +7,7 @@
   </div>
 
   <div class="right-side">
-    <span class="progress-value">{{ this.progressValue }}</span>
+    <span class="progress-value">{{ this.progressValue() }}</span>
     @if (this.description()) {
     <span class="description color-grey-600">{{
       this.description() ?? '' | translate

@@ -1,9 +1,9 @@
-import { Component, input, output } from "@angular/core";
+import { Component, input, output } from '@angular/core';
 
 @Component({
-  selector: "ta-list-element",
-  templateUrl: "./list-element.component.html",
-  styleUrl: "./list-element.component.scss",
+  selector: 'ta-list-element',
+  templateUrl: './list-element.component.html',
+  styleUrl: './list-element.component.scss',
   standalone: true,
 })
 export class ListElementComponent {

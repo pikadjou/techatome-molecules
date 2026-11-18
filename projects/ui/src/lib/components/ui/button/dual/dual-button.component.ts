@@ -1,11 +1,11 @@
-import { NgClass } from "@angular/common";
-import { Component, input } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input } from '@angular/core';
 
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { FontIconComponent } from "@ta/icons";
+import { FontIconComponent } from '@ta/icons';
 
-import { TaTranslationUI } from "../../../../translation.service";
+import { TaTranslationUI } from '../../../../translation.service';
 
 export interface DualButtonInput {
   icon: string;
@@ -14,10 +14,9 @@ export interface DualButtonInput {
 }
 
 @Component({
-  selector: "ta-dual-button",
-  templateUrl: "./dual-button.component.html",
-  styleUrl: "./dual-button.component.scss",
-  standalone: true,
+  selector: 'ta-dual-button',
+  templateUrl: './dual-button.component.html',
+  styleUrl: './dual-button.component.scss',
   imports: [NgClass, FontIconComponent, TranslateModule],
 })
 export class DualButtonComponent {
@@ -27,7 +26,7 @@ export class DualButtonComponent {
 
   second = input.required<DualButtonInput>();
 
-  type = input<"primary" | "secondary">("primary");
+  type = input<'primary' | 'secondary'>('primary');
 
   constructor() {
     TaTranslationUI.getInstance();

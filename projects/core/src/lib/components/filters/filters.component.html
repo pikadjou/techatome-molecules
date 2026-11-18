@@ -4,14 +4,14 @@
     <div class="col-2">
       <ta-link (action)="this.changeFilterOpen()">
         <ta-font-icon
-          [name]="this.isFilterOpen ? 'check-line' : 'filter-tool'"
+          [name]="this.isFilterOpen() ? 'check-line' : 'filter-tool'"
         ></ta-font-icon>
       </ta-link>
     </div>
   </div>
 </div>
 <div class="list">
-  <ta-layout-with-panel [open]="this.isFilterOpen">
+  <ta-layout-with-panel [open]="this.isFilterOpen()">
     <ta-layout-panel>
       <ta-filters-form [askValidation$]="this.askValidation$"></ta-filters-form>
     </ta-layout-panel>

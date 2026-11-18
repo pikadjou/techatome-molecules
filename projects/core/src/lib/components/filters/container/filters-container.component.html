@@ -10,13 +10,13 @@
   <div>
     <ta-link (action)="this.toggleFilter()">
       <ta-font-icon
-        [name]="this.isFilterOpen ? 'check-line' : 'filter-tool'"
+        [name]="this.isFilterOpen() ? 'check-line' : 'filter-tool'"
       ></ta-font-icon>
     </ta-link>
   </div>
 </div>
 <div>
-  <ta-layout-with-panel [open]="this.isFilterOpen">
+  <ta-layout-with-panel [open]="this.isFilterOpen()">
     <ta-layout-panel>
       <div class="p-space-sm">
         <ta-filters-form

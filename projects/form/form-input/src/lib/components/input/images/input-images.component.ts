@@ -1,25 +1,23 @@
-import { Component, OnInit, inject } from "@angular/core";
+import { Component, OnInit, inject, signal } from '@angular/core';
 
-import { CameraSource } from "@capacitor/camera";
+import { CameraSource } from '@capacitor/camera';
+import { combineLatest } from 'rxjs';
 
-import { combineLatest } from "rxjs";
+import { InputImages } from '@ta/form-model';
+import { FontIconComponent } from '@ta/icons';
+import { DocumentDto, TaDocumentsService } from '@ta/services';
+import { TranslatePipe } from '@ta/translation';
+import { ButtonComponent, LoaderComponent, TaOverlayPanelComponent } from '@ta/ui';
+import { canTakePhoto, isNonNullable, pickImages, takePhoto } from '@ta/utils';
 
-import { InputImages } from "@ta/form-model";
-import { FontIconComponent } from "@ta/icons";
-import { DocumentDto, TaDocumentsService } from "@ta/services";
-import { TranslatePipe } from "@ta/translation";
-import { ButtonComponent, LoaderComponent, TaOverlayPanelComponent } from "@ta/ui";
-import { canTakePhoto, isNonNullable, pickImages, takePhoto } from "@ta/utils";
-
-import { TaTranslationInput } from "../../../translation.service";
-import { TaAbstractInputComponent } from "../../abstract.component";
-import { FormLabelComponent } from "../../label/label.component";
+import { TaTranslationInput } from '../../../translation.service';
+import { TaAbstractInputComponent } from '../../abstract.component';
+import { FormLabelComponent } from '../../label/label.component';
 
 @Component({
-  selector: "ta-input-images",
-  templateUrl: "./input-images.component.html",
-  styleUrl: "./input-images.component.scss",
-  standalone: true,
+  selector: 'ta-input-images',
+  templateUrl: './input-images.component.html',
+  styleUrl: './input-images.component.scss',
   imports: [
     ButtonComponent,
     FontIconComponent,
@@ -29,11 +27,8 @@ import { FormLabelComponent } from "../../label/label.component";
     TranslatePipe,
   ],
 })
-export class InputImagesComponent
-  extends TaAbstractInputComponent<InputImages>
-  implements OnInit
-{
-  public showTakePhoto = false;
+export class InputImagesComponent extends TaAbstractInputComponent<InputImages> implements OnInit {
+  public readonly showTakePhoto = signal(false);
 
   private _documentsService = inject(TaDocumentsService);
 
@@ -44,23 +39,21 @@ export class InputImagesComponent
 
   public override async ngOnInit() {
     super.ngOnInit();
-    this.showTakePhoto = await canTakePhoto();
+    this.showTakePhoto.set(await canTakePhoto());
   }
 
   public async openGallery() {
     const images = await pickImages();
-    const files = images.map((image) => image.file).filter(isNonNullable);
+    const files = images.map(image => image.file).filter(isNonNullable);
     if (files.length === 0) {
       return;
     }
 
     this.requestState.asked();
     this._registerSubscription(
-      combineLatest(
-        files.map((file) => this._documentsService.addDocument$({ file: file }))
-      ).subscribe({
-        next: (documents) => {
-          this.input.value = [...(this.input.value || []), ...documents];
+      combineLatest(files.map(file => this._documentsService.addDocument$({ file: file }))).subscribe({
+        next: documents => {
+          this.input().value = [...(this.input().value || []), ...documents];
           this.requestState.completed();
         },
         error: () => {
@@ -80,8 +73,8 @@ export class InputImagesComponent
     this.requestState.asked();
     this._registerSubscription(
       this._documentsService.addDocument$({ file: file }).subscribe({
-        next: (document) => {
-          this.input.value = [...(this.input.value || []), document];
+        next: document => {
+          this.input().value = [...(this.input().value || []), document];
           this.requestState.completed();
         },
         error: () => {
@@ -92,11 +85,10 @@ export class InputImagesComponent
   }
 
   public onFileDeleted(fileData: DocumentDto) {
-    if (!this.input.value) {
+    const documents = this.input().value;
+    if (!documents) {
       return;
     }
-    this.input.value = this.input.value.filter(
-      (doc) => doc.url !== fileData.url
-    );
+    this.input().value = documents.filter(doc => doc.url !== fileData.url);
   }
 }

@@ -1,10 +1,10 @@
-import { registerLocaleData } from "@angular/common";
-import localeFr from "@angular/common/locales/fr";
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TimeAgoComponent } from "@ta/ui";
+import { TimeAgoComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 // `ta-time-ago` passe la date par `DatePipe` ('shortDate'/'shortTime') dès que
 // l'écart dépasse trois jours. L'application ne fait `registerLocaleData` pour
@@ -19,8 +19,7 @@ const daysFromNow = (days: number) => new Date(Date.now() + days * 86_400_000).t
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-time-ago-close",
+  selector: 'app-ex-ta-time-ago-close',
   imports: [TimeAgoComponent],
   template: `
     <ta-time-ago [date]="this.threeMinutesAgo"></ta-time-ago>
@@ -38,8 +37,7 @@ export class TaTimeAgoCloseExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-time-ago-far",
+  selector: 'app-ex-ta-time-ago-far',
   imports: [TimeAgoComponent],
   template: `
     <ta-time-ago [date]="this.twoYearsAgo"></ta-time-ago>
@@ -53,18 +51,18 @@ export class TaTimeAgoFarExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-time-ago",
-  group: "Affichage",
+  id: 'ta-time-ago',
+  group: 'Affichage',
   summary: "Distance relative entre une date et aujourd'hui, en jours calendaires (`date-fns`).",
   examples: [
     {
-      title: "Repères proches",
+      title: 'Repères proches',
       description:
         "`_getTranslationKey()` compare des jours calendaires, pas des heures : une date vieille de trois minutes tombe dans le même jour et affiche `ui.common.today` (« Aujourd'hui »), sans précision d'heure. Hier, avant-hier et demain utilisent respectivement `ui.common.yesterday`, `ui.common.above` et `ui.common.tomorrow`, toutes traduites dans `projects/ui/src/i18n/fr.json`.",
       component: TaTimeAgoCloseExample,
     },
     {
-      title: "Repères lointains",
+      title: 'Repères lointains',
       description:
         "Au-delà de trois jours dans le passé, la clé devient `ui.common.to-date` (« le {{date}} »), qui passe `date` par `DatePipe` en `'shortDate'` — c'est ce chemin qui déclenche `NG0701` sans `registerLocaleData`. Au-delà de trois jours dans le futur, la clé attendue est `ui.common.ahead` : absente de `projects/ui/src/i18n/fr.json` (seule `common.above`, son pendant passé, y est définie) — le second exemple affiche donc la clé brute `ui.common.ahead` plutôt qu'un texte, vérifié à l'exécution.",
       component: TaTimeAgoFarExample,

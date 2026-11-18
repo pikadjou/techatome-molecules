@@ -1,26 +1,20 @@
-import { Component, input, output } from "@angular/core";
+import { Component, input, output, signal } from '@angular/core';
 
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 
-import { InputBase } from "@ta/form-model";
-import { FontIconComponent } from "@ta/icons";
-import {
-  LayoutContentComponent,
-  LayoutPanelComponent,
-  LayoutWithPanelComponent,
-  LinkComponent,
-} from "@ta/ui";
-import { TaBaseComponent } from "@ta/utils";
+import { InputBase } from '@ta/form-model';
+import { FontIconComponent } from '@ta/icons';
+import { LayoutContentComponent, LayoutPanelComponent, LayoutWithPanelComponent, LinkComponent } from '@ta/ui';
+import { TaBaseComponent } from '@ta/utils';
 
-import { FiltersFormComponent } from "../form/filters-form.component";
-import { FiltersTagComponent } from "../tag/filters-tag.component";
-import { ActiveFilterTag } from "../types";
+import { FiltersFormComponent } from '../form/filters-form.component';
+import { FiltersTagComponent } from '../tag/filters-tag.component';
+import { ActiveFilterTag } from '../types';
 
 @Component({
-  selector: "ta-filters-container",
-  templateUrl: "./filters-container.component.html",
-  styleUrl: "./filters-container.component.scss",
-  standalone: true,
+  selector: 'ta-filters-container',
+  templateUrl: './filters-container.component.html',
+  styleUrl: './filters-container.component.scss',
   imports: [
     FontIconComponent,
     LayoutWithPanelComponent,
@@ -40,7 +34,7 @@ export class FiltersContainerComponent extends TaBaseComponent {
 
   removedFilter = output<ActiveFilterTag>();
 
-  public isFilterOpen = false;
+  public readonly isFilterOpen = signal(false);
   public askValidation$ = new Subject<null>();
 
   constructor() {
@@ -48,10 +42,10 @@ export class FiltersContainerComponent extends TaBaseComponent {
   }
 
   public toggleFilter() {
-    if (this.isFilterOpen) {
+    if (this.isFilterOpen()) {
       this.askValidation$.next(null);
     }
-    this.isFilterOpen = !this.isFilterOpen;
+    this.isFilterOpen.update(open => !open);
   }
 
   public apply(data: any) {

@@ -1,5 +1,5 @@
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { TranslateModule } from '@ngx-translate/core';
@@ -44,7 +44,6 @@ import { SearchFieldComponent } from '../search-field/search-field.component';
   selector: 'ta-input-choices',
   templateUrl: './choices.component.html',
   styleUrl: './choices.component.scss',
-  standalone: true,
   imports: [
     AsyncPipe,
     StopPropagationDirective,
@@ -74,14 +73,14 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
     label: 'input.choices.nullable.label',
   });
 
-  public filteredOptions$: Observable<
+  public readonly filteredOptions$ = signal<Observable<
     {
       id: string;
       name: string;
       disabled?: boolean;
       data: any;
     }[]
-  > | null = null;
+  > | null>(null);
 
   public bOptions$ = new BehaviorSubject<InputChoicesOption[]>([]);
 
@@ -94,10 +93,10 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
 
   override ngOnInit() {
     super.ngOnInit();
-    if (!this.input.advancedSearch$) {
+    if (!this.input().advancedSearch$) {
       this.requestState.asked();
       this._registerSubscription(
-        this.input.options$.subscribe({
+        this.input().options$.subscribe({
           next: data => {
             this.bOptions$.next(data);
             this.requestState.completed();
@@ -105,7 +104,8 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
         })
       );
 
-      this.filteredOptions$ = combineLatest([
+      this.filteredOptions$.set(
+        combineLatest([
         this.inputSearch.changeValue$.pipe(startWith(''), filter(isNonNullable)),
         this.bOptions$,
       ]).pipe(
@@ -116,9 +116,10 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
         map(({ search, list }) =>
           list.filter(item => item.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
         )
+      )
       );
     } else {
-      this.filteredOptions$ = this.bOptions$;
+      this.filteredOptions$.set(this.bOptions$);
 
       this.refresh();
       this._registerSubscription(
@@ -127,13 +128,13 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
             debounceTime(500),
             filter(isNonNullable),
             tap(() => this.requestState.asked()),
-            concatMap(search => (this.input.advancedSearch$ ? this.input.advancedSearch$(search) : of()))
+            concatMap(search => this.input().advancedSearch$?.(search) ?? of())
           )
           .subscribe({
             next: data => {
               const prevData = this.bOptions$.getValue();
               this.bOptions$.next(
-                getUniqueArray([...prevData.filter(item => this.input.value?.includes(item.id)), ...data])
+                getUniqueArray([...prevData.filter(item => this.input().value?.includes(item.id)), ...data])
               );
               this.requestState.completed();
             },
@@ -145,7 +146,7 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
   override ngAfterViewInit(): void {
     super.ngAfterViewInit();
 
-    if (this.input.focusSearch) {
+    if (this.input().focusSearch) {
       this.searchFocus.next();
     }
   }
@@ -158,7 +159,7 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
   }
 
   public refresh = () => {
-    (this.input.advancedSearch$ ? this.input.advancedSearch$() : of()).pipe(take(1)).subscribe({
+    (this.input().advancedSearch$?.() ?? of()).pipe(take(1)).subscribe({
       next: data => {
         this.bOptions$.next(data);
       },
@@ -167,36 +168,36 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
 
   public selectNullable(select: boolean) {
     if (!select) {
-      this.input.value = [];
+      this.input().value = [];
       return;
     }
-    this.input.value = [''];
+    this.input().value = [''];
   }
   public select = (option: { id: string }) => {
-    if (this.input.disabled) {
+    if (this.input().disabled) {
       return;
     }
-    const values = this.input.value ?? [];
+    const values = this.input().value ?? [];
 
     if (values.includes(option.id)) {
-      this.input.value = values.filter((val: string) => val !== option.id);
+      this.input().value = values.filter((val: string) => val !== option.id);
       return;
     }
-    if (!this.input.multiple) {
-      this.input.value = [option.id];
+    if (!this.input().multiple) {
+      this.input().value = [option.id];
       this.close();
       return;
     }
-    this.input.value = [...values, option.id];
+    this.input().value = [...values, option.id];
   };
   public isSelected = (option: { id: string }) => {
-    const values = toArray(this.input.value);
+    const values = toArray(this.input().value);
 
     return values.includes(option.id);
   };
 
   public clear() {
-    this.input.formControl?.setValue([]);
+    this.input().formControl?.setValue([]);
     this.close();
   }
   public close() {

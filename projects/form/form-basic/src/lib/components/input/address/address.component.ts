@@ -1,24 +1,29 @@
-declare var google: any;
-
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  TemplateRef,
+  inject,
+  viewChild,
+  signal,
+} from '@angular/core';
 import { TouchedChangeEvent, Validators } from '@angular/forms';
 
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, filter, of } from 'rxjs';
 
+import { FormLabelComponent, InputChoicesComponent, TaAbstractInputComponent, TextBoxComponent } from '@ta/form-input';
 import { IAddressValue, InputAddress, InputBase, InputChoices, InputLocality, InputTextBox } from '@ta/form-model';
 import { FontIconComponent } from '@ta/icons';
-import {
-  FormLabelComponent,
-  InputChoicesComponent,
-  TaAbstractInputComponent,
-  TextBoxComponent,
-} from '@ta/form-input';
 import { TranslatePipe } from '@ta/translation';
 import { AddressLocality, getCountryList, isNonNullable, resolveCountryCode, toArray } from '@ta/utils';
 
 import { TaTranslationForm } from '../../../translation.service';
 import { InputLocalityComponent } from '../locality/locality.component';
+
+declare var google: any;
 
 interface AddressGeo {
   latitude: number | null;
@@ -38,7 +43,6 @@ const DEFAULT_COUNTRY = 'BE';
     TranslatePipe,
   ],
   selector: 'ta-input-address',
-  standalone: true,
   styleUrl: './address.component.scss',
   templateUrl: './address.component.html',
 })
@@ -51,7 +55,7 @@ export class InputAddressComponent
 
   // La recherche Google n'est affichée que si l'API Maps/Places a bien été
   // injectée dans l'application (via provideGoogleMaps()).
-  public searchEnabled = false;
+  public readonly searchEnabled = signal(false);
   public complementInput = new InputTextBox({
     key: 'displayFloor',
     label: 'form.address.floor',
@@ -107,21 +111,22 @@ export class InputAddressComponent
   public override ngOnInit() {
     super.ngOnInit();
     // Les sous-champs naissent ici : sans ça, une adresse désactivée restait éditable.
-    if (this.input.disabled) {
+    if (this.input().disabled) {
       this.detailsInputs.forEach(i => (i.disabled = true));
     }
-    this.searchEnabled = this._isGoogleAvailable() && !this.input.disabled;
+    this.searchEnabled.set(this._isGoogleAvailable() && !this.input().disabled);
     // Rendu d'une option (le composant gère la boucle et l'empilement vertical).
     this.countryInput.choiceTemplate = { one: this._countryItemTpl() };
     this.countryInput.options$ = of(
-      getCountryList(this._translate.currentLang, this.input.priorityCountries).map(c => ({
+      getCountryList(this._translate.currentLang, this.input().priorityCountries).map(c => ({
         data: c,
         id: c.code,
         name: c.name,
       }))
     );
-    if (this.input.value) {
-      this._applyValueToFields(this.input.value);
+    const value = this.input().value;
+    if (value) {
+      this._applyValueToFields(value);
     } else {
       // Adresse vide : on sème le pays par défaut (Belgique) dans la valeur.
       this._updateValueFromInputs();
@@ -132,7 +137,7 @@ export class InputAddressComponent
 
   public override ngAfterViewInit() {
     super.ngAfterViewInit();
-    if (this.searchEnabled) {
+    if (this.searchEnabled()) {
       this._bindAutocomplete(this.googleSearchInput()?.nativeElement);
     }
     // Les contrôles des sous-champs n'existent qu'une fois la vue construite : sans ce calcul,
@@ -141,7 +146,7 @@ export class InputAddressComponent
     queueMicrotask(() => this._refreshValidity());
     // Une soumission invalide marque le contrôle d'adresse touché : on le répercute aux
     // sous-champs, sinon leurs messages d'erreur restent invisibles.
-    const control = this.input.formControl;
+    const control = this.input().formControl;
     if (control) {
       this._registerSubscription(
         control.events
@@ -191,7 +196,7 @@ export class InputAddressComponent
   }
 
   private _refreshValidity() {
-    this.input.formControl?.setErrors(
+    this.input().formControl?.setErrors(
       this.detailsInputs.some(i => i.formControl?.invalid ?? false) ? { invalid: true } : null
     );
   }
@@ -299,7 +304,7 @@ export class InputAddressComponent
   }
 
   private _updateValueFromInputs() {
-    this.input.value = {
+    this.input().value = {
       city: this._locality?.city ?? null,
       country: this.countryInput.value?.[0] ?? null,
       floor: this.complementInput.value ?? null,

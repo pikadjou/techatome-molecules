@@ -15,7 +15,6 @@ export type RatingDistributionStep = {
   selector: 'ta-rating-distribution',
   templateUrl: './rating-distribution.component.html',
   styleUrl: './rating-distribution.component.scss',
-  standalone: true,
   imports: [FontIconComponent, ProgressBarComponent],
 })
 export class RatingDistributionComponent {

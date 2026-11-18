@@ -1,23 +1,22 @@
-import { Component, ElementRef, input, viewChild } from "@angular/core";
+import { Component, ElementRef, input, viewChild, signal } from '@angular/core';
 
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { TaTranslationUI } from "../../../translation.service";
+import { TaTranslationUI } from '../../../translation.service';
 
 @Component({
-  selector: "ta-expandable-text",
-  templateUrl: "./expandable-text.component.html",
-  styleUrl: "./expandable-text.component.scss",
-  standalone: true,
+  selector: 'ta-expandable-text',
+  templateUrl: './expandable-text.component.html',
+  styleUrl: './expandable-text.component.scss',
   imports: [TranslateModule],
 })
 export class ExpandableTextComponent {
   height = input<number>(100);
 
-  public showFullText: boolean = false;
+  public readonly showFullText = signal(false);
   public showButton: boolean = true;
 
-  private readonly _myText = viewChild<ElementRef<HTMLDivElement>>("myText");
+  private readonly _myText = viewChild<ElementRef<HTMLDivElement>>('myText');
 
   constructor() {
     TaTranslationUI.getInstance();
@@ -26,16 +25,16 @@ export class ExpandableTextComponent {
   get textHeight() {
     const text = this._myText();
     if (text && text.nativeElement.offsetHeight < this.height()) {
-      return "auto";
+      return 'auto';
     }
-    if (this.showFullText) {
-      return "auto";
+    if (this.showFullText()) {
+      return 'auto';
     }
     return `${this.height()}px`;
   }
 
   get hasFixedHeight() {
-    return this.textHeight != "auto";
+    return this.textHeight != 'auto';
   }
 
   get hasTooBigText() {
@@ -44,10 +43,6 @@ export class ExpandableTextComponent {
   }
 
   toggleText() {
-    if (this.showFullText === false) {
-      this.showFullText = true;
-    } else {
-      this.showFullText = false;
-    }
+    this.showFullText.update(shown => !shown);
   }
 }

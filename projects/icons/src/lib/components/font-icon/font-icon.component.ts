@@ -8,7 +8,6 @@ import { TaSizes } from '@ta/styles';
   selector: 'ta-font-icon',
   templateUrl: './font-icon.component.html',
   styleUrl: './font-icon.component.scss',
-  standalone: true,
   imports: [NgClass, MatIconModule],
 })
 export class FontIconComponent {

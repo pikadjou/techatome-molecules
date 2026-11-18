@@ -1,14 +1,14 @@
 <div class="row g-0 align-items-center mb-space-2">
   <div class="col">
-    <ta-form-label [input]="this.input"></ta-form-label>
+    <ta-form-label [input]="this.input()"></ta-form-label>
   </div>
 </div>
 
 <ta-loader [isLoading]="this.requestState.isLoading()" size="sm">
   <div class="flex-column g-space-xs">
-    @if (this.input.value?.length ?? 0 > 0) {
+    @if (this.input().value?.length ?? 0 > 0) {
     <div class="grid g-space-md">
-      @for(value of this.input.value; track value.id) {
+      @for(value of this.input().value; track value.id) {
       <div class="image-preview-wrapper one-fourth">
         <img [src]="value.url" class="image-preview" />
         <div class="image-remove">
@@ -32,7 +32,7 @@
         </ng-template>
         <ng-template #panelContent>
           <div class="add-image-menu flex-column">
-            @if (this.showTakePhoto) {
+            @if (this.showTakePhoto()) {
               <button type="button" class="add-image-option" (click)="this.takePhoto(); addPanel.close()">
                 <ta-font-icon name="add_a_photo" type="sm"></ta-font-icon>
                 <span>{{ 'input.images.take-photo' | translate }}</span>

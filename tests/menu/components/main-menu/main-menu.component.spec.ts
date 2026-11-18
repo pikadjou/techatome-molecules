@@ -1,27 +1,25 @@
-import { Component } from '@angular/core';
+import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Location } from '@angular/common';
 
 import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 
 import { TaSharedMenuService } from '@ta/utils';
 
+import { MainMenuComponent } from '@lib/menu/components/main-menu/main-menu.component';
 import { MenuIcon } from '@lib/menu/models/menu/item/icon';
 import { Menu } from '@lib/menu/models/menu/menu';
-import { MainMenuComponent } from '@lib/menu/components/main-menu/main-menu.component';
 
 @Component({
-  standalone: true,
   imports: [MainMenuComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<ta-main-menu [menuMain]="menuMain" [direction]="direction"></ta-main-menu>',
 })
 class TestHostComponent {
   menuMain = new Menu({
-    elements: [
-      new MenuIcon({ key: 'home', label: 'Home', icon: 'home', link: '/home' }),
-    ],
+    elements: [new MenuIcon({ key: 'home', label: 'Home', icon: 'home', link: '/home' })],
     direction: 'vertical',
   });
   direction: 'horizontal' | 'vertical' = 'vertical';

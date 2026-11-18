@@ -1,43 +1,39 @@
-import { CommonModule } from "@angular/common";
+import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   Component,
   ElementRef,
-  inject,
-  input,
   TemplateRef,
   ViewEncapsulation,
-  output,
   contentChild,
+  inject,
+  input,
+  output,
   viewChild,
-} from "@angular/core";
+} from '@angular/core';
 
-import { Logger } from "@ta/server";
-import { TaBaseComponent } from "@ta/utils";
+import { Logger } from '@ta/server';
+import { TaBaseComponent } from '@ta/utils';
 
-import { TaDefaultPanelComponent } from "../default-panel/default-panel.component";
-import { OverlayMenuConfig, TaOverlayService } from "../overlay.service";
+import { TaDefaultPanelComponent } from '../default-panel/default-panel.component';
+import { OverlayMenuConfig, TaOverlayService } from '../overlay.service';
 
 @Component({
-  selector: "ta-overlay-panel",
-  standalone: true,
+  selector: 'ta-overlay-panel',
   imports: [CommonModule],
-  templateUrl: "./overlay-panel.component.html",
-  styleUrl: "./overlay-panel.component.scss",
+  templateUrl: './overlay-panel.component.html',
+  styleUrl: './overlay-panel.component.scss',
   encapsulation: ViewEncapsulation.None,
 })
-export class TaOverlayPanelComponent
-  extends TaBaseComponent
-  implements AfterViewInit
-{
-  triggerTpl = contentChild<TemplateRef<unknown>>("panelTrigger");
-  contentTpl = contentChild<TemplateRef<unknown>>("panelContent");
+export class TaOverlayPanelComponent extends TaBaseComponent implements AfterViewInit {
+  triggerTpl = contentChild<TemplateRef<unknown>>('panelTrigger');
+  contentTpl = contentChild<TemplateRef<unknown>>('panelContent');
 
-  triggerHostRef = viewChild.required<ElementRef<HTMLElement>>("triggerHost");
+  triggerHostRef = viewChild.required<ElementRef<HTMLElement>>('triggerHost');
 
   panelConfig = input.required<OverlayMenuConfig>();
 
-  position = input<"default" | "right">("default");
+  position = input<'default' | 'right'>('default');
 
   closed = output<void>();
 
@@ -52,33 +48,33 @@ export class TaOverlayPanelComponent
   ngAfterViewInit(): void {
     const config = this.panelConfig();
     if (!config) {
-      Logger.LogWarning("Missing panelConfig");
+      Logger.LogWarning('Missing panelConfig');
       return;
     }
     if (!this.contentTpl()) {
-      Logger.LogWarning("Missing panelContent");
+      Logger.LogWarning('Missing panelContent');
       return;
     }
     if (!this.triggerTpl()) {
-      Logger.LogWarning("Missing panelTrigger");
+      Logger.LogWarning('Missing panelTrigger');
       return;
     }
 
-    if (this.position() === "right") {
+    if (this.position() === 'right') {
       config.positions = [
         {
           // Position à droite du déclencheur
-          originX: "end",
-          originY: "center",
-          overlayX: "start",
-          overlayY: "center",
+          originX: 'end',
+          originY: 'center',
+          overlayX: 'start',
+          overlayY: 'center',
         },
         {
           // Position à gauche du déclencheur (fallback)
-          originX: "start",
-          originY: "center",
-          overlayX: "end",
-          overlayY: "center",
+          originX: 'start',
+          originY: 'center',
+          overlayX: 'end',
+          overlayY: 'center',
         },
       ];
     }
@@ -98,15 +94,11 @@ export class TaOverlayPanelComponent
   }
 
   public open(manual = false) {
-    if (
-      !manual &&
-      this._configWithDefaults &&
-      this._configWithDefaults.manualTrigger === true
-    ) {
+    if (!manual && this._configWithDefaults && this._configWithDefaults.manualTrigger === true) {
       return;
     }
     if (!this._configWithDefaults?.triggerElement) {
-      Logger.LogWarning("OverlayPanel: no trigger element resolved");
+      Logger.LogWarning('OverlayPanel: no trigger element resolved');
       return;
     }
     this._overlayService.openMenu(this._configWithDefaults);

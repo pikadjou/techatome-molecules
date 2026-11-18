@@ -2,7 +2,7 @@
   <div
     class="bullet"
     (click)="this.openBullet()"
-    [ngClass]="{ open: this.isOpen }"
+    [ngClass]="{ open: this.isOpen() }"
   ></div>
 
   <div class="items">
@@ -10,7 +10,7 @@
     <div
       class="item"
       (click)="action.callback()"
-      [ngClass]="{ show: this.isOpen }"
+      [ngClass]="{ show: this.isOpen() }"
     >
       @if (this.isFontIcon(action)) {
       <ta-font-icon [name]="this.getFontIcon(action)"></ta-font-icon>

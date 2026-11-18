@@ -11,7 +11,6 @@ import { TaAbstractGridComponent } from '../abstract.component';
 
 @Component({
   selector: 'ta-grid-highlight-filters',
-  standalone: true,
   imports: [FormComponent, TranslatePipe, PluralTranslatePipe, ButtonComponent, TextComponent],
   templateUrl: './highlight-filters.component.html',
   styleUrl: './highlight-filters.component.scss',

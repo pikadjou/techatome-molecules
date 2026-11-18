@@ -1,5 +1,5 @@
-import { AsyncPipe, NgTemplateOutlet } from "@angular/common";
-import { HttpErrorResponse } from "@angular/common/http";
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
   OnChanges,
@@ -8,13 +8,15 @@ import {
   inject,
   input,
   output,
-} from "@angular/core";
+  computed,
+  signal,
+} from '@angular/core';
 
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { InputUploadValue } from "@ta/form-model";
-import { FontIconComponent } from "@ta/icons";
-import { DocumentDto, FileType, TaDocumentsService } from "@ta/services";
+import { InputUploadValue } from '@ta/form-model';
+import { FontIconComponent } from '@ta/icons';
+import { DocumentDto, FileType, TaDocumentsService } from '@ta/services';
 import {
   ButtonToolComponent,
   EmptyComponent,
@@ -24,14 +26,13 @@ import {
   MegaoctetComponent,
   TextComponent,
   TimeAgoComponent,
-} from "@ta/ui";
-import { TaBaseComponent, downloadFile } from "@ta/utils";
+} from '@ta/ui';
+import { TaBaseComponent, downloadFile } from '@ta/utils';
 
 @Component({
-  selector: "ta-documents-list",
-  templateUrl: "./list.component.html",
-  styleUrl: "./list.component.scss",
-  standalone: true,
+  selector: 'ta-documents-list',
+  templateUrl: './list.component.html',
+  styleUrl: './list.component.scss',
   imports: [
     NgTemplateOutlet,
     AsyncPipe,
@@ -47,15 +48,12 @@ import { TaBaseComponent, downloadFile } from "@ta/utils";
     TranslateModule,
   ],
 })
-export class DocumentsListComponent
-  extends TaBaseComponent
-  implements OnInit, OnChanges
-{
+export class DocumentsListComponent extends TaBaseComponent implements OnInit, OnChanges {
   documentsIds = input.required<string[]>();
 
-  emptyMessage = input<string>("");
+  emptyMessage = input<string>('');
 
-  actions = input<"delete" | "select" | "">("");
+  actions = input<'delete' | 'select' | ''>('');
 
   defaultSelected = input<string[]>([]);
 
@@ -67,12 +65,10 @@ export class DocumentsListComponent
 
   private readonly _documentsService = inject(TaDocumentsService);
 
-  private _checkedFiles: InputUploadValue[] = [];
+  private readonly _checkedFiles = signal<InputUploadValue[]>([]);
   public FileType = FileType;
 
-  get documents$() {
-    return this._documentsService.getDocuments$(this.documentsIds());
-  }
+  readonly documents$ = computed(() => this._documentsService.getDocuments$(this.documentsIds()));
 
   ngOnInit() {
     this._fetch();
@@ -91,30 +87,31 @@ export class DocumentsListComponent
   }
 
   public isChecked(doc: DocumentDto) {
-    return this._checkedFiles.find((x) => x.id === doc.id);
+    return this._checkedFiles().find(x => x.id === doc.id);
   }
 
   public check(doc: DocumentDto) {
     if (this.isChecked(doc)) {
-      this._checkedFiles = this._checkedFiles.filter((x) => x.id !== doc.id);
+      this._checkedFiles.update(files => files.filter(x => x.id !== doc.id));
     } else {
-      this._checkedFiles.push({
-        id: doc.id,
-        name: doc.description,
-        url: doc.url,
-      });
+      this._checkedFiles.update(files => [
+        ...files,
+        {
+          id: doc.id,
+          name: doc.description,
+          url: doc.url,
+        },
+      ]);
     }
-    this.checkedFilesChanged.emit(this._checkedFiles);
+    this.checkedFilesChanged.emit(this._checkedFiles());
   }
 
   private _fetch() {
     this.requestState.asked();
     this._registerSubscription(
       this._documentsService.fetchDocuments$(this.documentsIds()).subscribe({
-        next: (documents) => {
-          this._checkedFiles = documents.filter((doc) =>
-            this.defaultSelected().includes(doc.id)
-          );
+        next: documents => {
+          this._checkedFiles.set(documents.filter(doc => this.defaultSelected().includes(doc.id)));
         },
         complete: () => this.requestState.completed(),
         error: (error: HttpErrorResponse) => {

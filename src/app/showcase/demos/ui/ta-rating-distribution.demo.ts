@@ -5,7 +5,6 @@ import { RatingDistributionComponent } from '@ta/ui';
 import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-rating-distribution-default',
   imports: [RatingDistributionComponent],
   template: `<ta-rating-distribution [values]="this.values"></ta-rating-distribution>`,
@@ -16,7 +15,6 @@ export class TaRatingDistributionDefaultExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-rating-distribution-empty',
   imports: [RatingDistributionComponent],
   template: `<ta-rating-distribution [values]="[]"></ta-rating-distribution>`,
@@ -25,7 +23,6 @@ export class TaRatingDistributionDefaultExample {
 export class TaRatingDistributionEmptyExample {}
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-rating-distribution-scale',
   imports: [RatingDistributionComponent],
   template: `<ta-rating-distribution [values]="this.values" [max]="10"></ta-rating-distribution>`,

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 
 import { CameraSource } from '@capacitor/camera';
 
@@ -17,7 +17,6 @@ import { FormLabelComponent } from '../../label/label.component';
   selector: 'ta-input-logo',
   templateUrl: './input-logo.component.html',
   styleUrl: './input-logo.component.scss',
-  standalone: true,
   imports: [
     ButtonComponent,
     FontIconComponent,
@@ -28,7 +27,7 @@ import { FormLabelComponent } from '../../label/label.component';
   ],
 })
 export class InputLogoComponent extends TaAbstractInputComponent<InputLogo> implements OnInit {
-  public showTakePhoto = false;
+  public readonly showTakePhoto = signal(false);
 
   private _documentsService = inject(TaDocumentsService);
 
@@ -39,7 +38,7 @@ export class InputLogoComponent extends TaAbstractInputComponent<InputLogo> impl
 
   public override async ngOnInit() {
     super.ngOnInit();
-    this.showTakePhoto = await canTakePhoto();
+    this.showTakePhoto.set(await canTakePhoto());
   }
 
   public async openCamera() {
@@ -53,7 +52,7 @@ export class InputLogoComponent extends TaAbstractInputComponent<InputLogo> impl
   }
 
   public removeLogo() {
-    this.input.value = null;
+    this.input().value = null;
   }
 
   private _uploadLogo(logoFile: File | null) {
@@ -64,7 +63,7 @@ export class InputLogoComponent extends TaAbstractInputComponent<InputLogo> impl
     this._registerSubscription(
       this._documentsService.addDocument$({ file: logoFile, description: 'logo' }).subscribe({
         next: document => {
-          this.input.value = document;
+          this.input().value = document;
           this.requestState.completed();
         },
         error: () => {

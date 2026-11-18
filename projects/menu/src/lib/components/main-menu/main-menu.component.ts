@@ -1,5 +1,6 @@
 import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { Component, TemplateRef, inject, input } from '@angular/core';
+import { Component, TemplateRef, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatExpansionModule } from '@angular/material/expansion';
 
 import { FontIconComponent } from '@ta/icons';
@@ -16,7 +17,6 @@ export type MainMenuTone = 'surface' | 'brand';
   selector: 'ta-main-menu',
   templateUrl: './main-menu.component.html',
   styleUrl: './main-menu.component.scss',
-  standalone: true,
   imports: [NgClass, LogoComponent, MenuComponent, MatExpansionModule, NgTemplateOutlet, FontIconComponent],
 })
 export class MainMenuComponent extends TaBaseComponent {
@@ -35,7 +35,10 @@ export class MainMenuComponent extends TaBaseComponent {
 
   private _sharedMenu = inject(TaSharedMenuService);
 
-  public isPanelOpen = false;
+  /** Suit la largeur de l'écran : `breakpoints.isMobile` n'est lu qu'une fois, au chargement. */
+  public readonly isMobileView = toSignal(this.breakpoints.isMobile$, { initialValue: this.breakpoints.isMobile });
+
+  public readonly isPanelOpen = signal(false);
 
   public navigateToHome() {
     this._router.navigate(['/']);
@@ -45,10 +48,10 @@ export class MainMenuComponent extends TaBaseComponent {
   }
 
   public toggleMobilePanel() {
-    this.isPanelOpen = !this.isPanelOpen;
+    this.isPanelOpen.update(open => !open);
   }
 
   public closeMobilePanel() {
-    this.isPanelOpen = false;
+    this.isPanelOpen.set(false);
   }
 }

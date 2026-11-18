@@ -12,14 +12,13 @@ import { InputLayoutComponent } from '../../input-layout/input-layout.component'
   selector: 'ta-input-wysiswyg',
   templateUrl: './wysiswyg.component.html',
   styleUrl: './wysiswyg.component.scss',
-  standalone: true,
   imports: [EditorInputComponent, InputLayoutComponent, ReactiveFormsModule, TranslatePipe],
 })
 export class WysiswygComponent extends TaAbstractInputComponent<InputWysiswyg> {
   public set(value: EditorInputSavedData) {
-    this.input.value = value.blocks;
+    this.input().value = value.blocks;
   }
   public clear() {
-    this.input.value = null;
+    this.input().value = null;
   }
 }

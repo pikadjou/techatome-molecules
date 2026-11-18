@@ -1,12 +1,17 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { CardComponent, CardContentComponent, CardHeaderComponent, CardSubtitleComponent, CardTitleComponent } from "@ta/ui";
+import {
+  CardComponent,
+  CardContentComponent,
+  CardHeaderComponent,
+  CardSubtitleComponent,
+  CardTitleComponent,
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-subtitle-present",
+  selector: 'app-ex-ta-card-subtitle-present',
   imports: [CardComponent, CardContentComponent, CardHeaderComponent, CardSubtitleComponent, CardTitleComponent],
   template: `
     <ta-card>
@@ -22,8 +27,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCardSubtitlePresentExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-subtitle-absent",
+  selector: 'app-ex-ta-card-subtitle-absent',
   imports: [CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent],
   template: `
     <ta-card>
@@ -38,11 +42,12 @@ export class TaCardSubtitlePresentExample {}
 export class TaCardSubtitleAbsentExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-card-subtitle",
-  group: "Cartes",
-  summary: "Sous-titre facultatif d'une carte, projeté sous le titre dans `ta-card-header` (sélecteur `ta-card-subtitle`).",
+  id: 'ta-card-subtitle',
+  group: 'Cartes',
+  summary:
+    "Sous-titre facultatif d'une carte, projeté sous le titre dans `ta-card-header` (sélecteur `ta-card-subtitle`).",
   examples: [
-    { title: "Avec sous-titre", component: TaCardSubtitlePresentExample },
-    { title: "Sans sous-titre", component: TaCardSubtitleAbsentExample },
+    { title: 'Avec sous-titre', component: TaCardSubtitlePresentExample },
+    { title: 'Sans sous-titre', component: TaCardSubtitleAbsentExample },
   ],
 };

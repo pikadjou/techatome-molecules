@@ -1,5 +1,5 @@
 <div class="align-center professions-container g-space-xs">
-  @for (profession of this.visibleProfessions; track profession) {
+  @for (profession of this.visibleProfessions(); track profession) {
   <span>
     <ta-badge [value]="profession"></ta-badge>
   </span>

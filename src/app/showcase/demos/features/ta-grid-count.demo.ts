@@ -33,7 +33,6 @@ const COLUMNS: ColMetaData<Estate>[] = [
 ];
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-grid-count-default',
   imports: [TaGridComponent, TaGridContainerComponent, TaGridCountComponent, TaGridSearchComponent],
   template: `
@@ -60,7 +59,6 @@ export class TaGridCountDefaultExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-grid-count-label',
   imports: [TaGridComponent, TaGridContainerComponent, TaGridCountComponent],
   template: `

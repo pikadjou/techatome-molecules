@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/angular";
-import { __basicForm } from "projects/form/__mock__/form";
+import { __basicForm } from "../../../../../../form/__mock__/form";
 import { FiltersContainerComponent } from "./filters-container.component";
 
 type StoryType = FiltersContainerComponent;

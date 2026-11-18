@@ -1,4 +1,12 @@
-import { Component, OnChanges, SimpleChanges, computed, input, output, signal } from '@angular/core';
+import {
+  Component,
+  OnChanges,
+  SimpleChanges,
+  computed,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -22,7 +30,6 @@ export type PreviewModalDataModal = {
   selector: 'ta-files-preview-modal',
   templateUrl: './preview-modal.component.html',
   styleUrl: './preview-modal.component.scss',
-  standalone: true,
   imports: [
     ExcelViewerComponent,
     FontIconComponent,

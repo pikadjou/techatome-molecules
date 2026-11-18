@@ -14,7 +14,6 @@ import { InputLayoutComponent } from '../../input-layout/input-layout.component'
 
 @Component({
   selector: 'ta-component-selector-modal',
-  standalone: true,
   imports: [NgTemplateOutlet, TaModalComponent],
   templateUrl: './modal.html',
 })
@@ -35,7 +34,6 @@ export class ComponentSelectorModal extends TaBaseModal<InputComponent, string> 
 
 @Component({
   selector: 'ta-input-component',
-  standalone: true,
   imports: [InputLayoutComponent, ReactiveFormsModule, FontIconComponent, ComponentSelectorModal],
   templateUrl: './component.component.html',
   styleUrl: './component.component.scss',
@@ -44,6 +42,6 @@ export class ComponentInputComponent extends TaAbstractInputComponent<InputCompo
   public selectorModal = new ModalState<InputComponent, string>();
 
   public open() {
-    this.selectorModal.asked(this.input);
+    this.selectorModal.asked(this.input());
   }
 }

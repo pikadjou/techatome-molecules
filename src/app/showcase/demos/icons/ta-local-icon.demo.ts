@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { LocalIconComponent, TaIconType } from "@ta/icons";
-import { TextComponent } from "@ta/ui";
+import { LocalIconComponent, TaIconType } from '@ta/icons';
+import { TextComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-local-icon-sizes",
+  selector: 'app-ex-ta-local-icon-sizes',
   imports: [LocalIconComponent, TextComponent],
   template: `
     <div class="flex-column align-center g-space-xs">
@@ -41,8 +40,7 @@ export class TaLocalIconSizesExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-local-icon-rotation",
+  selector: 'app-ex-ta-local-icon-rotation',
   imports: [LocalIconComponent, TextComponent],
   template: `
     <div class="flex-column align-center g-space-xs">
@@ -61,8 +59,7 @@ export class TaLocalIconRotationExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-local-icon-sample",
+  selector: 'app-ex-ta-local-icon-sample',
   imports: [LocalIconComponent, TextComponent],
   template: `
     <div class="flex-column align-center g-space-xs">
@@ -112,18 +109,20 @@ export class TaLocalIconSampleExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-local-icon",
-  group: "Icônes",
+  id: 'ta-local-icon',
+  group: 'Icônes',
   summary: "Icône SVG intégrée, résolue depuis l'énumération `TaIconType` par `TaIconsService`, en cinq tailles.",
   examples: [
     {
-      title: "Tailles",
-      description: "`getSize()` mappe `xs`/`sm`/`md`/`lg`/`xl` vers des largeurs fixes en pixels ; `lg` et `xl` produisent la même valeur (120px), à l'identique dans la source. Toute autre valeur retombe sur `auto`.",
+      title: 'Tailles',
+      description:
+        "`getSize()` mappe `xs`/`sm`/`md`/`lg`/`xl` vers des largeurs fixes en pixels ; `lg` et `xl` produisent la même valeur (120px), à l'identique dans la source. Toute autre valeur retombe sur `auto`.",
       component: TaLocalIconSizesExample,
     },
     {
-      title: "Rotation",
-      description: "`rotation=true` ajoute la classe `is-rotation`, qui applique une animation CSS de rotation continue (2s, infinie, linéaire).",
+      title: 'Rotation',
+      description:
+        '`rotation=true` ajoute la classe `is-rotation`, qui applique une animation CSS de rotation continue (2s, infinie, linéaire).',
       component: TaLocalIconRotationExample,
     },
     {

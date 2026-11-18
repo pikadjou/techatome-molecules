@@ -6,7 +6,8 @@
 @use 'ta/vars';
 @use 'ta/utils/mixins/common';
 
-@include mat.core();
+@include mat.elevation-classes();
+@include mat.app-background();
 
 $ta-colours: (
   0: map.get(vars.$neutral, white),

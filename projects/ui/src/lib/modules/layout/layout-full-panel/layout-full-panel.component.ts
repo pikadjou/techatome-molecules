@@ -12,7 +12,6 @@ import { TaTranslationUI } from '../../../translation.service';
   selector: 'ta-layout-full-panel',
   templateUrl: './layout-full-panel.component.html',
   styleUrl: './layout-full-panel.component.scss',
-  standalone: true,
   imports: [FontIconComponent, TranslateModule, TitleComponent],
 })
 export class LayoutFullPanelComponent extends TaBaseComponent {

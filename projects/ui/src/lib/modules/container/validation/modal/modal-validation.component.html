@@ -1,12 +1,12 @@
 <ta-modal
   [open]="this.isOpen()"
   size="small"
-  [title]="this.title | translate"
+  [title]="this.title() | translate"
   [closeOnBackdrop]="false"
   (closeEvent)="this.onNoClick()"
 >
   <div modal-content>
-    <ta-text>{{ this.subtitle | translate }}</ta-text>
+    <ta-text>{{ this.subtitle() | translate }}</ta-text>
   </div>
   <div modal-footer>
     <ta-button type="danger" (action)="this.onNoClick()">

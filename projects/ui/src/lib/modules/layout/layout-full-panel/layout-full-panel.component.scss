@@ -16,6 +16,8 @@
   position: fixed;
   top: 0;
   right: 0;
+  // La largeur demandée ne dépasse jamais l'écran : sur mobile, le tiroir le remplit.
+  max-width: 100%;
   height: 100vh;
   background-color: common.get-var(surface, primary);
   box-shadow: common.get-var(shadow, black, md);

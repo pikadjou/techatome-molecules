@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { MessengerButtonComponent } from "@ta/ui";
+import { MessengerButtonComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-messenger-button-modes",
+  selector: 'app-ex-ta-messenger-button-modes',
   imports: [MessengerButtonComponent],
   template: `
     <ta-messenger-button mode="full">Envoyer via Messenger</ta-messenger-button>
@@ -17,8 +16,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaMessengerButtonModesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-messenger-button-sizes",
+  selector: 'app-ex-ta-messenger-button-sizes',
   imports: [MessengerButtonComponent],
   template: `
     <ta-messenger-button size="small" mode="logo"></ta-messenger-button>
@@ -30,8 +28,7 @@ export class TaMessengerButtonModesExample {}
 export class TaMessengerButtonSizesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-messenger-button-states",
+  selector: 'app-ex-ta-messenger-button-states',
   imports: [MessengerButtonComponent],
   template: `
     <ta-messenger-button state="classic" mode="logo" (action)="this.clicks = this.clicks + 1"></ta-messenger-button>
@@ -48,19 +45,20 @@ export class TaMessengerButtonStatesExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-messenger-button",
-  group: "Boutons",
-  summary: "Bouton de partage Messenger, avec ou sans libellé, en trois tailles et trois états.",
+  id: 'ta-messenger-button',
+  group: 'Boutons',
+  summary: 'Bouton de partage Messenger, avec ou sans libellé, en trois tailles et trois états.',
   examples: [
     {
-      title: "Modes",
-      description: "`mode=\"full\"` projette le contenu à côté du logo ; `mode=\"logo\"` n'affiche que le logo.",
+      title: 'Modes',
+      description: '`mode="full"` projette le contenu à côté du logo ; `mode="logo"` n\'affiche que le logo.',
       component: TaMessengerButtonModesExample,
     },
-    { title: "Tailles", component: TaMessengerButtonSizesExample },
+    { title: 'Tailles', component: TaMessengerButtonSizesExample },
     {
-      title: "États",
-      description: "`disabled` et `inactive` bloquent l'émission de `action` à l'identique ; seule leur couleur diffère.",
+      title: 'États',
+      description:
+        "`disabled` et `inactive` bloquent l'émission de `action` à l'identique ; seule leur couleur diffère.",
       component: TaMessengerButtonStatesExample,
     },
   ],

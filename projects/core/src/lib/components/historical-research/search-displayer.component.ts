@@ -1,38 +1,23 @@
-import {
-  Component,
-  TemplateRef,
-  inject,
-  input,
-  output,
-  viewChild,
-} from "@angular/core";
-import { MatBottomSheet } from "@angular/material/bottom-sheet";
+import { Component, TemplateRef, inject, input, output, viewChild } from '@angular/core';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
-import { FontIconComponent } from "@ta/icons";
-import {
-  BottomSheetTemplateGenericComponent,
-  BottomSheetTemplateGenericParams,
-} from "@ta/menu";
-import { ButtonComponent } from "@ta/ui";
-import { TaBaseComponent } from "@ta/utils";
+import { FontIconComponent } from '@ta/icons';
+import { BottomSheetTemplateGenericComponent, BottomSheetTemplateGenericParams } from '@ta/menu';
+import { ButtonComponent } from '@ta/ui';
+import { TaBaseComponent } from '@ta/utils';
 
-import { SearchHistoryDisplayerComponent } from "./search-history-displayer/search-history-displayer.component";
+import { SearchHistoryDisplayerComponent } from './search-history-displayer/search-history-displayer.component';
 
 @Component({
-  selector: "ta-search-displayer",
-  templateUrl: "./search-displayer.component.html",
-  styleUrl: "./search-displayer.component.scss",
-  standalone: true,
-  imports: [
-    FontIconComponent,
-    SearchHistoryDisplayerComponent,
-    ButtonComponent,
-  ],
+  selector: 'ta-search-displayer',
+  templateUrl: './search-displayer.component.html',
+  styleUrl: './search-displayer.component.scss',
+  imports: [FontIconComponent, SearchHistoryDisplayerComponent, ButtonComponent],
 })
 export class SearchDisplayerComponent extends TaBaseComponent {
-  container = input<"button" | "link">("button");
+  container = input<'button' | 'link'>('button');
 
-  placeholder = input<string>("");
+  placeholder = input<string>('');
 
   searchHistory = input<{
     type: string;
@@ -40,11 +25,9 @@ export class SearchDisplayerComponent extends TaBaseComponent {
 
   valueCompleted = output<any>();
 
-  searchTemplate = viewChild.required<TemplateRef<void>>("searchTemplate");
+  searchTemplate = viewChild.required<TemplateRef<void>>('searchTemplate');
 
-  get mobileDetection() {
-    return this.breakpoints.isMobile;
-  }
+  public readonly mobileDetection = this.breakpoints.isMobile;
 
   private _bottomSheet = inject(MatBottomSheet);
 
@@ -56,17 +39,17 @@ export class SearchDisplayerComponent extends TaBaseComponent {
     if (!this.searchHistory()?.type) {
       return;
     }
-    this._bottomSheet.open<
+    this._bottomSheet.open<BottomSheetTemplateGenericComponent, BottomSheetTemplateGenericParams>(
       BottomSheetTemplateGenericComponent,
-      BottomSheetTemplateGenericParams
-    >(BottomSheetTemplateGenericComponent, {
-      data: {
-        template: this.searchTemplate(),
-        context: {
-          options: { isDropDown: false },
+      {
+        data: {
+          template: this.searchTemplate(),
+          context: {
+            options: { isDropDown: false },
+          },
         },
-      },
-    });
+      }
+    );
   }
 
   public action(result: any) {

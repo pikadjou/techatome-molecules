@@ -7,7 +7,6 @@ import { LayoutNavComponent } from '../layout-nav/layout-nav.component';
   selector: 'ta-layout-page',
   templateUrl: './layout-page.component.html',
   styleUrl: './layout-page.component.scss',
-  standalone: true,
   imports: [LayoutNavComponent],
   host: {
     '[class.full-height]': 'this.fullHeight()',

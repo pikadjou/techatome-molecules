@@ -7,9 +7,9 @@
     "postpublish": "rm -rf .build/"
   },
   "peerDependencies": {
-    "@angular/common": "^18.2.13",
-    "@angular/core": "^18.2.13",
-    "@angular/material": "^18.2.13"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/material": "^22.0.0"
   },
   "dependencies": {
     "@ta/styles": "^0.0.0",

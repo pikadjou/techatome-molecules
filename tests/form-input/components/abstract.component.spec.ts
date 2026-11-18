@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
@@ -10,6 +10,7 @@ import { TaAbstractInputComponent } from '@lib/form-input/components/abstract.co
 @Component({
   selector: 'ta-test-input',
   template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 class TestInputComponent extends TaAbstractInputComponent<InputTextBox, string> {}
