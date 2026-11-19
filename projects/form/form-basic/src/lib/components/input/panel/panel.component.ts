@@ -2,7 +2,6 @@ import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, TemplateRef, input } from '@angular/core';
 
 import { InputPanel } from '@ta/form-model';
-import { FontIconComponent } from '@ta/icons';
 import { TranslatePipe } from '@ta/translation';
 import { TitleComponent } from '@ta/ui';
 import { TaBaseComponent } from '@ta/utils';
@@ -11,7 +10,7 @@ import { TaBaseComponent } from '@ta/utils';
   selector: 'ta-form-panel',
   templateUrl: './panel.component.html',
   styleUrl: './panel.component.scss',
-  imports: [NgClass, AsyncPipe, NgTemplateOutlet, TranslatePipe, TitleComponent, FontIconComponent],
+  imports: [NgClass, AsyncPipe, NgTemplateOutlet, TranslatePipe, TitleComponent],
 })
 export class PanelComponent extends TaBaseComponent {
   inputsTemplate = input.required<TemplateRef<any>>();

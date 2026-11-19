@@ -40,7 +40,7 @@ export const DEMO: ComponentDemo = {
   id: 'ta-input-time-picker',
   group: 'Date et heure',
   summary:
-    "Sélecteur d'heure (`ngx-material-timepicker`) ; le champ natif est toujours en lecture seule, la saisie passe par le cadran.",
+    "Sélecteur d'heure (`mat-timepicker`) : saisie au clavier au format HH:mm ou choix dans la liste des créneaux.",
   examples: [
     { title: 'Valeur simple', component: TaInputTimePickerBasicExample },
     { title: 'Requis', component: TaInputTimePickerRequiredExample },

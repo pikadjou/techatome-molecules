@@ -124,4 +124,14 @@ $ta-theme: mat.define-theme(
 :root {
   // Charger uniquement le thème du datepicker au lieu de tous les composants
   @include mat.datepicker-theme($ta-theme);
+
+  // Sélecteur d'heure (ta-input-time-picker) : sans son thème, le panneau des créneaux est
+  // transparent et se superpose aux champs du dessous. Les créneaux sont des mat-option.
+  @include mat.timepicker-theme($ta-theme);
+  @include mat.option-theme($ta-theme);
+  @include mat.timepicker-overrides(
+    (
+      container-background-color: common.get-var(surface, primary),
+    )
+  );
 }

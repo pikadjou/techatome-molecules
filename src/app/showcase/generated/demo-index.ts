@@ -1784,7 +1784,7 @@ export const DEMO_INDEX: Record<string, DemoIndexEntry> = {
       }
     ],
     "notRenderable": false,
-    "summary": "Sélecteur d'heure (`ngx-material-timepicker`) ; le champ natif est toujours en lecture seule, la saisie passe par le cadran."
+    "summary": "Sélecteur d'heure (`mat-timepicker`) : saisie au clavier au format HH:mm ou choix dans la liste des créneaux."
   },
   "ta-input-toggle": {
     "examples": [
