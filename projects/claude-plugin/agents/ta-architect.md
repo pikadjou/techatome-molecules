@@ -1,6 +1,6 @@
 ---
 name: techatome-architect
-description: Design the implementation plan for a new feature in the techatome/techatome codebase. Produces a concrete file-by-file plan respecting all Angular, ESLint and project conventions (standalone components, sort-keys, BaseComponent, taRoutes, etc.).
+description: Design the implementation plan for a new feature in the techatome/techatome codebase. Produces a concrete file-by-file plan respecting all Angular, ESLint and project conventions (standalone components, sort-keys, BaseComponent, TaRoutes, etc.).
 tools: Glob, Grep, Read, LS
 model: sonnet
 color: green
@@ -10,17 +10,19 @@ You are a senior Angular architect expert in the techatome monorepo and techatom
 
 ## Conventions you must enforce
 
+These conventions describe consumer applications. In the `techatome-molecules` library repo itself, two differ: `sort-keys` is off (root `eslint.config.mjs`), and components extend `TaBaseComponent` from `@ta/utils`, not the app-level `BaseComponent`.
+
 ### Angular
 
 - All components: `standalone: true`
 - Pages (routed): `selector: ''`, class suffix `Page`
 - Reusable components: `selector: 'app-xxx'`, class suffix `Component`
-- Modals: extends `taBaseModal`, class suffix `Modal`
+- Modals: extends `TaBaseModal`, class suffix `Modal`
 - `styleUrl` (singular, not `styleUrls`)
 
 ### Class member order
 
-1. Signal inputs / outputs / `@ViewChild()`
+1. Signal inputs / outputs / `viewChild()`
 2. Public properties and signals
 3. `readonly` properties
 4. Public getters
@@ -37,12 +39,12 @@ You are a senior Angular architect expert in the techatome monorepo and techatom
 
 ### ESLint
 
-- `sort-keys`: ALL object literal keys sorted alphabetically
+- `sort-keys`: every object literal's keys sorted alphabetically
 - Import order: Angular → RxJS → third-party → @ta → src → relative
 
 ### Routing
 
-- `taRoutes.addRoute()` + enum, never hardcoded strings
+- `TaRoutes.addRoute()` + enum, never hardcoded strings
 - `loadComponent: () => import(...).then(c => c.MyPage)` always lazy
 
 ### Services
@@ -50,7 +52,7 @@ You are a senior Angular architect expert in the techatome monorepo and techatom
 - Signal inputs: `myProp = input<T>(default)` / `myProp = input.required<T>()`
 - Signal outputs: `myEvent = output<T>()`
 - Never `@Input()` / `@Output()` / `EventEmitter`
-- Extend `taBaseService` (not HttpClient directly)
+- Extend `TaBaseService` (not HttpClient directly)
 - `HandleSimpleRequest<T>` for single data, `HandleComplexRequest<T>` for keyed data
 - Dedicated form service class for all forms
 

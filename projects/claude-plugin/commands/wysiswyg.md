@@ -14,7 +14,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -40,8 +40,9 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 
 ### Composants
 
-- `ta-wysiswyg-input` (`WysiswgInputComponent`) — éditeur WYSIWYG en mode édition (output : tableau de blocs).
-- `ta-block-text` (`BlockTextComponent`) — rendu d'un bloc de texte EditorJS en lecture seule.
+- `ta-cms-editor-input` (`EditorInputComponent`) — éditeur WYSIWYG en mode édition (output : tableau de blocs).
+- `ta-cms-editor-toolbar` (`EditorToolbarComponent`) — barre d'outils de l'éditeur.
+- `ta-cms-editor-blocks` (`BlockTextComponent`) — rendu de blocs EditorJS en lecture seule.
 
 ### Types
 
@@ -49,12 +50,12 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 
 ### Helpers
 
-- Fonctions utilitaires pour manipulation des données EditorJS (ex: `blocksToPlainText`).
+- Fonctions utilitaires pour manipulation des données EditorJS (ex: `convertBlocksToHtml`).
 
 ## Conventions
 
-- `ta-wysiswyg-input` pour l'édition, `ta-block-text` pour l'affichage lecture seule.
+- `ta-cms-editor-input` pour l'édition, `ta-cms-editor-blocks` pour l'affichage lecture seule.
 - Les données sont des tableaux de `WysiswgBlockData` (jamais `any`).
 - Pour intégrer dans un formulaire, utiliser `InputWysiswyg` de `@ta/form-model`.
-- Ne pas importer `WysiswygModule` (deprecated).
+- Composants standalone : les importer directement.
 - L'orthographe `wysiswyg` est intentionnelle dans tout le projet.

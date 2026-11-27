@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -37,15 +37,16 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 
 ### Services
 
-- `DeviceInfoService` — informations sur l'appareil (OS, modèle, version, plateforme : `ios | android | web`).
-- `DeviceNetworkService` — état du réseau (`isOnline$`, `connectionType$`).
-- `DevicePositionService` — géolocalisation GPS (`getCurrentPosition`, `watchPosition`).
-- `PwaService` — fonctionnalités PWA (`canInstall$`, `install()`, `checkForUpdates()`).
+- `TaDeviceInfoService` — plateforme de l'appareil (`isMobileOs$()`, `isWeb$()`, `isMobileOs(os)`).
+- `TaDeviceNetworkService` — état du réseau (`isConnected$`, `observeNetworkStateChanges()`).
+- `TaDevicePositionService` — géolocalisation (`currentPosition`, `canAccessPosition`, `fetchCurrentPosition()`, `fetchCanAccessPosition()`).
+- `TaPwaService` — installation PWA (`isPWaCapability$`, `launchInstall()`) ; à configurer avec `providePwa()`.
+- `TaWebPushService` — notifications Web Push ; à configurer avec `provideWebPush()` (pas encore de fiche de référence).
 
 ## Conventions
 
-- Toujours vérifier la plateforme (`DeviceInfoService`) avant d'utiliser des APIs natives.
+- Vérifier la plateforme (`TaDeviceInfoService`) avant d'utiliser des APIs natives.
 - Les services fonctionnent à la fois sur mobile (Capacitor) et web (PWA).
-- Utiliser `isOnline$` observable pour réagir aux changements de réseau.
+- Utiliser l'observable `isConnected$` pour réagir aux changements de réseau.
 - Les appels Capacitor doivent être encapsulés dans `try/catch` (APIs natives peuvent échouer).
 - Ne pas accéder directement aux plugins Capacitor — passer par les services de `@ta/capacitor`.

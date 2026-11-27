@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -59,14 +59,14 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 - `ta-title` (`TitleComponent`) — **Tout** titre — remplace `<h1>`–`<h6>`.
 - `ta-action-button` (`ActionButtonComponent`) — Menu d'actions (1 directe ou liste déroulante).
 - `ta-dual-button` (`DualButtonComponent`) — Deux boutons côte à côte (toggle).
-- `ta-tool-button` (`ToolButtonComponent`) — Bouton outil simple ou toolbar d'icônes.
+- `ta-button-tool` (`ButtonToolComponent`, fiche : `references/ui/tool-button.md`) — Bouton outil simple ou toolbar d'icônes.
 - `ta-civility` (`CivilityComponent`) — Icône associée à une civilité.
 - `ta-contact-information` (`ContactInformationComponent`) — Info de contact avec icône préfixée.
 - `ta-criticity` (`CriticityComponent`) — Niveau de criticité en badge.
 - `ta-culture` (`CultureComponent`) — Liste de langues avec sélection courante.
 - `ta-duration` (`DurationComponent`) — Durée entre deux dates.
 - `ta-expandable-text` (`ExpandableTextComponent`) — Texte long avec "voir plus".
-- `ta-expansion-panel` (`ExpansionPanelComponent`) — Panneau dépliable.
+- `ta-expansion-panel` (`TaExpansionPanelComponent`) — Panneau dépliable.
 - `ta-megaoctet` (`MegaoctetComponent`) — Taille de fichier en Mo.
 - `ta-notification-badge` (`NotificationBadgeComponent`) — Pastille numérique (99+).
 - `ta-progress-bar` (`ProgressBarComponent`) — Barre de progression.
@@ -92,7 +92,7 @@ Pattern composé : `references/ui/_composed/card.md`.
 - `ta-card-cta` (`CardCtaComponent`) — Zone de boutons d'action.
 - `ta-card-image` (`CardImageComponent`) — Image d'en-tête.
 - `ta-card-tag` (`CardTagComponent`) — Badge dans l'en-tête.
-- `ta-dashboard` (`DashboardComponent`) — Carte de dashboard.
+- `ta-dashboard-card` (`DashboardCardComponent`) — Carte de dashboard.
 
 ### Module Layout
 
@@ -114,7 +114,7 @@ Patterns composés : `references/ui/_composed/layout-page.md`, `references/ui/_c
 - `ta-layout-with-bottom-nav` (`LayoutWithBottomNavComponent`) — Layout avec nav inférieure.
 - `ta-modal` (`TaModalComponent`) — **conteneur de toute modale**, embarqué dans un `XxxModal extends TaBaseModal<In, Out>` et lié à `this.isOpen()` (`references/ui/modal.md`, pattern dans `references/utils/ta-base-modal.md`).
 - `ta-layout-modal` (`LayoutModalComponent`) — contenu de modale avec en-tête (titre + fermer) et zone scrollable.
-- `ta-layout-modal-container` (`LayoutModalContainerComponent`) — **Composant interne**.
+- `ta-template-modal-container` (`TemplateModalContainerComponent`, fiche : `references/ui/layout-modal-container.md`) — **Composant interne**.
 
 ### Module List
 

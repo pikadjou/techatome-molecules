@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -53,7 +53,7 @@ Format : nom (`Class/Function`) — description courte. Le fichier de référenc
 
 - `StopPropagationDirective` — stoppe la propagation des événements DOM.
 - `TypedTemplateDirective` — directive de typage de template.
-- `LetDirective` — directive `*taLet` pour assigner des valeurs dans le template.
+- `LetDirective` — directive `*ngLet` pour assigner des valeurs dans le template.
 - `OnRenderDirective` — directive déclenchée au rendu.
 - `DndDirective` — drag-and-drop.
 

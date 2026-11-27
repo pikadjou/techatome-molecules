@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -38,7 +38,7 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 ### Composants
 
 - `ta-files-display` (`FilesDisplayComponent`) — affichage étendu de fichiers avec preview et actions.
-- `ta-files-upload` (`FilesUploadComponent`) — upload de fichiers avec progression, intégration serveur.
+- `ta-files-upload` (`UploadComponent`) — upload de fichiers avec progression, intégration serveur.
 
 ### Services
 
@@ -49,13 +49,13 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 | `@ta/files-basic` | `@ta/files-extended` |
 |---|---|
 | Affichage et lecture de fichiers | Upload et gestion avancée |
-| Liste, slide, PDF viewer | Upload avec progression |
+| Liste, aperçu, visionneuses PDF / Word / Excel / image | Upload avec progression |
 | Pas d'upload | Intégration serveur complète |
 | Composants simples | Services + composants |
 
 ## Conventions
 
-- Ne pas utiliser `FilesExtendedModule` (deprecated) — composants standalone.
+- Composants standalone : les importer directement.
 - `ta-files-upload` gère l'upload vers le serveur via `@ta/server`.
-- `entityId` et `entityType` doivent être fournis pour l'upload.
-- Intégration avec `DocumentsService` de `@ta/services` pour la persistance.
+- `ta-files-upload` : entrées `features`, `canSelectMultipleFiles`, `showInActionButton` ; sortie `(filesPicked)`.
+- Intégration avec `TaDocumentsService` de `@ta/services` pour la persistance.

@@ -1,5 +1,5 @@
 ---
-description: Assistant contextuel @ta/project — catalogue compact + pointeurs vers references/project/<name>.md
+description: Assistant contextuel @ta/project — catalogue compact (fiches de référence pas encore écrites)
 argument-hint: [question ou tâche]
 allowed-tools: [Read, Glob, Grep]
 ---
@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -32,6 +32,8 @@ Si plusieurs éléments sont concernés, vérifie-les tous avant de répondre.
 - **Localisation** : `projects/features/project/`
 
 ## Catalogue
+
+> Cette librairie n'est pas présente dans le dépôt `techatome-molecules` (vérifié le 2026-11-24) : le catalogue ci-dessous n'a pas pu être contrôlé contre le code. Vérifier chaque nom dans le projet courant avant de s'en servir.
 
 Format : `selector` (`Class`) — description courte. Le fichier de référence est `references/project/<name>.md`.
 

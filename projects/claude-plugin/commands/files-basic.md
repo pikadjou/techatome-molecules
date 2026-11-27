@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -37,26 +37,26 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 
 ### Composants
 
-- `ta-files-list` (`FilesListComponent`) — liste de fichiers.
-- `ta-display` (`DisplayComponent`) — affichage d'un fichier unique.
-- `ta-slide` (`SlideComponent`) — visualisation en carrousel/slide.
+- `ta-files-list` (`FileListComponent`) — liste de fichiers.
+- `ta-files-preview` (`FilesPreviewComponent`) — aperçu de fichiers.
+- `ta-files-preview-modal` (`PreviewModal`) — visionneuse plein écran.
 - `ta-pdf-viewer` (`PdfViewerComponent`) — lecteur PDF.
+- `ta-word-viewer` (`WordViewerComponent`) / `ta-excel-viewer` (`ExcelViewerComponent`) / `ta-image-viewer` (`ImageViewerComponent`) — visionneuses Word, Excel et image.
 - `ta-file-card` (`FileCardComponent`) — carte d'un fichier.
-- `ta-files-edit` (`FilesEditComponent`) — édition des fichiers (ajout/suppression).
+- `ta-files-edit` (`FileEditComponent`) — édition des fichiers (ajout/suppression).
 - `ta-documents-list` (`DocumentsListComponent`) — liste de documents.
-- `ta-file-type-badge` (`FileTypeBadgeComponent`) — badge type de fichier.
 
 ## Différence avec @ta/files-extended
 
 | `@ta/files-basic` | `@ta/files-extended` |
 |---|---|
 | Affichage et lecture de fichiers | Upload et gestion avancée |
-| Liste, slide, PDF viewer | Upload avec progression |
+| Liste, aperçu, visionneuses PDF / Word / Excel / image | Upload avec progression |
 | Pas d'upload | Intégration serveur complète |
 
 ## Conventions
 
 - Les types `FileData` et `EFileExtension` viennent de `@ta/utils` (pas de `@ta/files-basic`).
-- Ne pas utiliser `FilesBasicModule` (deprecated) — composants standalone.
+- Composants standalone : les importer directement.
 - Pour l'upload, utiliser `@ta/files-extended`.
-- Les documents utilisent `DocumentsService` de `@ta/services`.
+- Les documents utilisent `TaDocumentsService` de `@ta/services`.

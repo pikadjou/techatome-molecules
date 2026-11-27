@@ -22,9 +22,9 @@ Un assistant contextuel par librairie `@ta/*` + un assistant patterns.
 | `/styles`         | `@ta/styles` — Mixins SCSS, classes CSS, tokens de design                                                 |
 | `/utils`          | `@ta/utils` — Pipes, directives, BaseComponent, helpers                                                   |
 | `/translation`    | `@ta/translation` — i18n, TranslatePipe, fichiers JSON                                                    |
-| `/server`         | `@ta/server` — taBaseService, GraphQL, HandleRequest                                                      |
+| `/server`         | `@ta/server` — TaBaseService, GraphQL, HandleRequest                                                      |
 | `/services`       | `@ta/services` — Services applicatifs partagés                                                            |
-| `/menu`           | `@ta/menu` — taRoutes, MenuIcon, MenuCollapse, MenuPanel                                                  |
+| `/menu`           | `@ta/menu` — TaRoutes, MenuIcon, MenuCollapse, MenuPanel                                                  |
 | `/notification`   | `@ta/notification` — Toast, ENotificationCode                                                             |
 | `/form-model`     | `@ta/form-model` — InputBase, InputTextBox, InputChoices…                                                 |
 | `/form-basic`     | `@ta/form-basic` — ta-form, FormComponent                                                                 |
@@ -32,7 +32,7 @@ Un assistant contextuel par librairie `@ta/*` + un assistant patterns.
 | `/files-basic`    | `@ta/files-basic` — Upload de fichiers                                                                    |
 | `/files-extended` | `@ta/files-extended` — Gestion fichiers avancée                                                           |
 | `/charts`         | `@ta/charts` — Composants graphiques                                                                      |
-| `/core`           | `@ta/core` — AG Grid, taGridMetaDataService, maps                                                         |
+| `/core`           | `@ta/core` — filtres, recherche, carte ; grille `ta-grid` de `@ta/features`                                                         |
 | `/user`           | `@ta/user` — Auth0, AuthGuard, FeatureGuard                                                               |
 | `/cms`            | `@ta/cms` — Strapi CMS integration                                                                        |
 | `/wysiswyg`       | `@ta/wysiswyg` — EditorJS WYSIWYG                                                                         |
@@ -40,7 +40,7 @@ Un assistant contextuel par librairie `@ta/*` + un assistant patterns.
 | `/planning`       | `@ta/planning` — Feature planning                                                                         |
 | `/project`        | `@ta/project` — Feature project                                                                           |
 | `/testing`        | `@ta/testing` — Utilitaires de test                                                                       |
-| `/patterns`       | Patterns & conventions — TOC vers le skill `techatome-patterns` (routing, forms, menus, layout, AG Grid…) |
+| `/patterns`       | Patterns & conventions — TOC vers le skill `techatome-patterns` (routing, forms, menus, layout, grille de données…) |
 | **`/strapi-multi-tenant`** | **⭐ Back-end — cloisonnement multi-tenant Strapi 5, contrôles d'accès, champs calculés** |
 | **`/test-integrity`** | **⭐ Tests qui protègent réellement — mutation, fixtures, assertions** |
 
@@ -76,8 +76,8 @@ Les agents sont invoqués automatiquement par Claude Code via le `Task` tool ou 
 Un hook `PreToolUse` s'active avant chaque écriture de fichier Angular (`.ts`, `.component.html`, `.scss` hors `_vars.scss` / `_theme.scss`) et avertit sur :
 
 - **`sort-keys`** — clés d'objets non triées alphabétiquement
-- **Hardcoded URLs** — routes non passées par `taRoutes`
-- **HttpClient direct** — sans `taBaseService`
+- **Hardcoded URLs** — routes non passées par `TaRoutes`
+- **HttpClient direct** — sans `TaBaseService`
 - **`standalone: true` manquant** — dans le décorateur `@Component`
 - **`host: { '[class.x]' }`** — variantes à poser par `[ngClass]="this.getClass()"` + SCSS
 - **Subscriptions sans `_registerSubscription()`**
@@ -106,7 +106,8 @@ claude-plugin/
 │   └── techatome_conventions_hook.py
 ├── skills/                  # Skills invocables
 │   ├── techatome-patterns/
-│   │   └── SKILL.md         # Référence complète des patterns Angular
+│   │   ├── SKILL.md         # Index des patterns Angular
+│   │   └── sections/        # Une fiche détaillée par sujet (routing, formulaires, modales…)
 │   ├── strapi-multi-tenant/
 │   │   └── SKILL.md         # Sécurité et cloisonnement des back-ends Strapi
 │   └── test-integrity/

@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -60,8 +60,8 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 - `ta-input-switch` (`SwitchComponent`) — interrupteur.
 - `ta-input-color-picker` (`ColorPickerComponent`) — sélecteur de couleur.
 - `ta-input-rating` (`RatingComponent`) — notation par étoiles.
-- `ta-input-phone` (`PhoneComponent`) — champ téléphone.
-- `ta-input-search-field` (`SearchFieldComponent`) — champ de recherche.
+- `ta-input-phone` (`InputPhoneComponent`) — champ téléphone.
+- `ta-search-field` (`SearchFieldComponent`) — champ de recherche (fiche : `references/form-input/ta-input-search-field.md`).
 - `ta-input-wysiswyg` (`WysiswygComponent`) — éditeur WYSIWYG.
 - `ta-input-upload` (`UploadComponent`) — upload de fichier.
 - `ta-input-image` (`InputImageComponent`) — upload d'image unique.
@@ -69,16 +69,15 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 - `ta-input-logo` (`InputLogoComponent`) — upload de logo.
 - `ta-input-schema` (`InputSchemaComponent`) — schéma dynamique.
 - `ta-input-culture` (`CultureComponent`) — sélection de culture.
-- `ta-input-component` (`ComponentComponent`) — composant personnalisé.
+- `ta-input-component` (`ComponentInputComponent`) — composant personnalisé.
 - `ta-input-label` (`LabelComponent`) — texte statique / titre dans formulaire.
 
-### Services
+### Traductions
 
-- `InputsTranslationService` — service de traduction du module inputs.
+- `TaTranslationInput` — enregistre les traductions de la librairie.
 
 ## Conventions
 
-- **Toujours étendre** `TaAbstractInputComponent` pour tout nouvel input personnalisé.
-- Toujours implémenter `ControlValueAccessor` via `NG_VALUE_ACCESSOR` avec `forwardRef`.
+- Étendre `TaAbstractInputComponent` pour tout nouvel input personnalisé.
 - `ta-input-layout` gère l'affichage du label, des erreurs et du wrapper.
-- Composants `standalone: true` — ne pas utiliser `InputsModule` (deprecated).
+- Composants standalone : les importer directement.
