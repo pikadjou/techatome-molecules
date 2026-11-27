@@ -14,6 +14,7 @@
   "range-slider.maximum": "{{label}} · Maximum",
   "range-slider.minimum": "{{label}} · Minimum",
   "save": "Speichern",
+  "text-box.error-occured": "Ungültiger Wert",
   "text-box.is-mandatory": "Dieses Feld ist erforderlich",
   "validation.bce": "Ungültige Unternehmensnummer (z.B. 0123.456.789)",
   "validation.email": "Ungültige E-Mail-Adresse",

@@ -14,6 +14,7 @@
   "range-slider.maximum": "{{label}} · maximum",
   "range-slider.minimum": "{{label}} · minimum",
   "save": "Opslaan",
+  "text-box.error-occured": "Ongeldige waarde",
   "text-box.is-mandatory": "Dit veld is verplicht",
   "validation.bce": "Ongeldig ondernemingsnummer (bv. 0123.456.789)",
   "validation.email": "Ongeldig e-mailadres",

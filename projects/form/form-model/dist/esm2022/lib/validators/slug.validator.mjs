@@ -1,9 +1,0 @@
-export function slugValidator() {
-    return (control) => {
-        const value = control.value;
-        // Vérifier si la valeur respecte les caractéristiques d'un slug
-        const isValidSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
-        return isValidSlug ? null : { invalidSlug: true };
-    };
-}
-//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoic2x1Zy52YWxpZGF0b3IuanMiLCJzb3VyY2VSb290IjoiIiwic291cmNlcyI6WyIuLi8uLi8uLi8uLi9zcmMvbGliL3ZhbGlkYXRvcnMvc2x1Zy52YWxpZGF0b3IudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBRUEsTUFBTSxVQUFVLGFBQWE7SUFDM0IsT0FBTyxDQUFDLE9BQXdCLEVBQTJCLEVBQUU7UUFDM0QsTUFBTSxLQUFLLEdBQUcsT0FBTyxDQUFDLEtBQWUsQ0FBQztRQUV0QyxnRUFBZ0U7UUFDaEUsTUFBTSxXQUFXLEdBQUcsNEJBQTRCLENBQUMsSUFBSSxDQUFDLEtBQUssQ0FBQyxDQUFDO1FBRTdELE9BQU8sV0FBVyxDQUFDLENBQUMsQ0FBQyxJQUFJLENBQUMsQ0FBQyxDQUFDLEVBQUUsV0FBVyxFQUFFLElBQUksRUFBRSxDQUFDO0lBQ3BELENBQUMsQ0FBQztBQUNKLENBQUMiLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBBYnN0cmFjdENvbnRyb2wsIFZhbGlkYXRpb25FcnJvcnMsIFZhbGlkYXRvckZuIH0gZnJvbSBcIkBhbmd1bGFyL2Zvcm1zXCI7XG5cbmV4cG9ydCBmdW5jdGlvbiBzbHVnVmFsaWRhdG9yKCk6IFZhbGlkYXRvckZuIHtcbiAgcmV0dXJuIChjb250cm9sOiBBYnN0cmFjdENvbnRyb2wpOiBWYWxpZGF0aW9uRXJyb3JzIHwgbnVsbCA9PiB7XG4gICAgY29uc3QgdmFsdWUgPSBjb250cm9sLnZhbHVlIGFzIHN0cmluZztcblxuICAgIC8vIFbDqXJpZmllciBzaSBsYSB2YWxldXIgcmVzcGVjdGUgbGVzIGNhcmFjdMOpcmlzdGlxdWVzIGQndW4gc2x1Z1xuICAgIGNvbnN0IGlzVmFsaWRTbHVnID0gL15bYS16MC05XSsoPzotW2EtejAtOV0rKSokLy50ZXN0KHZhbHVlKTtcblxuICAgIHJldHVybiBpc1ZhbGlkU2x1ZyA/IG51bGwgOiB7IGludmFsaWRTbHVnOiB0cnVlIH07XG4gIH07XG59XG4iXX0=

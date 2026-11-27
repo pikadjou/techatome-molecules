@@ -1,5 +1,0 @@
-/*
- * Public API Surface of features
- */
-export * from './lib/features/grid/public-api';
-//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHVibGljLWFwaS5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uLy4uL3NyYy9wdWJsaWMtYXBpLnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBOztHQUVHO0FBRUgsY0FBYyxnQ0FBZ0MsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbIi8qXG4gKiBQdWJsaWMgQVBJIFN1cmZhY2Ugb2YgZmVhdHVyZXNcbiAqL1xuXG5leHBvcnQgKiBmcm9tICcuL2xpYi9mZWF0dXJlcy9ncmlkL3B1YmxpYy1hcGknO1xuIl19

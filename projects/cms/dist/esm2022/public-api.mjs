@@ -1,5 +1,0 @@
-/*
- * Public API Surface of cms
- */
-export * from "./lib/modules/strapi/public-api";
-//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHVibGljLWFwaS5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uLy4uL3NyYy9wdWJsaWMtYXBpLnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBOztHQUVHO0FBRUgsY0FBYyxpQ0FBaUMsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbIi8qXG4gKiBQdWJsaWMgQVBJIFN1cmZhY2Ugb2YgY21zXG4gKi9cblxuZXhwb3J0ICogZnJvbSBcIi4vbGliL21vZHVsZXMvc3RyYXBpL3B1YmxpYy1hcGlcIjtcbiJdfQ==

@@ -14,6 +14,7 @@
   "range-slider.maximum": "{{label}} · maximum",
   "range-slider.minimum": "{{label}} · minimum",
   "save": "Enregistrer",
+  "text-box.error-occured": "Valeur invalide",
   "text-box.is-mandatory": "Ce champ est requis",
   "validation.bce": "Numéro BCE invalide (ex : 0123.456.789)",
   "validation.email": "Email invalide",

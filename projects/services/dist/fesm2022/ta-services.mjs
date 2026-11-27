@@ -1,52 +1,42 @@
-import { isNonNullable, keepUniqueObjectByProperty } from '@ta/utils';
-export { TaSharedMenuService } from '@ta/utils';
-import { GraphSchema, Apollo_gql, graphQlTake, graphQlPaginationFields, TaBaseService, HandleSimpleRequest, HandleComplexRequest, Request } from '@ta/server';
-import * as i0 from '@angular/core';
-import { Injectable } from '@angular/core';
-import { map, filter } from 'rxjs';
-
-// Déplacé dans @ta/utils ; réexporté ici pour les consommateurs existants.
-
+import { TaSharedMenuService, isNonNullable, keepUniqueObjectByProperty } from "@ta/utils";
+import { Apollo_gql, GraphSchema, HandleComplexRequest, HandleSimpleRequest, Request, TaBaseService, graphQlPaginationFields, graphQlTake } from "@ta/server";
+import * as i0 from "@angular/core";
+import { Injectable } from "@angular/core";
+import { filter, map } from "rxjs";
 const projectProps = new GraphSchema([
-    "id",
-    "name",
-    "status",
-    "projectAddress",
-    "tenantInformation",
-    "projectPictureUrl",
+	"id",
+	"name",
+	"status",
+	"projectAddress",
+	"tenantInformation",
+	"projectPictureUrl"
 ]);
-
 var ProjectStatus;
-(function (ProjectStatus) {
-    ProjectStatus[ProjectStatus["Unknown"] = 0] = "Unknown";
-    ProjectStatus[ProjectStatus["InProgress"] = 1] = "InProgress";
-    ProjectStatus[ProjectStatus["Pending"] = 2] = "Pending";
-    ProjectStatus[ProjectStatus["Done"] = 3] = "Done";
-    ProjectStatus[ProjectStatus["Cancelled"] = 4] = "Cancelled";
+(function(ProjectStatus) {
+	ProjectStatus[ProjectStatus["Unknown"] = 0] = "Unknown";
+	ProjectStatus[ProjectStatus["InProgress"] = 1] = "InProgress";
+	ProjectStatus[ProjectStatus["Pending"] = 2] = "Pending";
+	ProjectStatus[ProjectStatus["Done"] = 3] = "Done";
+	ProjectStatus[ProjectStatus["Cancelled"] = 4] = "Cancelled";
 })(ProjectStatus || (ProjectStatus = {}));
-
 const addressProps = new GraphSchema([
-    "id",
-    "country",
-    "city",
-    "postCode",
-    "street",
+	"id",
+	"country",
+	"city",
+	"postCode",
+	"street"
 ]);
-
 const tenantProps = new GraphSchema([
-    "id",
-    "tenantId",
-    "tenantName",
-    "customerId",
-    "projectId",
+	"id",
+	"tenantId",
+	"tenantName",
+	"customerId",
+	"projectId"
 ]);
-
 function GET_MY_PROJECTS(filters) {
-    const where = filters?.statusList && filters.statusList.length > 0
-        ? `where: { status: { in: [${filters.statusList}] } }`
-        : "";
-    return {
-        query: Apollo_gql `
+	const where = filters?.statusList && filters.statusList.length > 0 ? `where: { status: { in: [${filters.statusList}] } }` : "";
+	return {
+		query: Apollo_gql`
         query Projects {
           projects(${graphQlTake(filters?.take)}, ${where}) {
             items {
@@ -69,12 +59,12 @@ function GET_MY_PROJECTS(filters) {
           }
         }
       `,
-        variables: {},
-    };
+		variables: {}
+	};
 }
 function GET_PROJECT_BY_ID(id) {
-    return {
-        query: Apollo_gql `
+	return {
+		query: Apollo_gql`
         query GetProjectById($id: UUID!) {
           projectById(id: $id) {
             ${projectProps.get("id")}
@@ -94,14 +84,12 @@ function GET_PROJECT_BY_ID(id) {
           }
         }
       `,
-        variables: {
-            id: id,
-        },
-    };
+		variables: { id }
+	};
 }
 function GET_LIGHT_PROJECTS(ids) {
-    return {
-        query: Apollo_gql `
+	return {
+		query: Apollo_gql`
         query Projects($ids: [UUID]!) {
          projects(where: { id: { in: $ids } }, ${graphQlTake()}) {
             items {
@@ -111,14 +99,12 @@ function GET_LIGHT_PROJECTS(ids) {
           }
         }
       `,
-        variables: {
-            ids: ids,
-        },
-    };
+		variables: { ids }
+	};
 }
 function GET_PROJECTS(where, props) {
-    return {
-        query: Apollo_gql `
+	return {
+		query: Apollo_gql`
         query Projects {
          projects(${where}, ${graphQlTake()}) {
             items {
@@ -127,85 +113,93 @@ function GET_PROJECTS(where, props) {
           }
         }
       `,
-        variables: {},
-    };
+		variables: {}
+	};
 }
-
 const graphEndpoint$1 = {
-    clientName: "projectService",
-    endpoint: "project",
+	clientName: "projectService",
+	endpoint: "project"
 };
-class TaProjectsService extends TaBaseService {
-    constructor() {
-        super();
-        this._graphEndpoint = graphEndpoint$1;
-        this.projects = new HandleSimpleRequest();
-        this.project = new HandleComplexRequest();
-        this.projectByContact = new HandleComplexRequest();
-        super.registerRoutes({ graphEndpoint: graphEndpoint$1 });
-    }
-    getProjectsLightInfo$(ids) {
-        return this._graphService
-            .fetchPagedQueryList(GET_LIGHT_PROJECTS(ids), "projects", graphEndpoint$1.clientName)
-            .pipe(map((data) => data.items ?? []));
-    }
-    fetchProjectsByContact$(contactId) {
-        return this.projectByContact.fetch(contactId, this._graphService
-            .fetchPagedQueryList(GET_PROJECTS(`where: { contactId: { eq: "${contactId}" } }`, `
+var TaProjectsService = class TaProjectsService extends TaBaseService {
+	constructor() {
+		super();
+		this._graphEndpoint = graphEndpoint$1;
+		this.projects = new HandleSimpleRequest();
+		this.project = new HandleComplexRequest();
+		this.projectByContact = new HandleComplexRequest();
+		super.registerRoutes({ graphEndpoint: graphEndpoint$1 });
+	}
+	getProjectsLightInfo$(ids) {
+		return this._graphService.fetchPagedQueryList(GET_LIGHT_PROJECTS(ids), "projects", graphEndpoint$1.clientName).pipe(map((data) => data.items ?? []));
+	}
+	fetchProjectsByContact$(contactId) {
+		return this.projectByContact.fetch(contactId, this._graphService.fetchPagedQueryList(GET_PROJECTS(`where: { contactId: { eq: "${contactId}" } }`, `
               ${projectProps.get("id")}
               ${projectProps.get("name")}
-            `), "projects", graphEndpoint$1.clientName)
-            .pipe(map((data) => data.items ?? [])));
-    }
-    fetchProjects$() {
-        return this.projects.fetch(this._graphService
-            .fetchPagedQueryList(GET_MY_PROJECTS(), "projects", graphEndpoint$1.clientName)
-            .pipe(map((data) => data.items)));
-    }
-    fetchProject$(id) {
-        return this.project.fetch(id, this._graphService.fetchQuery(GET_PROJECT_BY_ID(id), "projectById", graphEndpoint$1.clientName));
-    }
-    static { this.ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "18.2.14", ngImport: i0, type: TaProjectsService, deps: [], target: i0.ɵɵFactoryTarget.Injectable }); }
-    static { this.ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "18.2.14", ngImport: i0, type: TaProjectsService, providedIn: "root" }); }
-}
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "18.2.14", ngImport: i0, type: TaProjectsService, decorators: [{
-            type: Injectable,
-            args: [{
-                    providedIn: "root",
-                }]
-        }], ctorParameters: () => [] });
-
+            `), "projects", graphEndpoint$1.clientName).pipe(map((data) => data.items ?? [])));
+	}
+	fetchProjects$() {
+		return this.projects.fetch(this._graphService.fetchPagedQueryList(GET_MY_PROJECTS(), "projects", graphEndpoint$1.clientName).pipe(map((data) => data.items)));
+	}
+	fetchProject$(id) {
+		return this.project.fetch(id, this._graphService.fetchQuery(GET_PROJECT_BY_ID(id), "projectById", graphEndpoint$1.clientName));
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaProjectsService,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaProjectsService,
+			providedIn: "root"
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: TaProjectsService,
+	decorators: [{
+		type: Injectable,
+		args: [{ providedIn: "root" }]
+	}],
+	ctorParameters: () => []
+});
 const documentProps = new GraphSchema([
-    "id",
-    "url",
-    "description",
-    "createdDate",
-    "size",
+	"id",
+	"url",
+	"description",
+	"createdDate",
+	"size"
 ]);
-
 var FileType;
-(function (FileType) {
-    FileType[FileType["Unknown"] = 0] = "Unknown";
-    FileType[FileType["PriceOfferVersion"] = 1] = "PriceOfferVersion";
-    FileType[FileType["SingleLineDiagram"] = 2] = "SingleLineDiagram";
-    FileType[FileType["GRDFolder"] = 3] = "GRDFolder";
-    FileType[FileType["ExternalEmail"] = 4] = "ExternalEmail";
-    FileType[FileType["Invoice"] = 5] = "Invoice";
-    FileType[FileType["PurchaseOrder"] = 6] = "PurchaseOrder";
-    FileType[FileType["Checklist"] = 7] = "Checklist";
-    FileType[FileType["SignedPriceOffer"] = 8] = "SignedPriceOffer";
-    FileType[FileType["ExitVoucher"] = 9] = "ExitVoucher";
-    FileType[FileType["Picture"] = 10] = "Picture";
+(function(FileType) {
+	FileType[FileType["Unknown"] = 0] = "Unknown";
+	FileType[FileType["PriceOfferVersion"] = 1] = "PriceOfferVersion";
+	FileType[FileType["SingleLineDiagram"] = 2] = "SingleLineDiagram";
+	FileType[FileType["GRDFolder"] = 3] = "GRDFolder";
+	FileType[FileType["ExternalEmail"] = 4] = "ExternalEmail";
+	FileType[FileType["Invoice"] = 5] = "Invoice";
+	FileType[FileType["PurchaseOrder"] = 6] = "PurchaseOrder";
+	FileType[FileType["Checklist"] = 7] = "Checklist";
+	FileType[FileType["SignedPriceOffer"] = 8] = "SignedPriceOffer";
+	FileType[FileType["ExitVoucher"] = 9] = "ExitVoucher";
+	FileType[FileType["Picture"] = 10] = "Picture";
 })(FileType || (FileType = {}));
-
 function GET_DOCUMENTS(filters) {
-    const where = filters.ids && filters.ids.length > 0
-        ? `where: { id: { in: [${filters.ids
-            .map((id) => `"${id}"`)
-            .join(", ")}] } }`
-        : "";
-    return {
-        query: Apollo_gql `
+	const where = filters.ids && filters.ids.length > 0 ? `where: { id: { in: [${filters.ids.map((id) => `"${id}"`).join(", ")}] } }` : "";
+	return {
+		query: Apollo_gql`
         query Documents {
           documents(${graphQlTake(filters.take)}, order: { isNew: DESC, uploadedDate: DESC }, ${where}) {
             items {
@@ -216,69 +210,74 @@ function GET_DOCUMENTS(filters) {
           }
         }
       `,
-        variables: {},
-    };
+		variables: {}
+	};
 }
-
 const graphEndpoint = {
-    clientName: "documentService",
-    endpoint: "document",
+	clientName: "documentService",
+	endpoint: "document"
 };
-const apiRoutes = {
-    UploadDocument: {
-        type: "FILES",
-        url: "{ApiUrl}/Media/upload",
-    },
+const apiRoutes = { UploadDocument: {
+	type: "FILES",
+	url: "{ApiUrl}/Media/upload"
+} };
+var TaDocumentsService = class TaDocumentsService extends TaBaseService {
+	constructor() {
+		super();
+		this.documents = new HandleSimpleRequest();
+		super.registerRoutes({
+			apiRoutes,
+			graphEndpoint
+		});
+	}
+	getDocuments(ids) {
+		return this.documents.get()?.filter((doc) => ids.includes(doc.id));
+	}
+	getDocuments$(ids) {
+		return this.documents.get$().pipe(map((list) => list?.filter((doc) => ids.includes(doc.id))));
+	}
+	fetchDocuments$(ids) {
+		return this.documents.fetch(this._graphService.fetchPagedQueryList(GET_DOCUMENTS({ ids }), "documents", graphEndpoint.clientName).pipe(map((data) => data.items ?? []), filter(isNonNullable), map((list) => [...list ?? [], ...this.documents.get() ?? []]), map((list) => keepUniqueObjectByProperty(list, (item) => item.id))));
+	}
+	addDocument$(doc) {
+		const formData = new FormData();
+		formData.append("file", doc.file, doc.file.name);
+		return this._serverService.request(new Request({
+			type: "UploadDocument",
+			content: { files: formData }
+		}));
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaDocumentsService,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaDocumentsService,
+			providedIn: "root"
+		});
+	}
 };
-class TaDocumentsService extends TaBaseService {
-    constructor() {
-        super();
-        this.documents = new HandleSimpleRequest();
-        super.registerRoutes({
-            apiRoutes: apiRoutes,
-            graphEndpoint: graphEndpoint,
-        });
-    }
-    getDocuments(ids) {
-        return this.documents.get()?.filter((doc) => ids.includes(doc.id));
-    }
-    getDocuments$(ids) {
-        return this.documents
-            .get$()
-            .pipe(map((list) => list?.filter((doc) => ids.includes(doc.id))));
-    }
-    fetchDocuments$(ids) {
-        return this.documents.fetch(this._graphService
-            .fetchPagedQueryList(GET_DOCUMENTS({ ids }), "documents", graphEndpoint.clientName)
-            .pipe(map((data) => data.items ?? []), filter(isNonNullable), map((list) => [...(list ?? []), ...(this.documents.get() ?? [])]), map((list) => keepUniqueObjectByProperty(list, (item) => item.id))));
-    }
-    addDocument$(doc) {
-        const formData = new FormData();
-        formData.append("file", doc.file, doc.file.name);
-        return this._serverService.request(new Request({
-            type: "UploadDocument",
-            content: {
-                files: formData,
-            },
-        }));
-    }
-    static { this.ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "18.2.14", ngImport: i0, type: TaDocumentsService, deps: [], target: i0.ɵɵFactoryTarget.Injectable }); }
-    static { this.ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "18.2.14", ngImport: i0, type: TaDocumentsService, providedIn: "root" }); }
-}
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "18.2.14", ngImport: i0, type: TaDocumentsService, decorators: [{
-            type: Injectable,
-            args: [{
-                    providedIn: "root",
-                }]
-        }], ctorParameters: () => [] });
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: TaDocumentsService,
+	decorators: [{
+		type: Injectable,
+		args: [{ providedIn: "root" }]
+	}],
+	ctorParameters: () => []
+});
+export { FileType, GET_LIGHT_PROJECTS, GET_MY_PROJECTS, GET_PROJECTS, GET_PROJECT_BY_ID, ProjectStatus, TaDocumentsService, TaProjectsService, TaSharedMenuService, documentProps, projectProps };
 
-/*
- * Public API Surface of services
- */
-
-/**
- * Generated bundle index. Do not edit.
- */
-
-export { FileType, GET_LIGHT_PROJECTS, GET_MY_PROJECTS, GET_PROJECTS, GET_PROJECT_BY_ID, ProjectStatus, TaDocumentsService, TaProjectsService, documentProps, projectProps };
 //# sourceMappingURL=ta-services.mjs.map
