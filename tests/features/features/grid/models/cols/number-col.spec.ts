@@ -51,6 +51,13 @@ describe('NumberCol', () => {
       expect(inputForm).toBeTruthy();
       expect(inputForm!.key).toBe('number-panel');
     });
+
+    it('should start empty when no filter is active, not at 0', () => {
+      const field = numberCol.getInputForm().children[0];
+
+      expect(field.type).toBe('number');
+      expect(field.value).toBeNull();
+    });
   });
 
   describe('formatInputForm', () => {

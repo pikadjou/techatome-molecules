@@ -49,6 +49,7 @@
         [routerLinkActiveOptions]="{ exact: element.exact }"
         [routerLink]="[this.getLink(element)]"
         [queryParamsHandling]="element.queryParamsHandling"
+        (click)="this.reveal($event)"
       >
         <ng-template
           [ngTemplateOutlet]="Item"

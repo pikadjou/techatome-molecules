@@ -1,8 +1,7 @@
-import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
 import { ServerError, TaServerErrorService } from '@ta/server';
-import { ButtonComponent, ExpandableTextComponent, TaModalComponent, TextComponent, TitleComponent } from '@ta/ui';
+import { ButtonComponent, TaModalComponent, TextComponent } from '@ta/ui';
 import { TaBaseModal, copyTextToClipboard } from '@ta/utils';
 
 import { ENotificationCode } from '../../enum';
@@ -12,7 +11,7 @@ import { LAZY_SERVICE_TOKEN } from '../../services/notification.service';
   selector: 'ta-error-box',
   templateUrl: './error-box.component.html',
   styleUrl: './error-box.component.scss',
-  imports: [ButtonComponent, ExpandableTextComponent, JsonPipe, TaModalComponent, TextComponent, TitleComponent],
+  imports: [ButtonComponent, TaModalComponent, TextComponent],
 })
 /** Liste des erreurs serveur ; sans entrée ni résultat. */
 export class ErrorBoxModal extends TaBaseModal<null, null> {
@@ -21,6 +20,18 @@ export class ErrorBoxModal extends TaBaseModal<null, null> {
   private readonly _errorService = inject(TaServerErrorService);
 
   public readonly errorList = this._errorService.notifications;
+
+  /** Ce que l'utilisateur lit : les messages du serveur, à défaut celui de l'erreur. */
+  public messages(entity: ServerError): string[] {
+    const serverMessages = (entity.errorsMessage ?? []).map(m => m.message).filter(message => !!message);
+
+    const fallback = entity.error?.message;
+
+    if (serverMessages.length > 0) {
+      return serverMessages;
+    }
+    return fallback ? [fallback] : [];
+  }
 
   public copyContent = async (entity: ServerError) => {
     const successNotification = (message: string) => {

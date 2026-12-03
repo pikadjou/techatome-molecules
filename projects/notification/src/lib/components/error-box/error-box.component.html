@@ -1,22 +1,10 @@
 <ta-modal [open]="this.isOpen()" size="medium" title="Server Errors" (closeEvent)="this.dismiss()">
   <div modal-content class="flex-column">
-    @for (entity of this.errorList(); track entity; let i = $index) {
-      <ta-title [level]="3">{{ entity.error.name }}</ta-title>
-      <div class="row">
-        <div class="col-6">
-          @for (message of entity.errorsMessage; track message) {
-            <ta-text>{{ message.message }}</ta-text>
-          }
-        </div>
-        <div class="col-6">
-          <ta-text size="sm">{{ entity.query }}</ta-text>
-          <ta-text size="sm">{{ entity.variables | json }}</ta-text>
-        </div>
-      </div>
-      <div class="extra">
-        <ta-text size="sm" [isBold]="true">{{ entity.error.message }}</ta-text>
-        <ta-expandable-text size="sm" [height]="20">{{ entity.error.stack }}</ta-expandable-text>
-      </div>
+    @for (entity of this.errorList(); track entity) {
+      <!-- Requête, variables et pile restent hors de l'écran : seul « copy » les transmet au support. -->
+      @for (message of this.messages(entity); track $index) {
+        <ta-text>{{ message }}</ta-text>
+      }
       <ta-button class="ml-a" (action)="this.copyContent(entity)">copy</ta-button>
       <div class="sep"></div>
     }

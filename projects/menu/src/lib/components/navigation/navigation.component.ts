@@ -1,5 +1,5 @@
 import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
-import { Component, OnInit, input, signal } from '@angular/core';
+import { Component, ElementRef, Injector, OnInit, afterNextRender, inject, input, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { TranslateModule } from '@ngx-translate/core';
@@ -49,6 +49,9 @@ export class NavigationComponent extends TaAbstractComponent implements OnInit {
 
   public readonly typeItem!: { item: MenuBase | MenuAction | MenuIcon };
   public readonly activeKey = signal<string>('');
+
+  private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly _injector = inject(Injector);
 
   constructor() {
     super();
@@ -100,6 +103,28 @@ export class NavigationComponent extends TaAbstractComponent implements OnInit {
     if (item.callback) {
       item.callback();
     }
+    this._revealActive();
+  }
+
+  /** Un onglet-lien devient actif par le routeur : on amène à l'écran celui qu'on vient de toucher. */
+  public reveal(event: Event) {
+    this._scrollIntoBar(event.currentTarget as HTMLElement | null);
+  }
+
+  /**
+   * Sur un écran étroit la barre défile : l'onglet actif peut se trouver hors champ. Une fois la
+   * classe `active` rendue, on fait défiler la barre jusqu'à lui.
+   */
+  private _revealActive() {
+    afterNextRender(
+      () => this._scrollIntoBar(this._host.nativeElement.querySelector<HTMLElement>('.item-container.active')),
+      { injector: this._injector }
+    );
+  }
+
+  /** `nearest` sur les deux axes : la barre défile, la page ne bouge pas. */
+  private _scrollIntoBar(element: HTMLElement | null) {
+    element?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   }
 
   public isActive(item: MenuBase) {

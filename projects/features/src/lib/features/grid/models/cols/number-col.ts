@@ -1,4 +1,4 @@
-import { InputNumber, InputPanel } from '@ta/form-model';
+import { InputPanel, InputTextBox } from '@ta/form-model';
 
 import { Filter } from '../types';
 import { BaseCol } from './base-col';
@@ -9,10 +9,14 @@ export class NumberCol extends BaseCol<number> {
       key: 'number-panel',
       contentClass: 'row g-0',
       children: [
-        new InputNumber({
+        // Un champ texte de type nombre, pas `InputNumber` : celui-ci ramène un champ vide à 0, et un
+        // filtre « 0 » pré-rempli laisse croire qu'un critère s'applique.
+        new InputTextBox<number | null>({
           key: this.key(),
           label: this.inputLabel(),
-          value: this.filterValues()[0],
+          step: '1',
+          type: 'number',
+          value: this.filterValues()[0] ?? null,
         }),
       ],
     });
@@ -28,7 +32,7 @@ export class NumberCol extends BaseCol<number> {
     return {
       field: this.key(),
       type: '=',
-      value: value,
+      value: Number(value),
     };
   }
 }

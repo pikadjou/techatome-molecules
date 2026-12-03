@@ -1,7 +1,9 @@
 <div class="grid-tags">
-  <ta-text class="grid-tags__results">
-    {{ 'grid.tag.results' | pluralTranslate: this.grid().totalItems() | translate: { nb: this.grid().totalItems() } }}
-  </ta-text>
+  @if (this.showResultCount()) {
+    <ta-text class="grid-tags__results">
+      {{ 'grid.tag.results' | pluralTranslate: this.grid().totalItems() | translate: { nb: this.grid().totalItems() } }}
+    </ta-text>
+  }
 
   @if (this.hasActiveFilters()) {
     <div class="grid-tags__list">

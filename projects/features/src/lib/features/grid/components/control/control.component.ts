@@ -146,6 +146,12 @@ export class TaGridControlComponent extends TaAbstractGridComponent<any> impleme
     this.grid().filters?.apply(this.isPresetActive(preset) ? [] : preset.filters);
   }
 
+  /** Le choix fait, le menu se referme : resté ouvert, il masquait les premiers résultats. */
+  public chooseSort(key: string | null, panel: { close(): void }) {
+    this.setSort(key);
+    panel.close();
+  }
+
   /** Rejouer le même critère inverse le sens. */
   public setSort(key: string | null) {
     if (!key) {

@@ -104,4 +104,27 @@ describe('TaGridControlComponent', () => {
       expect(mockGridData.filters.apply).toHaveBeenCalledWith(preset.filters);
     });
   });
+
+  describe('chooseSort', () => {
+    it('should apply the sort then close the menu', () => {
+      const setSort = jasmine.createSpy('setSort');
+      mockGridData.table = { setSort, sortDir: () => 'asc', sortField: () => null };
+      const panel = { close: jasmine.createSpy('close') };
+
+      component.chooseSort('rent', panel);
+
+      expect(setSort).toHaveBeenCalledWith('rent', 'asc');
+      expect(panel.close).toHaveBeenCalled();
+    });
+
+    it('should close the menu when the sort is cleared', () => {
+      mockGridData.table = { setSort: jasmine.createSpy('setSort'), sortDir: () => 'asc', sortField: () => 'rent' };
+      const panel = { close: jasmine.createSpy('close') };
+
+      component.chooseSort(null, panel);
+
+      expect(mockGridData.table.setSort).toHaveBeenCalledWith(null, 'asc');
+      expect(panel.close).toHaveBeenCalled();
+    });
+  });
 });

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 import { TranslatePipe } from '@ta/translation';
 import { BadgeComponent, ButtonComponent, TextComponent } from '@ta/ui';
@@ -24,6 +24,9 @@ const OPERATOR_SYMBOLS: Partial<Record<FilterType, string>> = {
   imports: [TranslatePipe, PluralTranslatePipe, BadgeComponent, TextComponent, ButtonComponent],
 })
 export class TaGridTagsComponent extends TaAbstractGridComponent<unknown> {
+  /** À couper quand la page affiche déjà son propre décompte (`ta-grid-count`). */
+  showResultCount = input<boolean>(true);
+
   public group() {
     return this._grid.groupBy();
   }

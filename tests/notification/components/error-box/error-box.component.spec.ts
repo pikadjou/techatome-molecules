@@ -54,6 +54,32 @@ describe('ErrorBoxModal', () => {
     expect(typeof component.copyContent).toBe('function');
   });
 
+  describe('messages', () => {
+    const entity = (messages: string[], errorMessage: string): ServerError =>
+      ({
+        error: { message: errorMessage, name: 'ApolloError', stack: 'at new ApolloError2 (chunk.js:1:1)' },
+        errorsMessage: messages.map(message => ({ message })),
+        query: 'mutation CreateEstate { id }',
+        variables: { id: 'secret' },
+      }) as unknown as ServerError;
+
+    it('should show the server messages when there are some', () => {
+      expect(component.messages(entity(['Media not found'], 'Response not successful'))).toEqual(['Media not found']);
+    });
+
+    it('should fall back to the error message', () => {
+      expect(component.messages(entity([], 'Response not successful'))).toEqual(['Response not successful']);
+    });
+
+    it('should never expose the query, the variables or the stack', () => {
+      const shown = component.messages(entity(['Media not found'], 'Response not successful')).join(' ');
+
+      expect(shown).not.toContain('mutation');
+      expect(shown).not.toContain('secret');
+      expect(shown).not.toContain('ApolloError2');
+    });
+  });
+
   it('should follow its modal state', () => {
     const state = new ModalState<null, null>();
     fixture.componentRef.setInput('modalState', state);
