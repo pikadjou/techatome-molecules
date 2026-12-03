@@ -21,7 +21,6 @@ export class ErrorBoxModal extends TaBaseModal<null, null> {
 
   public readonly errorList = this._errorService.notifications;
 
-  /** Ce que l'utilisateur lit : les messages du serveur, à défaut celui de l'erreur. */
   public messages(entity: ServerError): string[] {
     const serverMessages = (entity.errorsMessage ?? []).map(m => m.message).filter(message => !!message);
 
