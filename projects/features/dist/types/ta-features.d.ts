@@ -491,6 +491,8 @@ export declare class TaGridHighlightFiltersComponent extends TaAbstractGridCompo
   }, {}, never, never, true, never>;
 }
 export declare class TaGridTagsComponent extends TaAbstractGridComponent<unknown> {
+  /** À couper quand la page affiche déjà son propre décompte (`ta-grid-count`). */
+  showResultCount: import("@angular/core").InputSignal<boolean>;
   group(): null;
   activeFilters(): import("@ta/features").ActiveFilter[];
   hasActiveFilters(): boolean;
@@ -505,7 +507,13 @@ export declare class TaGridTagsComponent extends TaAbstractGridComponent<unknown
   removeGroup(): void;
   clear(): void;
   static ɵfac: i0.ɵɵFactoryDeclaration<TaGridTagsComponent, never>;
-  static ɵcmp: i0.ɵɵComponentDeclaration<TaGridTagsComponent, "ta-grid-tags", never, {}, {}, never, never, true, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<TaGridTagsComponent, "ta-grid-tags", never, {
+    "showResultCount": {
+      "alias": "showResultCount";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {}, never, never, true, never>;
 }
 /**
  * Panneau latéral des filtres. Un panneau plutôt qu'une modale : les critères
@@ -558,6 +566,10 @@ export declare class TaGridControlComponent extends TaAbstractGridComponent<any>
   switchView(type: ViewType): void;
   openFilters(): void;
   setPreset(preset: Preset): void;
+  /** Le choix fait, le menu se referme : resté ouvert, il masquait les premiers résultats. */
+  chooseSort(key: string | null, panel: {
+    close(): void;
+  }): void;
   /** Rejouer le même critère inverse le sens. */
   setSort(key: string | null): void;
   setGroup(key: string | null): void;

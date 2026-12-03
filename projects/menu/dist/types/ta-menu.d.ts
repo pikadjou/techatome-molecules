@@ -303,11 +303,22 @@ export declare class NavigationComponent extends TaAbstractComponent implements 
     item: MenuBase | MenuAction | MenuIcon;
   };
   readonly activeKey: import("@angular/core").WritableSignal<string>;
+  private readonly _host;
+  private readonly _injector;
   constructor();
   ngOnInit(): void;
   getSpaceClass(): string;
   getLink(item: MenuIcon | MenuAction | MenuBase): string;
   callback(item: MenuBase): void;
+  /** Un onglet-lien devient actif par le routeur : on amène à l'écran celui qu'on vient de toucher. */
+  reveal(event: Event): void;
+  /**
+   * Sur un écran étroit la barre défile : l'onglet actif peut se trouver hors champ. Une fois la
+   * classe `active` rendue, on fait défiler la barre jusqu'à lui.
+   */
+  private _revealActive;
+  /** `nearest` sur les deux axes : la barre défile, la page ne bouge pas. */
+  private _scrollIntoBar;
   isActive(item: MenuBase): boolean;
   static ɵfac: i0.ɵɵFactoryDeclaration<NavigationComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<NavigationComponent, "ta-menu-navigation", never, {

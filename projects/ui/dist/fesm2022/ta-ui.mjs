@@ -3107,6 +3107,16 @@ var TaExpansionPanelComponent = class TaExpansionPanelComponent extends TaBaseCo
 					kind: "directive",
 					type: i1$2.MatExpansionPanelTitle,
 					selector: "mat-panel-title"
+				},
+				{
+					kind: "directive",
+					type: NgTemplateOutlet,
+					selector: "[ngTemplateOutlet]",
+					inputs: [
+						"ngTemplateOutletContext",
+						"ngTemplateOutlet",
+						"ngTemplateOutletInjector"
+					]
 				}
 			]
 		});
@@ -3121,7 +3131,7 @@ i0.ɵɵngDeclareClassMetadata({
 		type: Component,
 		args: [{
 			selector: "ta-expansion-panel",
-			imports: [MatExpansionModule],
+			imports: [MatExpansionModule, NgTemplateOutlet],
 			template: "<mat-accordion>\n  @for (template of this.templates(); track template) {\n  <mat-expansion-panel>\n    <mat-expansion-panel-header>\n      <mat-panel-title>\n        <ng-template\n          [ngTemplateOutlet]=\"template.title\"\n          [ngTemplateOutletContext]=\"template.context ?? {}\"\n        ></ng-template>\n      </mat-panel-title>\n    </mat-expansion-panel-header>\n    <ng-template\n      [ngTemplateOutlet]=\"template.content\"\n      [ngTemplateOutletContext]=\"template.context ?? {}\"\n    ></ng-template>\n  </mat-expansion-panel>\n  }\n</mat-accordion>\n"
 		}]
 	}],

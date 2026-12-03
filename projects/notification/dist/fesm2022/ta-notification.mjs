@@ -3,11 +3,11 @@ import { Component, Injectable, InjectionToken, computed, inject, input, output,
 import { tap } from "rxjs/operators";
 import { ModalState, TaBaseComponent, TaBaseModal, copyTextToClipboard, getUniqueArray, isNonNullable, newGuid } from "@ta/utils";
 import { Subject, map, of, switchMap } from "rxjs";
-import { AsyncPipe, JsonPipe, NgClass } from "@angular/common";
+import { AsyncPipe, NgClass } from "@angular/common";
 import * as i1 from "@ngx-translate/core";
 import { TranslateModule } from "@ngx-translate/core";
 import { FontIconComponent } from "@ta/icons";
-import { BulletComponent as BulletComponent$1, ButtonComponent, ExpandableTextComponent, LinkComponent, TaModalComponent, TextComponent, TitleComponent } from "@ta/ui";
+import { BulletComponent as BulletComponent$1, ButtonComponent, LinkComponent, TaModalComponent, TextComponent } from "@ta/ui";
 import { TaLazyTranslationService } from "@ta/translation";
 import { Apollo_gql, GraphSchema, HandleComplexRequest, TaBaseService, TaServerErrorService, graphQlPaginationFields, graphQlTake, keyValueProps } from "@ta/server";
 var ENotificationCode;
@@ -119,6 +119,12 @@ var ErrorBoxModal = class ErrorBoxModal extends TaBaseModal {
 			await copyTextToClipboard(this._formatEntityForClipboard(entity), successNotification, errorNotification);
 		};
 	}
+	messages(entity) {
+		const serverMessages = (entity.errorsMessage ?? []).map((m) => m.message).filter((message) => !!message);
+		const fallback = entity.error?.message;
+		if (serverMessages.length > 0) return serverMessages;
+		return fallback ? [fallback] : [];
+	}
 	_formatEntityForClipboard(entity) {
 		const errorMessages = entity.errorsMessage?.map((m) => `- ${m.message}`).join("\n") ?? "No error messages";
 		return `
@@ -160,7 +166,7 @@ var ErrorBoxModal = class ErrorBoxModal extends TaBaseModal {
 			selector: "ta-error-box",
 			usesInheritance: true,
 			ngImport: i0,
-			template: "<ta-modal [open]=\"this.isOpen()\" size=\"medium\" title=\"Server Errors\" (closeEvent)=\"this.dismiss()\">\n  <div modal-content class=\"flex-column\">\n    @for (entity of this.errorList(); track entity; let i = $index) {\n      <ta-title [level]=\"3\">{{ entity.error.name }}</ta-title>\n      <div class=\"row\">\n        <div class=\"col-6\">\n          @for (message of entity.errorsMessage; track message) {\n            <ta-text>{{ message.message }}</ta-text>\n          }\n        </div>\n        <div class=\"col-6\">\n          <ta-text size=\"sm\">{{ entity.query }}</ta-text>\n          <ta-text size=\"sm\">{{ entity.variables | json }}</ta-text>\n        </div>\n      </div>\n      <div class=\"extra\">\n        <ta-text size=\"sm\" [isBold]=\"true\">{{ entity.error.message }}</ta-text>\n        <ta-expandable-text size=\"sm\" [height]=\"20\">{{ entity.error.stack }}</ta-expandable-text>\n      </div>\n      <ta-button class=\"ml-a\" (action)=\"this.copyContent(entity)\">copy</ta-button>\n      <div class=\"sep\"></div>\n    }\n  </div>\n</ta-modal>\n",
+			template: "<ta-modal [open]=\"this.isOpen()\" size=\"medium\" title=\"Server Errors\" (closeEvent)=\"this.dismiss()\">\n  <div modal-content class=\"flex-column\">\n    @for (entity of this.errorList(); track entity) {\n      <!-- Requête, variables et pile restent hors de l'écran : seul « copy » les transmet au support. -->\n      @for (message of this.messages(entity); track $index) {\n        <ta-text>{{ message }}</ta-text>\n      }\n      <ta-button class=\"ml-a\" (action)=\"this.copyContent(entity)\">copy</ta-button>\n      <div class=\"sep\"></div>\n    }\n  </div>\n</ta-modal>\n",
 			styles: [".sep{height:1px;border-bottom:1px solid var(--ta-border-secondary);margin:var(--ta-space-xl) 0}\n"],
 			dependencies: [
 				{
@@ -176,12 +182,6 @@ var ErrorBoxModal = class ErrorBoxModal extends TaBaseModal {
 						"stopPropagationActivation"
 					],
 					outputs: ["action"]
-				},
-				{
-					kind: "component",
-					type: ExpandableTextComponent,
-					selector: "ta-expandable-text",
-					inputs: ["height"]
 				},
 				{
 					kind: "component",
@@ -208,22 +208,6 @@ var ErrorBoxModal = class ErrorBoxModal extends TaBaseModal {
 						"isBold",
 						"color"
 					]
-				},
-				{
-					kind: "component",
-					type: TitleComponent,
-					selector: "ta-title",
-					inputs: [
-						"level",
-						"isTheme",
-						"isBold",
-						"icon"
-					]
-				},
-				{
-					kind: "pipe",
-					type: JsonPipe,
-					name: "json"
 				}
 			]
 		});
@@ -240,13 +224,10 @@ i0.ɵɵngDeclareClassMetadata({
 			selector: "ta-error-box",
 			imports: [
 				ButtonComponent,
-				ExpandableTextComponent,
-				JsonPipe,
 				TaModalComponent,
-				TextComponent,
-				TitleComponent
+				TextComponent
 			],
-			template: "<ta-modal [open]=\"this.isOpen()\" size=\"medium\" title=\"Server Errors\" (closeEvent)=\"this.dismiss()\">\n  <div modal-content class=\"flex-column\">\n    @for (entity of this.errorList(); track entity; let i = $index) {\n      <ta-title [level]=\"3\">{{ entity.error.name }}</ta-title>\n      <div class=\"row\">\n        <div class=\"col-6\">\n          @for (message of entity.errorsMessage; track message) {\n            <ta-text>{{ message.message }}</ta-text>\n          }\n        </div>\n        <div class=\"col-6\">\n          <ta-text size=\"sm\">{{ entity.query }}</ta-text>\n          <ta-text size=\"sm\">{{ entity.variables | json }}</ta-text>\n        </div>\n      </div>\n      <div class=\"extra\">\n        <ta-text size=\"sm\" [isBold]=\"true\">{{ entity.error.message }}</ta-text>\n        <ta-expandable-text size=\"sm\" [height]=\"20\">{{ entity.error.stack }}</ta-expandable-text>\n      </div>\n      <ta-button class=\"ml-a\" (action)=\"this.copyContent(entity)\">copy</ta-button>\n      <div class=\"sep\"></div>\n    }\n  </div>\n</ta-modal>\n",
+			template: "<ta-modal [open]=\"this.isOpen()\" size=\"medium\" title=\"Server Errors\" (closeEvent)=\"this.dismiss()\">\n  <div modal-content class=\"flex-column\">\n    @for (entity of this.errorList(); track entity) {\n      <!-- Requête, variables et pile restent hors de l'écran : seul « copy » les transmet au support. -->\n      @for (message of this.messages(entity); track $index) {\n        <ta-text>{{ message }}</ta-text>\n      }\n      <ta-button class=\"ml-a\" (action)=\"this.copyContent(entity)\">copy</ta-button>\n      <div class=\"sep\"></div>\n    }\n  </div>\n</ta-modal>\n",
 			styles: [".sep{height:1px;border-bottom:1px solid var(--ta-border-secondary);margin:var(--ta-space-xl) 0}\n"]
 		}]
 	}]
