@@ -20,7 +20,7 @@ describe('CultureComponent', () => {
     }).compileComponents();
     fixture = TestBed.createComponent(CultureComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('cultures', [Culture.French, Culture.English]);
+    fixture.componentRef.setInput('cultures', [Culture.FR_FR, Culture.EN_EN]);
     fixture.detectChanges();
   });
 

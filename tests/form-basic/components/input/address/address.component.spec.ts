@@ -66,7 +66,7 @@ describe('InputAddressComponent', () => {
   it('should create', async () => {
     await create(new InputAddress({ key: 'address', label: 'Address' }));
     expect(component).toBeTruthy();
-    expect(component.input.key).toBe('address');
+    expect(component.input().key).toBe('address');
   });
 
   it('should have a sub-input for each address part', async () => {

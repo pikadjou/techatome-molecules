@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { Component, input, signal } from '@angular/core';
 
 import { FontIconComponent } from '@ta/icons';
@@ -14,7 +14,7 @@ type Panel = 'left' | 'right' | 'center';
   selector: 'ta-layout-flex',
   templateUrl: './layout-flex.component.html',
   styleUrl: './layout-flex.component.scss',
-  imports: [AsyncPipe, FontIconComponent, ButtonComponent, LayoutFullPanelComponent],
+  imports: [NgTemplateOutlet, AsyncPipe, FontIconComponent, ButtonComponent, LayoutFullPanelComponent],
 })
 export class LayoutFlexComponent extends TaBaseComponent {
   allowClose = input<boolean>(false);

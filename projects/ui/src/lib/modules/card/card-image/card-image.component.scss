@@ -14,11 +14,24 @@
   }
 }
 
-.img-overlay {
+// Une seule rangée pour les deux groupes : ils se partagent la largeur au lieu de se recouvrir.
+.img-overlays {
   position: absolute;
   top: common.get-var(space, sm);
+  left: common.get-var(space, sm);
+  right: common.get-var(space, sm);
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: common.get-var(space, xs);
+  pointer-events: none;
+}
+
+.img-overlay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: common.get-var(space, xs);
+  pointer-events: auto;
 
   &:empty {
     display: none;
@@ -26,9 +39,13 @@
 }
 
 .img-overlay-start {
-  left: common.get-var(space, sm);
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .img-overlay-end {
-  right: common.get-var(space, sm);
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  justify-content: flex-end;
 }

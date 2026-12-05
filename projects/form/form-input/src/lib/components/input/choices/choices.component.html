@@ -1,5 +1,5 @@
 @if (this.input().onlyTemplate !== true) {
-  <ta-overlay-panel [panelConfig]="{ matchTriggerWidth: false }">
+  <ta-overlay-panel [panelConfig]="{ matchTriggerWidth: false }" (closed)="this.onOverlayClosed()">
     <ng-template #panelTrigger>
       <ta-input-layout [input]="this.input()">
         <div class="form-control" #focusedElement>

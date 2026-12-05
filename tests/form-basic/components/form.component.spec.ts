@@ -82,14 +82,14 @@ describe('FormComponent', () => {
 
   describe('initialization', () => {
     it('should create a FormGroup on init', () => {
-      expect(component.form).toBeTruthy();
-      expect(component.form.get('name')).toBeTruthy();
-      expect(component.form.get('email')).toBeTruthy();
+      expect(component.form()).toBeTruthy();
+      expect(component.form().get('name')).toBeTruthy();
+      expect(component.form().get('email')).toBeTruthy();
     });
 
     it('should set form values from inputs', () => {
-      expect(component.form.get('name')?.value).toBe('John');
-      expect(component.form.get('email')?.value).toBe('john@test.com');
+      expect(component.form().get('name')?.value).toBe('John');
+      expect(component.form().get('email')?.value).toBe('john@test.com');
     });
   });
 
@@ -142,7 +142,7 @@ describe('FormComponent', () => {
     it('should emit valid event when form is valid', () => {
       spyOn(component.valid, 'emit');
       component.onSubmit();
-      expect(component.valid.emit).toHaveBeenCalledWith(component.form.value);
+      expect(component.valid.emit).toHaveBeenCalledWith(component.form().value);
     });
 
     it('should not emit when form is invalid', () => {
@@ -167,7 +167,7 @@ describe('FormComponent', () => {
 
       component.onSubmit();
 
-      expect(component.form.get('required')?.touched).toBeTrue();
+      expect(component.form().get('required')?.touched).toBeTrue();
       requiredInputs.forEach(i => i.destroy());
     });
 
@@ -186,7 +186,7 @@ describe('FormComponent', () => {
       const emitted: boolean[] = [];
       component.isFormValid.subscribe(v => emitted.push(v));
 
-      component.form.get('name')?.setValue('changed');
+      component.form().get('name')?.setValue('changed');
       fixture.detectChanges();
 
       expect(emitted.length).toBeGreaterThan(0);
@@ -208,7 +208,7 @@ describe('FormComponent', () => {
       component.ngOnInit();
 
       spyOn(component.valid, 'emit');
-      component.form.get('field')?.setValue('changed');
+      component.form().get('field')?.setValue('changed');
       fixture.detectChanges();
 
       expect(component.valid.emit).toHaveBeenCalled();

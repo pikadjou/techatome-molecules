@@ -1,4 +1,4 @@
-import { NgClass } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -7,8 +7,8 @@ import {
   OnInit,
   input,
   output,
-  viewChild,
   signal,
+  viewChild,
 } from '@angular/core';
 
 import { Observable } from 'rxjs';
@@ -26,7 +26,7 @@ type ShapeSelection = 'rect' | 'triangle' | 'circle' | 'line' | '';
   selector: 'ta-files-edit',
   templateUrl: './files-edit.component.html',
   styleUrl: './files-edit.component.scss',
-  imports: [NgClass, FontIconComponent, LoaderComponent, MaterialIconComponent],
+  imports: [NgTemplateOutlet, NgClass, FontIconComponent, LoaderComponent, MaterialIconComponent],
 })
 export class FileEditComponent extends TaBaseComponent implements OnInit, AfterViewInit, OnDestroy {
   imagePath = input.required<string>();

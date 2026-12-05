@@ -175,8 +175,8 @@ describe('DynamicComponent (standalone)', () => {
   });
 
   it('should expose input via getter', () => {
-    expect(component.input).toBe(dynamicInput);
-    expect(component.input.key).toBe('items');
+    expect(component.input()).toBe(dynamicInput);
+    expect(component.input().key).toBe('items');
   });
 
   describe('getKeys', () => {

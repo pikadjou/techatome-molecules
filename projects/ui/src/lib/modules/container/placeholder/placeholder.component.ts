@@ -1,4 +1,4 @@
-import { NgClass } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 
 import { createRange } from '@ta/utils';
@@ -9,7 +9,7 @@ import { Placeholder } from './config';
   selector: 'ta-placeholder',
   templateUrl: './placeholder.component.html',
   styleUrl: './placeholder.component.scss',
-  imports: [NgClass],
+  imports: [NgTemplateOutlet, NgClass],
 })
 export class PlaceholderComponent {
   placeholder = input.required<Placeholder>();

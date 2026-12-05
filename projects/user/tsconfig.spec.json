@@ -5,5 +5,5 @@
     "outDir": "../../out-tsc/spec",
     "types": ["jasmine"]
   },
-  "include": ["../../tests/user/**/*.spec.ts", "src/**/*.d.ts"]
+  "include": ["../../tests/_helpers/**/*.spec.ts", "../../tests/user/**/*.spec.ts", "src/**/*.d.ts"]
 }

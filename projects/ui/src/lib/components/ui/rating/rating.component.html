@@ -65,7 +65,7 @@
       }
     </div>
     @if (this.showValue()) {
-      <ta-text>{{ this.value() }} / {{ this.max() }}</ta-text>
+      <ta-text>{{ this.value() | number: '1.0-1' }} / {{ this.max() }}</ta-text>
     }
   </div>
 } @else {

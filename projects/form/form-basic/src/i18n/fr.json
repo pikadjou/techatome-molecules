@@ -10,6 +10,7 @@
   "address.zipCode": "Code postal",
   "field.invalid": "Valeur invalide",
   "field.required": "Ce champ est requis",
+  "missing-fields": "Complétez les champs signalés en rouge pour enregistrer.",
   "phone.format-error": "Numéro de téléphone invalide",
   "range-slider.maximum": "{{label}} · maximum",
   "range-slider.minimum": "{{label}} · minimum",

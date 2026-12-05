@@ -1,4 +1,4 @@
-import { NgStyle } from '@angular/common';
+import { NgStyle, NgTemplateOutlet } from '@angular/common';
 import { Component, Inject, TemplateRef } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 
@@ -12,7 +12,7 @@ export type BottomSheetTemplateGenericParams<T = any> = {
   selector: 'ta-bottom-sheet-template-generic',
   templateUrl: './bottom-sheet-template-generic.component.html',
   styleUrl: './bottom-sheet-template-generic.component.scss',
-  imports: [NgStyle],
+  imports: [NgTemplateOutlet, NgStyle],
 })
 export class BottomSheetTemplateGenericComponent {
   constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public data: BottomSheetTemplateGenericParams) {}

@@ -87,8 +87,8 @@ describe('InputTranslationComponent (standalone)', () => {
   });
 
   it('should expose input via getter', () => {
-    expect(component.input).toBe(translationInput);
-    expect(component.input.key).toBe('translations');
+    expect(component.input()).toBe(translationInput);
+    expect(component.input().key).toBe('translations');
   });
 
   it('should have cultureList populated', () => {
@@ -178,17 +178,17 @@ describe('InputTranslationComponent (standalone)', () => {
 
   describe('cultureMenu', () => {
     it('should be built on init', () => {
-      expect(component.cultureMenu).toBeTruthy();
+      expect(component.cultureMenu()).toBeTruthy();
     });
 
     it('should have horizontal direction', () => {
-      expect(component.cultureMenu?.direction).toBe('horizontal');
+      expect(component.cultureMenu()?.direction).toBe('horizontal');
     });
 
     it('should update when list changes', () => {
       component.add('PT_PT');
-      expect(component.cultureMenu).toBeTruthy();
-      const menuKeys = component.cultureMenu?.elements?.map(e => e.key) ?? [];
+      expect(component.cultureMenu()).toBeTruthy();
+      const menuKeys = component.cultureMenu()?.elements?.map((e: { key: string }) => e.key) ?? [];
       expect(menuKeys).toContain('PT_PT');
     });
   });

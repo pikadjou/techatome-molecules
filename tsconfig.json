@@ -30,7 +30,7 @@
     "skipLibCheck": true,
     "paths": {
       "storage-manager-js": [
-        "./node_modules/storage-manager-js/dist/index.d.ts"
+        "./node_modules/storage-manager-js"
       ],
       "@angular/*": [
         "./node_modules/@angular/*"

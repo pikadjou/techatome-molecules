@@ -30,24 +30,24 @@ describe('ExpandableTextComponent', () => {
   });
 
   it('should default showFullText to false', () => {
-    expect(component.showFullText).toBeFalse();
+    expect(component.showFullText()).toBeFalse();
   });
 
   it('should toggle showFullText', () => {
-    expect(component.showFullText).toBeFalse();
+    expect(component.showFullText()).toBeFalse();
     component.toggleText();
-    expect(component.showFullText).toBeTrue();
+    expect(component.showFullText()).toBeTrue();
     component.toggleText();
-    expect(component.showFullText).toBeFalse();
+    expect(component.showFullText()).toBeFalse();
   });
 
   it('should return auto height when showFullText is true', () => {
-    component.showFullText = true;
+    component.showFullText.set(true);
     expect(component.textHeight).toBe('auto');
   });
 
   it('should return fixed height when showFullText is false and no element ref', () => {
-    component.showFullText = false;
+    component.showFullText.set(false);
     expect(component.textHeight).toBe('100px');
   });
 

@@ -17,7 +17,7 @@ import { Observable, Subscription, distinctUntilChanged } from 'rxjs';
 import { IInputsError, InputBase } from '@ta/form-model';
 import { ENotificationCode, NotificationInlineComponent } from '@ta/notification';
 import { TranslatePipe } from '@ta/translation';
-import { ButtonComponent, LoaderComponent } from '@ta/ui';
+import { ButtonComponent, LoaderComponent, TextComponent } from '@ta/ui';
 import { TaBaseComponent } from '@ta/utils';
 
 import { TaTranslationForm } from '../translation.service';
@@ -35,6 +35,7 @@ import { InputsComponent } from './inputs/inputs.component';
     ButtonComponent,
     TranslatePipe,
     InputsComponent,
+    TextComponent,
   ],
 })
 export class FormComponent extends TaBaseComponent implements OnInit, OnChanges, OnDestroy {
@@ -58,6 +59,9 @@ export class FormComponent extends TaBaseComponent implements OnInit, OnChanges,
   isFormValid = output<boolean>();
 
   public readonly form = signal<FormGroup>(new FormGroup({}));
+
+  /** Le bouton désactivé a été cliqué : on dit pourquoi rien ne part. */
+  public readonly invalidSubmitAsked = signal(false);
 
   private _formSubscription: Subscription | null = null;
 
@@ -107,6 +111,7 @@ export class FormComponent extends TaBaseComponent implements OnInit, OnChanges,
   public handleInvalidSubmit() {
     if (!this.isValid()) {
       this.form().markAllAsTouched();
+      this.invalidSubmitAsked.set(true);
     }
   }
 

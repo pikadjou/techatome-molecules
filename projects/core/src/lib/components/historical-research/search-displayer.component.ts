@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, TemplateRef, inject, input, output, viewChild } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
@@ -12,7 +13,7 @@ import { SearchHistoryDisplayerComponent } from './search-history-displayer/sear
   selector: 'ta-search-displayer',
   templateUrl: './search-displayer.component.html',
   styleUrl: './search-displayer.component.scss',
-  imports: [FontIconComponent, SearchHistoryDisplayerComponent, ButtonComponent],
+  imports: [NgTemplateOutlet, FontIconComponent, SearchHistoryDisplayerComponent, ButtonComponent],
 })
 export class SearchDisplayerComponent extends TaBaseComponent {
   container = input<'button' | 'link'>('button');

@@ -522,9 +522,9 @@ $components: map.deep-merge(
             shadow: map.get($shadow, focus-invert),
           ),
           disabled: (
-            color: map.get($text, tertiary),
+            color: map.get($text, secondary),
             background: map.get($surface, secondary),
-            border: transparent,
+            border: map.get($border, disabled),
           ),
           inactive: (
             border: map.get($border, primary),
@@ -548,9 +548,9 @@ $components: map.deep-merge(
             shadow: map.get($shadow, focus),
           ),
           disabled: (
-            color: map.get($text, tertiary),
+            color: map.get($text, secondary),
             background: map.get($surface, secondary),
-            border: transparent,
+            border: map.get($border, disabled),
           ),
           inactive: (
             border: map.get($border, primary),

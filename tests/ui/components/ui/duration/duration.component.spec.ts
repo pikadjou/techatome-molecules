@@ -29,14 +29,14 @@ describe('DurationComponent', () => {
     fixture.componentRef.setInput('startDate', '2024-01-01');
     fixture.componentRef.setInput('endDate', '2024-01-10');
     fixture.detectChanges();
-    expect(component.interval).toBeTruthy();
-    expect(component.interval!.days).toBe(9);
+    expect(component.interval()).toBeTruthy();
+    expect(component.interval()!.days).toBe(9);
   });
 
   it('should set interval to null for invalid dates', () => {
     fixture.componentRef.setInput('startDate', 'invalid');
     fixture.componentRef.setInput('endDate', 'invalid');
     fixture.detectChanges();
-    expect(component.interval).toBeNull();
+    expect(component.interval()).toBeNull();
   });
 });

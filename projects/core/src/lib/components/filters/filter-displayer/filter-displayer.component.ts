@@ -1,4 +1,5 @@
-import { Component, TemplateRef, inject, input, output, viewChild, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, TemplateRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
 import { InputBase } from '@ta/form-model';
@@ -13,7 +14,7 @@ import { FilterContainerComponent } from '../filter-container/filter-container.c
   selector: 'ta-filter-displayer',
   templateUrl: './filter-displayer.component.html',
   styleUrl: './filter-displayer.component.scss',
-  imports: [FontIconComponent, LayoutFullPanelComponent, FilterContainerComponent, ButtonComponent],
+  imports: [NgTemplateOutlet, FontIconComponent, LayoutFullPanelComponent, FilterContainerComponent, ButtonComponent],
 })
 export class FilterDisplayerComponent extends TaBaseComponent {
   form = input<InputBase<any>[]>([]);

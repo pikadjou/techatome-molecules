@@ -1,5 +1,5 @@
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { Component, viewChild, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { TranslateModule } from '@ngx-translate/core';
@@ -105,18 +105,15 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
       );
 
       this.filteredOptions$.set(
-        combineLatest([
-        this.inputSearch.changeValue$.pipe(startWith(''), filter(isNonNullable)),
-        this.bOptions$,
-      ]).pipe(
-        map(data => ({
-          search: data[0],
-          list: data[1],
-        })),
-        map(({ search, list }) =>
-          list.filter(item => item.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
+        combineLatest([this.inputSearch.changeValue$.pipe(startWith(''), filter(isNonNullable)), this.bOptions$]).pipe(
+          map(data => ({
+            search: data[0],
+            list: data[1],
+          })),
+          map(({ search, list }) =>
+            list.filter(item => item.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
+          )
         )
-      )
       );
     } else {
       this.filteredOptions$.set(this.bOptions$);
@@ -165,6 +162,13 @@ export class InputChoicesComponent extends TaAbstractInputComponent<InputChoices
       },
     });
   };
+
+  /** La recherche ne survit pas à la fermeture : à la réouverture, la liste repart entière. */
+  public onOverlayClosed() {
+    if (this.inputSearch.value) {
+      this.inputSearch.value = '';
+    }
+  }
 
   public selectNullable(select: boolean) {
     if (!select) {
