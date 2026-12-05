@@ -6,9 +6,9 @@ import { BadgeComponent, ButtonComponent, ContactInformationComponent, EmptyComp
 import { TaBaseComponent, copyTextToClipboard } from "@ta/utils";
 import { FormComponent } from "@ta/form-basic";
 import { TaLazyTranslationService, TranslatePipe } from "@ta/translation";
+import { NgTemplateOutlet } from "@angular/common";
 import { MatBottomSheet } from "@angular/material/bottom-sheet";
 import { BottomSheetTemplateGenericComponent } from "@ta/menu";
-import { NgTemplateOutlet } from "@angular/common";
 import { Validators } from "@angular/forms";
 import { MatMenu, MatMenuTrigger } from "@angular/material/menu";
 import { LocalStorage } from "storage-manager-js";
@@ -690,6 +690,16 @@ var FilterDisplayerComponent = class FilterDisplayerComponent extends TaBaseComp
 			styles: [""],
 			dependencies: [
 				{
+					kind: "directive",
+					type: NgTemplateOutlet,
+					selector: "[ngTemplateOutlet]",
+					inputs: [
+						"ngTemplateOutletContext",
+						"ngTemplateOutlet",
+						"ngTemplateOutletInjector"
+					]
+				},
+				{
 					kind: "component",
 					type: FontIconComponent,
 					selector: "ta-font-icon",
@@ -737,6 +747,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "ta-filter-displayer",
 			imports: [
+				NgTemplateOutlet,
 				FontIconComponent,
 				LayoutFullPanelComponent,
 				FilterContainerComponent,
@@ -1161,6 +1172,16 @@ var SearchDisplayerComponent = class SearchDisplayerComponent extends TaBaseComp
 			styles: [""],
 			dependencies: [
 				{
+					kind: "directive",
+					type: NgTemplateOutlet,
+					selector: "[ngTemplateOutlet]",
+					inputs: [
+						"ngTemplateOutletContext",
+						"ngTemplateOutlet",
+						"ngTemplateOutletInjector"
+					]
+				},
+				{
 					kind: "component",
 					type: FontIconComponent,
 					selector: "ta-font-icon",
@@ -1205,6 +1226,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "ta-search-displayer",
 			imports: [
+				NgTemplateOutlet,
 				FontIconComponent,
 				SearchHistoryDisplayerComponent,
 				ButtonComponent

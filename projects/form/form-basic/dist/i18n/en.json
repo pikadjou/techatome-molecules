@@ -10,6 +10,7 @@
   "address.zipCode": "Postal code",
   "field.invalid": "Invalid value",
   "field.required": "This field is required",
+  "missing-fields": "Complete the fields marked in red to save.",
   "phone.format-error": "Invalid phone number",
   "range-slider.maximum": "{{label}} · maximum",
   "range-slider.minimum": "{{label}} · minimum",

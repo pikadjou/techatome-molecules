@@ -317,6 +317,8 @@ export declare class InputChoicesComponent extends TaAbstractInputComponent<Inpu
   ngAfterViewInit(): void;
   getName$(id: string): Observable<string>;
   refresh: () => void;
+  /** La recherche ne survit pas à la fermeture : à la réouverture, la liste repart entière. */
+  onOverlayClosed(): void;
   selectNullable(select: boolean): void;
   select: (option: {
     id: string;

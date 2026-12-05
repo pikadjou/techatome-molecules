@@ -810,6 +810,15 @@ var BottomSheetTemplateGenericComponent = class BottomSheetTemplateGenericCompon
 			styles: [".bottom-sheet-template-generic{padding:var(--ta-space-sm);padding-bottom:calc(var(--ta-space-sm) + env(safe-area-inset-bottom))}.handler{text-align:center;padding-top:var(--ta-space-xs);padding-bottom:var(--ta-space-sm)}.handler span{display:block;height:4px;width:40px;background-color:#0000004d;border-radius:10px;margin:auto}\n"],
 			dependencies: [{
 				kind: "directive",
+				type: NgTemplateOutlet,
+				selector: "[ngTemplateOutlet]",
+				inputs: [
+					"ngTemplateOutletContext",
+					"ngTemplateOutlet",
+					"ngTemplateOutletInjector"
+				]
+			}, {
+				kind: "directive",
 				type: NgStyle,
 				selector: "[ngStyle]",
 				inputs: ["ngStyle"]
@@ -826,7 +835,7 @@ i0.ɵɵngDeclareClassMetadata({
 		type: Component,
 		args: [{
 			selector: "ta-bottom-sheet-template-generic",
-			imports: [NgStyle],
+			imports: [NgTemplateOutlet, NgStyle],
 			template: "<div class=\"handler\">\n  <span></span>\n</div>\n\n<div\n  class=\"bottom-sheet-template-generic\"\n  [ngStyle]=\"{ 'max-height': this.data.maxHeight ?? 'auto' }\"\n>\n  <ng-template\n    [ngTemplateOutlet]=\"this.data.template\"\n    [ngTemplateOutletContext]=\"this.data.context ?? {}\"\n  ></ng-template>\n</div>\n",
 			styles: [".bottom-sheet-template-generic{padding:var(--ta-space-sm);padding-bottom:calc(var(--ta-space-sm) + env(safe-area-inset-bottom))}.handler{text-align:center;padding-top:var(--ta-space-xs);padding-bottom:var(--ta-space-sm)}.handler span{display:block;height:4px;width:40px;background-color:#0000004d;border-radius:10px;margin:auto}\n"]
 		}]

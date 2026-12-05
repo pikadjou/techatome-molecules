@@ -7,7 +7,7 @@ import deepEqual from "fast-deep-equal";
 import { BehaviorSubject, distinctUntilChanged, filter, of, switchMap, tap } from "rxjs";
 import { ENotificationCode, NotificationInlineComponent } from "@ta/notification";
 import { TaLazyTranslationService, TranslatePipe } from "@ta/translation";
-import { ButtonComponent, LinkComponent, LoaderComponent, TitleComponent } from "@ta/ui";
+import { ButtonComponent, LinkComponent, LoaderComponent, TextComponent, TitleComponent } from "@ta/ui";
 import { Culture, StopPropagationDirective, TaAddressLookupService, TaBaseComponent, extractEnum, getCountryList, isNonNullable, resolveCountryCode, toArray } from "@ta/utils";
 import { CheckboxComponent, ComponentInputComponent, CultureComponent, DatePickerComponent, DropdownComponent, FormLabelComponent, InputChoicesComponent, InputImageComponent, InputImagesComponent, InputLogoComponent, InputPhoneComponent, InputSchemaComponent, LabelComponent, RadioComponent, RangeSliderComponent, RatingComponent, SliderComponent, SwitchComponent, TaAbstractInputComponent, TextBoxComponent, TextareaComponent, TimePickerComponent, ToggleComponent, UploadComponent, WysiswygComponent } from "@ta/form-input";
 import { TranslateService } from "@ngx-translate/core";
@@ -1397,6 +1397,7 @@ var FormComponent = class FormComponent extends TaBaseComponent {
 		this.valid = output();
 		this.isFormValid = output();
 		this.form = signal(new FormGroup({}), ...ngDevMode ? [{ debugName: "form" }] : /* istanbul ignore next */ []);
+		this.invalidSubmitAsked = signal(false, ...ngDevMode ? [{ debugName: "invalidSubmitAsked" }] : /* istanbul ignore next */ []);
 		this._formSubscription = null;
 		TaTranslationForm.getInstance();
 	}
@@ -1428,7 +1429,10 @@ var FormComponent = class FormComponent extends TaBaseComponent {
 		this.valid.emit(this.form().value);
 	}
 	handleInvalidSubmit() {
-		if (!this.isValid()) this.form().markAllAsTouched();
+		if (!this.isValid()) {
+			this.form().markAllAsTouched();
+			this.invalidSubmitAsked.set(true);
+		}
 	}
 	isValid() {
 		return this.form().valid && !this.loader();
@@ -1535,7 +1539,7 @@ var FormComponent = class FormComponent extends TaBaseComponent {
 			usesInheritance: true,
 			usesOnChanges: true,
 			ngImport: i0,
-			template: "<div class=\"form-container flex-full\">\n  <form (ngSubmit)=\"this.onSubmit()\" [formGroup]=\"this.form()\" class=\"flex-column g-space-sm flex-full\">\n    @for (input of this.inputs(); track trackByKey($index, input)) {\n      <div>\n        @if (input.visible$ | async) {\n          <ta-inputs [input]=\"input\"></ta-inputs>\n        }\n      </div>\n    }\n    <!-- Rien à montrer (ni erreur, ni bouton) : pas de bloc vide qui creuse le bas du formulaire. -->\n    @if (this.error().message || this.loader() || (this.canDisplayButton() && this.buttonTitle())) {\n    <div>\n      <ta-notification-inline [message]=\"this.error().message\" [code]=\"this.error().status\" class=\"my-space-sm\">\n        <ta-loader [isLoading]=\"this.loader()\">\n          @if (this.canDisplayButton() && this.buttonTitle()) {\n            <div (click)=\"this.handleInvalidSubmit()\">\n              <ta-button\n                class=\"justify-end\"\n                (action)=\"this.onSubmit()\"\n                [state]=\"!this.isValid() ? 'disabled' : 'classic'\"\n                [stopPropagationActivation]=\"false\"\n                icon=\"check-line\"\n              >\n                {{ this.buttonTitle() | translate }}\n              </ta-button>\n            </div>\n          }\n        </ta-loader>\n      </ta-notification-inline>\n    </div>\n    }\n  </form>\n</div>\n",
+			template: "<div class=\"form-container flex-full\">\n  <form (ngSubmit)=\"this.onSubmit()\" [formGroup]=\"this.form()\" class=\"flex-column g-space-sm flex-full\">\n    @for (input of this.inputs(); track trackByKey($index, input)) {\n      <div>\n        @if (input.visible$ | async) {\n          <ta-inputs [input]=\"input\"></ta-inputs>\n        }\n      </div>\n    }\n    <!-- Rien à montrer (ni erreur, ni bouton) : pas de bloc vide qui creuse le bas du formulaire. -->\n    @if (this.error().message || this.loader() || (this.canDisplayButton() && this.buttonTitle())) {\n    <div>\n      <ta-notification-inline [message]=\"this.error().message\" [code]=\"this.error().status\" class=\"my-space-sm\">\n        <ta-loader [isLoading]=\"this.loader()\">\n          @if (this.canDisplayButton() && this.buttonTitle()) {\n            <div (click)=\"this.handleInvalidSubmit()\">\n              <ta-button\n                class=\"justify-end\"\n                (action)=\"this.onSubmit()\"\n                [state]=\"!this.isValid() ? 'disabled' : 'classic'\"\n                [stopPropagationActivation]=\"false\"\n                icon=\"check-line\"\n              >\n                {{ this.buttonTitle() | translate }}\n              </ta-button>\n            </div>\n            @if (this.invalidSubmitAsked() && !this.form().valid) {\n              <ta-text class=\"justify-end\" size=\"sm\" color=\"secondary\">\n                {{ 'form.missing-fields' | translate }}\n              </ta-text>\n            }\n          }\n        </ta-loader>\n      </ta-notification-inline>\n    </div>\n    }\n  </form>\n</div>\n",
 			styles: [":host{display:flex;flex:1 1 100%}\n"],
 			dependencies: [
 				{
@@ -1608,6 +1612,16 @@ var FormComponent = class FormComponent extends TaBaseComponent {
 					]
 				},
 				{
+					kind: "component",
+					type: TextComponent,
+					selector: "ta-text",
+					inputs: [
+						"size",
+						"isBold",
+						"color"
+					]
+				},
+				{
 					kind: "pipe",
 					type: AsyncPipe,
 					name: "async"
@@ -1637,9 +1651,10 @@ i0.ɵɵngDeclareClassMetadata({
 				LoaderComponent,
 				ButtonComponent,
 				TranslatePipe,
-				InputsComponent
+				InputsComponent,
+				TextComponent
 			],
-			template: "<div class=\"form-container flex-full\">\n  <form (ngSubmit)=\"this.onSubmit()\" [formGroup]=\"this.form()\" class=\"flex-column g-space-sm flex-full\">\n    @for (input of this.inputs(); track trackByKey($index, input)) {\n      <div>\n        @if (input.visible$ | async) {\n          <ta-inputs [input]=\"input\"></ta-inputs>\n        }\n      </div>\n    }\n    <!-- Rien à montrer (ni erreur, ni bouton) : pas de bloc vide qui creuse le bas du formulaire. -->\n    @if (this.error().message || this.loader() || (this.canDisplayButton() && this.buttonTitle())) {\n    <div>\n      <ta-notification-inline [message]=\"this.error().message\" [code]=\"this.error().status\" class=\"my-space-sm\">\n        <ta-loader [isLoading]=\"this.loader()\">\n          @if (this.canDisplayButton() && this.buttonTitle()) {\n            <div (click)=\"this.handleInvalidSubmit()\">\n              <ta-button\n                class=\"justify-end\"\n                (action)=\"this.onSubmit()\"\n                [state]=\"!this.isValid() ? 'disabled' : 'classic'\"\n                [stopPropagationActivation]=\"false\"\n                icon=\"check-line\"\n              >\n                {{ this.buttonTitle() | translate }}\n              </ta-button>\n            </div>\n          }\n        </ta-loader>\n      </ta-notification-inline>\n    </div>\n    }\n  </form>\n</div>\n",
+			template: "<div class=\"form-container flex-full\">\n  <form (ngSubmit)=\"this.onSubmit()\" [formGroup]=\"this.form()\" class=\"flex-column g-space-sm flex-full\">\n    @for (input of this.inputs(); track trackByKey($index, input)) {\n      <div>\n        @if (input.visible$ | async) {\n          <ta-inputs [input]=\"input\"></ta-inputs>\n        }\n      </div>\n    }\n    <!-- Rien à montrer (ni erreur, ni bouton) : pas de bloc vide qui creuse le bas du formulaire. -->\n    @if (this.error().message || this.loader() || (this.canDisplayButton() && this.buttonTitle())) {\n    <div>\n      <ta-notification-inline [message]=\"this.error().message\" [code]=\"this.error().status\" class=\"my-space-sm\">\n        <ta-loader [isLoading]=\"this.loader()\">\n          @if (this.canDisplayButton() && this.buttonTitle()) {\n            <div (click)=\"this.handleInvalidSubmit()\">\n              <ta-button\n                class=\"justify-end\"\n                (action)=\"this.onSubmit()\"\n                [state]=\"!this.isValid() ? 'disabled' : 'classic'\"\n                [stopPropagationActivation]=\"false\"\n                icon=\"check-line\"\n              >\n                {{ this.buttonTitle() | translate }}\n              </ta-button>\n            </div>\n            @if (this.invalidSubmitAsked() && !this.form().valid) {\n              <ta-text class=\"justify-end\" size=\"sm\" color=\"secondary\">\n                {{ 'form.missing-fields' | translate }}\n              </ta-text>\n            }\n          }\n        </ta-loader>\n      </ta-notification-inline>\n    </div>\n    }\n  </form>\n</div>\n",
 			styles: [":host{display:flex;flex:1 1 100%}\n"]
 		}]
 	}],

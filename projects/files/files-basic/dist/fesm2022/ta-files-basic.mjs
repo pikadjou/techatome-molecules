@@ -635,6 +635,16 @@ var FileEditComponent = class FileEditComponent extends TaBaseComponent {
 			dependencies: [
 				{
 					kind: "directive",
+					type: NgTemplateOutlet,
+					selector: "[ngTemplateOutlet]",
+					inputs: [
+						"ngTemplateOutletContext",
+						"ngTemplateOutlet",
+						"ngTemplateOutletInjector"
+					]
+				},
+				{
+					kind: "directive",
 					type: NgClass,
 					selector: "[ngClass]",
 					inputs: ["class", "ngClass"]
@@ -682,6 +692,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "ta-files-edit",
 			imports: [
+				NgTemplateOutlet,
 				NgClass,
 				FontIconComponent,
 				LoaderComponent,

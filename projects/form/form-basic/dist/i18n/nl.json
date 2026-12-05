@@ -10,6 +10,7 @@
   "address.zipCode": "Postcode",
   "field.invalid": "Ongeldige waarde",
   "field.required": "Dit veld is verplicht",
+  "missing-fields": "Vul de rood gemarkeerde velden in om op te slaan.",
   "phone.format-error": "Ongeldig telefoonnummer",
   "range-slider.maximum": "{{label}} · maximum",
   "range-slider.minimum": "{{label}} · minimum",

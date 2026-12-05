@@ -21,6 +21,8 @@ export declare class FormComponent extends TaBaseComponent implements OnInit, On
   valid: import("@angular/core").OutputEmitterRef<{}>;
   isFormValid: import("@angular/core").OutputEmitterRef<boolean>;
   readonly form: import("@angular/core").WritableSignal<FormGroup<any>>;
+  /** Le bouton désactivé a été cliqué : on dit pourquoi rien ne part. */
+  readonly invalidSubmitAsked: import("@angular/core").WritableSignal<boolean>;
   private _formSubscription;
   constructor();
   ngOnInit(): void;

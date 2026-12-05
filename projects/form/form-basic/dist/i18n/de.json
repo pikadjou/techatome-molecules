@@ -10,6 +10,7 @@
   "address.zipCode": "Postleitzahl",
   "field.invalid": "Ungültiger Wert",
   "field.required": "Dieses Feld ist erforderlich",
+  "missing-fields": "Füllen Sie die rot markierten Felder aus, um zu speichern.",
   "phone.format-error": "Ungültige Telefonnummer",
   "range-slider.maximum": "{{label}} · Maximum",
   "range-slider.minimum": "{{label}} · Minimum",

@@ -82,6 +82,7 @@ var TaTranslationService = class TaTranslationService {
 		this.translateService.setDefaultLang(this._config.default);
 		let lang = LocalStorage.get("lang") ?? this.translateService.getBrowserLang() ?? this._config.default;
 		if (!lang || !this._config.supportedLanguages.find((langId) => langId === lang)) lang = this._config.default;
+		const startupLang = lang;
 		this.translateService.use(lang);
 		this._registry.newRegistrationSubscription$.pipe(debounceTime(100), mergeMap(() => this.translateService.reloadLang(this.translateService.currentLang)), takeUntilDestroyed()).subscribe({ next: (translations) => this.translateService.onTranslationChange.emit({
 			lang: this.translateService.currentLang,
@@ -90,6 +91,7 @@ var TaTranslationService = class TaTranslationService {
 		this.translateService.onLangChange.pipe(takeUntilDestroyed()).subscribe(({ lang }) => {
 			if (!LocalStorage.has("lang")) {
 				LocalStorage.set("lang", lang);
+				if (lang !== startupLang) location.reload();
 				return;
 			}
 			if (lang === LocalStorage.get("lang")) return;
