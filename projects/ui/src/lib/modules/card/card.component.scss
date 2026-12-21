@@ -2,6 +2,7 @@
 @use 'ta/utils/mixins/grid';
 @use 'ta/utils/mixins/fonts';
 @use 'ta/utils/mixins/common';
+@use 'ta/utils/mixins/mediaQueriesRanges' as mq;
 
 $spacing: common.get-var(components, card, padding);
 
@@ -90,6 +91,14 @@ $spacing: common.get-var(components, card, padding);
       .content-container {
         @include grid.two-thirds();
         order: 1;
+      }
+
+      // Sous la tablette, un tiers de largeur ne laisse pas la place aux pastilles : la photo passe au-dessus.
+      @include mq.to-key(tablette) {
+        .img-container,
+        .content-container {
+          @include grid.full();
+        }
       }
     }
   }

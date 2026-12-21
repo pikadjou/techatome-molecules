@@ -4,7 +4,7 @@
       "label": "Claude YOLO console",
       "type": "shell",
       "command": "claude", // ou "claude-code" si c'est le nom exact
-      "args": ["--dangerously-skip-permissions"],
+      "args": ["--dangerously-skip-permissions", "--remote-control"],
       "options": {
         "cwd": "${workspaceFolder}"
       },

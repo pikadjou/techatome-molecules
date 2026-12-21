@@ -12,6 +12,17 @@
   gap: common.get-var(space, sm);
 }
 
+// Le cadre porte l'image et son bouton de suppression, posé sur le coin.
+.logo-frame {
+  position: relative;
+}
+
+.logo-remove {
+  position: absolute;
+  top: common.get-var(space, xs);
+  right: common.get-var(space, xs);
+}
+
 .logo-preview {
   position: relative;
   width: 120px;
@@ -109,6 +120,8 @@
   @include flex.align-center();
   @include flex.justify-center();
   gap: common.get-var(space, sm);
+  box-sizing: border-box;
+  padding: common.get-var(space, sm);
   color: common.get-var(text, tertiary);
   transition: color 0.2s ease;
 
@@ -118,5 +131,10 @@
 }
 
 .logo-placeholder-text {
+  // Un mot plus long que le cadre se coupe au lieu d'en sortir.
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   @include fonts.fontSizeBody(sm, true);
 }

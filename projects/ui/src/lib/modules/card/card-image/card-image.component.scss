@@ -30,6 +30,8 @@
 .img-overlay {
   display: flex;
   flex-wrap: wrap;
+  // Une pastille garde sa hauteur à côté d'un bouton plus haut qu'elle.
+  align-items: center;
   gap: common.get-var(space, xs);
   pointer-events: auto;
 

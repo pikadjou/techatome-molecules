@@ -33,6 +33,9 @@ export class MainMenuComponent extends TaBaseComponent {
 
   direction = input<'horizontal' | 'vertical'>('vertical');
 
+  /** Force le menu replié (burger) au-delà du mobile, quand les entrées ne tiennent pas sur la largeur. */
+  collapsed = input<boolean>(false);
+
   private _sharedMenu = inject(TaSharedMenuService);
 
   /** Suit la largeur de l'écran : `breakpoints.isMobile` n'est lu qu'une fois, au chargement. */

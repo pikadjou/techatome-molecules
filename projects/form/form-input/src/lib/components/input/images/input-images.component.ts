@@ -12,6 +12,7 @@ import { canTakePhoto, isNonNullable, pickImages, takePhoto } from '@ta/utils';
 
 import { TaTranslationInput } from '../../../translation.service';
 import { TaAbstractInputComponent } from '../../abstract.component';
+import { InputErrorComponent } from '../../input-layout/input-error/input-error.component';
 import { FormLabelComponent } from '../../label/label.component';
 
 @Component({
@@ -22,6 +23,7 @@ import { FormLabelComponent } from '../../label/label.component';
     ButtonComponent,
     FontIconComponent,
     FormLabelComponent,
+    InputErrorComponent,
     LoaderComponent,
     TaOverlayPanelComponent,
     TranslatePipe,

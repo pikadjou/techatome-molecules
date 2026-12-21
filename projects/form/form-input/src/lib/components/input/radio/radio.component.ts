@@ -7,13 +7,14 @@ import { TaSizes } from '@ta/styles';
 import { TranslatePipe } from '@ta/translation';
 
 import { TaAbstractInputComponent } from '../../abstract.component';
+import { InputErrorComponent } from '../../input-layout/input-error/input-error.component';
 import { FormLabelComponent } from '../../label/label.component';
 
 @Component({
   selector: 'ta-input-radio',
   templateUrl: './radio.component.html',
   styleUrl: './radio.component.scss',
-  imports: [NgClass, AsyncPipe, LocalIconComponent, FormLabelComponent, TranslatePipe],
+  imports: [NgClass, AsyncPipe, LocalIconComponent, FormLabelComponent, InputErrorComponent, TranslatePipe],
 })
 export class RadioComponent extends TaAbstractInputComponent<InputRadio<any>> {
   constructor() {

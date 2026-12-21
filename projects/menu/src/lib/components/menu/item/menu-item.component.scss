@@ -146,6 +146,8 @@
   .ending-icon-container {
     @include flex.align-center();
     justify-content: flex-end;
+    // Le chevron ne compte que pour la hauteur d'une ligne de libellé : l'item garde la taille de ses voisins.
+    height: common.get-var(space, md);
   }
 }
 
@@ -162,6 +164,13 @@
 
   .icon {
     color: common.get-var(icon, invert, secondary);
+  }
+
+  // Le chevron se loge dans la marge droite de l'item : il ne réclame ni ligne ni largeur de plus.
+  .ending-icon-container {
+    justify-content: center;
+    width: common.get-var(space, md);
+    margin-right: calc(common.get-var(space, md) * -1);
   }
 
   &:hover:not(.active) {

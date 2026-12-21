@@ -2,7 +2,7 @@
   <ta-logo class="oneline" [type]="'oneline'"></ta-logo>
 </ng-template>
 
-@if (this.isMobileView()) {
+@if (this.isMobileView() || this.collapsed()) {
   <!-- Mobile layout with custom panel -->
   @if (this.isPanelOpen()) {
     <div class="mobile-backdrop" (click)="this.closeMobilePanel()"></div>

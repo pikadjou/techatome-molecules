@@ -42,7 +42,7 @@
           [isOpen]="true"
           [input]="this.inputSearch"
           [onFocus]="this.searchFocus"
-          [autoFocus]="true"
+          [autoFocus]="this.input().onlyTemplate !== true"
           [standalone]="true"
           class="m-space-sm"
         ></ta-search-field>
@@ -92,7 +92,7 @@
           [isOpen]="true"
           [input]="this.inputSearch"
           [onFocus]="this.searchFocus"
-          [autoFocus]="true"
+          [autoFocus]="this.input().onlyTemplate !== true"
           class="m-space-sm"
           [standalone]="true"
         ></ta-search-field>
