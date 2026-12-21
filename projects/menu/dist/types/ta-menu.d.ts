@@ -162,6 +162,8 @@ export declare class MainMenuComponent extends TaBaseComponent {
   menuUser: import("@angular/core").InputSignal<Menu<import("@ta/menu").MenuBase> | undefined>;
   userMenuTemplate: import("@angular/core").InputSignal<TemplateRef<any> | undefined>;
   direction: import("@angular/core").InputSignal<"horizontal" | "vertical">;
+  /** Force le menu replié (burger) au-delà du mobile, quand les entrées ne tiennent pas sur la largeur. */
+  collapsed: import("@angular/core").InputSignal<boolean>;
   private _sharedMenu;
   /** Suit la largeur de l'écran : `breakpoints.isMobile` n'est lu qu'une fois, au chargement. */
   readonly isMobileView: import("@angular/core").Signal<boolean>;
@@ -199,6 +201,11 @@ export declare class MainMenuComponent extends TaBaseComponent {
     };
     "direction": {
       "alias": "direction";
+      "required": false;
+      "isSignal": true;
+    };
+    "collapsed": {
+      "alias": "collapsed";
       "required": false;
       "isSignal": true;
     };

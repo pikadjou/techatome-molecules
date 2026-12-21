@@ -13,6 +13,7 @@ import { TaOverlayPanelComponent } from "@ta/ui";
 import { TaSizes } from "@ta/styles";
 import { DocumentDto } from "@ta/services";
 import { EditorInputSavedData } from "@ta/wysiswyg";
+import { TaLazyTranslationService } from "@ta/translation";
 export declare abstract class TaAbstractInputComponent<C extends InputBase<any>, V = unknown> extends TaBaseComponent implements OnInit, AfterViewInit, OnDestroy {
   input: import("@angular/core").InputSignal<C>;
   matcher: import("@angular/core").InputSignal<ErrorStateMatcher>;
@@ -440,4 +441,9 @@ export interface TaFormProviderOptions {
   googleMapsApiKey: string;
 }
 export declare const provideForm: (options: TaFormProviderOptions) => Provider;
+export declare class TaTranslationInput extends TaLazyTranslationService {
+  constructor();
+  static ɵfac: i0.ɵɵFactoryDeclaration<TaTranslationInput, never>;
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
 export {};

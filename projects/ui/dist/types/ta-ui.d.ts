@@ -11,6 +11,7 @@ import { TaWebPushService, WebPushPermission } from "@ta/capacitor";
 import { MatDrawer } from "@angular/material/sidenav";
 import { ConnectedPosition } from "@angular/cdk/overlay";
 import { TaBaseService } from "@ta/server";
+import { TaLazyTranslationService } from "@ta/translation";
 export declare class TaTreeChildrenComponent {
   static ɵfac: i0.ɵɵFactoryDeclaration<TaTreeChildrenComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<TaTreeChildrenComponent, "ta-tree-children", never, {}, {}, never, ["*"], true, never>;
@@ -2905,5 +2906,10 @@ export declare class TaOverlayPanelComponent extends TaBaseComponent implements 
   }, {
     "closed": "closed";
   }, ["triggerTpl", "contentTpl"], never, true, never>;
+}
+export declare class TaTranslationUI extends TaLazyTranslationService {
+  constructor();
+  static ɵfac: i0.ɵɵFactoryDeclaration<TaTranslationUI, never>;
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>;
 }
 export { TaOverlayService as OverlayService, TemplateModalContainerComponent as TemplateModalContainer };
