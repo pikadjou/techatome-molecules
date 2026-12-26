@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { Component, Directive, Injectable, InjectionToken, Pipe, TemplateRef, ViewContainerRef, effect, inject, input, output, signal } from "@angular/core";
+import { Component, Directive, Injectable, InjectionToken, LOCALE_ID, Pipe, TemplateRef, ViewContainerRef, effect, inject, input, output, signal } from "@angular/core";
 import { DomSanitizer } from "@angular/platform-browser";
 import { Location } from "@angular/common";
 import { ActivatedRoute, Router, convertToParamMap } from "@angular/router";
@@ -506,8 +506,18 @@ i0.ɵɵngDeclareClassMetadata({
 	}]
 });
 var PluralTranslatePipe = class PluralTranslatePipe {
+	constructor() {
+		this._rules = this._rulesOf(inject(LOCALE_ID));
+	}
 	transform(key, number) {
-		return `${key}.${number == 0 || number == 1 ? "one" : "plural"}`;
+		return `${key}.${this._rules.select(Number(number)) === "one" ? "one" : "plural"}`;
+	}
+	_rulesOf(locale) {
+		try {
+			return new Intl.PluralRules(locale);
+		} catch {
+			return new Intl.PluralRules("en");
+		}
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
