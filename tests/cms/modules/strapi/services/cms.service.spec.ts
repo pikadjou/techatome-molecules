@@ -1,8 +1,7 @@
-import { TestBed } from '@angular/core/testing';
-import { LOCALE_ID } from '@angular/core';
-
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { LOCALE_ID } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 
 import { TaCmsService } from '@lib/cms/modules/strapi/services/cms.service';
 
@@ -12,7 +11,7 @@ describe('TaCmsService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         TaCmsService,
         { provide: LOCALE_ID, useValue: 'fr' },

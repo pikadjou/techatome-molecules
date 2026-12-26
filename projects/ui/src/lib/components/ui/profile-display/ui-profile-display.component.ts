@@ -1,44 +1,48 @@
-import { FontIconComponent } from "@ta/icons";
-import { Component, input } from "@angular/core";
-import { TranslateModule } from "@ngx-translate/core";
+import { Component, input } from '@angular/core';
 
-import { UserLogoComponent, UserLogoData } from "../user-logo/user-logo.component";
-import { TitleComponent } from "../title/title.component";
-import { ButtonComponent } from "../button/button.component";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { TaTranslationUI } from "../../../translation.service";
+import { FontIconComponent } from '@ta/icons';
+
+import { TaTranslationUI } from '../../../translation.service';
+import { ButtonComponent } from '../button/button.component';
+import { TitleComponent } from '../title/title.component';
+import { UserLogoComponent, UserLogoData } from '../user-logo/user-logo.component';
 
 @Component({
-  selector: "ta-ui-profile-display",
-  templateUrl: "./ui-profile-display.component.html",
-  styleUrl: "./ui-profile-display.component.scss",
-  standalone: true,
-  imports: [
-    FontIconComponent,
-    TranslateModule,
-    UserLogoComponent,
-    TitleComponent,
-    ButtonComponent,
-  ],
+  selector: 'ta-ui-profile-display',
+  templateUrl: './ui-profile-display.component.html',
+  styleUrl: './ui-profile-display.component.scss',
+  imports: [FontIconComponent, TranslateModule, UserLogoComponent, TitleComponent, ButtonComponent],
 })
 export class UiProfileDisplayComponent {
   label = input.required<string>();
 
-  userLogo = input<{
-    user: UserLogoData;
-    size?: number;
-  } | undefined>(undefined);
+  userLogo = input<
+    | {
+        user: UserLogoData;
+        size?: number;
+      }
+    | undefined
+  >(undefined);
 
-  ctas = input<{
+  ctas = input<
+    | {
         icon?: string;
         label?: string;
         callback: () => void;
-      }[] | null | undefined>(undefined);
+      }[]
+    | null
+    | undefined
+  >(undefined);
 
-  sideIcon = input<{
-    icon: string;
-    callback: () => void;
-  } | undefined>(undefined);
+  sideIcon = input<
+    | {
+        icon: string;
+        callback: () => void;
+      }
+    | undefined
+  >(undefined);
 
   constructor() {
     TaTranslationUI.getInstance();

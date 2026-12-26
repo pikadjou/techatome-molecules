@@ -1,21 +1,21 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ChangeDetectionStrategy, Component, TemplateRef, ViewChild } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { InputPanel, InputTextBox } from '@ta/form-model';
-import { TaGraphService, TaStrapiService, TaServerSevice } from '@ta/server';
+import { TaGraphService, TaServerSevice, TaStrapiService } from '@ta/server';
 import { TaTranslationRegistryService } from '@ta/translation';
 
 import { PanelComponent } from '@lib/form-basic/components/input/panel/panel.component';
 
 @Component({
-  standalone: true,
   imports: [PanelComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #inputsTpl let-input="input">
       <div class="mock-input">{{ input?.key }}</div>

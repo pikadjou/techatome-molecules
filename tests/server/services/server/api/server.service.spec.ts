@@ -1,10 +1,10 @@
-import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
 
+import { RequestMap } from '@lib/server/services/server/api/requestMap';
 import { SERVER_CONFIG_KEY, TaServerSevice } from '@lib/server/services/server/api/server.service';
 import { Request } from '@lib/server/services/server/request';
-import { RequestMap } from '@lib/server/services/server/api/requestMap';
 
 describe('TaServerSevice', () => {
   let service: TaServerSevice;
@@ -19,7 +19,7 @@ describe('TaServerSevice', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         TaServerSevice,
         { provide: SERVER_CONFIG_KEY, useValue: mockConfig },
@@ -85,7 +85,7 @@ describe('TaServerSevice', () => {
       const subject = service.request(request);
       subject.subscribe();
 
-      const req = httpMock.expectOne((r) => r.url.includes('/api/test'));
+      const req = httpMock.expectOne(r => r.url.includes('/api/test'));
       expect(req.request.method).toBe('GET');
       req.flush({ Status: 200, Content: { data: 'test' } });
     });
@@ -101,7 +101,7 @@ describe('TaServerSevice', () => {
       const subject = service.request(request);
       subject.subscribe();
 
-      const req = httpMock.expectOne((r) => r.url.includes('/api/test'));
+      const req = httpMock.expectOne(r => r.url.includes('/api/test'));
       expect(req.request.method).toBe('POST');
       req.flush({ Status: 200, Content: { id: 1 } });
     });
@@ -135,7 +135,7 @@ describe('TaServerSevice', () => {
 
       service.isAuthenticated = true;
 
-      const req = httpMock.expectOne((r) => r.url.includes('/api/test'));
+      const req = httpMock.expectOne(r => r.url.includes('/api/test'));
       expect(req.request.method).toBe('GET');
       req.flush({ Status: 200, Content: {} });
     });

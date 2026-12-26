@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ButtonToolComponent } from "@ta/ui";
+import { ButtonToolComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-button-tool-sizes",
+  selector: 'app-ex-ta-button-tool-sizes',
   imports: [ButtonToolComponent],
   template: `
     <ta-button-tool icon="settings" size="xs"></ta-button-tool>
@@ -22,8 +21,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaButtonToolSizesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-button-tool-states",
+  selector: 'app-ex-ta-button-tool-states',
   imports: [ButtonToolComponent],
   template: `
     <ta-button-tool icon="edit" size="lg" state="classic" (action)="this.clicks = this.clicks + 1"></ta-button-tool>
@@ -41,8 +39,7 @@ export class TaButtonToolStatesExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-button-tool-readonly",
+  selector: 'app-ex-ta-button-tool-readonly',
   imports: [ButtonToolComponent],
   template: `
     <ta-button-tool icon="save" size="lg" [readonly]="false" (action)="this.clicks = this.clicks + 1"></ta-button-tool>
@@ -61,22 +58,24 @@ export class TaButtonToolReadonlyExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-button-tool",
-  group: "Boutons",
-  summary: "Bouton icône seul, en sept tailles et trois états, avec un blocage natif distinct via `readonly`.",
+  id: 'ta-button-tool',
+  group: 'Boutons',
+  summary: 'Bouton icône seul, en sept tailles et trois états, avec un blocage natif distinct via `readonly`.',
   examples: [
-    { title: "Tailles", description: "Les sept valeurs de `size`.", component: TaButtonToolSizesExample },
+    { title: 'Tailles', description: 'Les sept valeurs de `size`.', component: TaButtonToolSizesExample },
     {
-      title: "États",
-      description: "`disabled` et `inactive` bloquent l'émission de `action` à l'identique ; ils ne diffèrent que par leur couleur.",
+      title: 'États',
+      description:
+        "`disabled` et `inactive` bloquent l'émission de `action` à l'identique ; ils ne diffèrent que par leur couleur.",
       component: TaButtonToolStatesExample,
     },
     {
-      title: "Lecture seule",
-      description: "`readonly` désactive le `<button>` natif (le clic n'atteint jamais `handleClick()`), à la différence de `state` qui laisse le clic passer et l'ignore.",
+      title: 'Lecture seule',
+      description:
+        "`readonly` désactive le `<button>` natif (le clic n'atteint jamais `handleClick()`), à la différence de `state` qui laisse le clic passer et l'ignore.",
       component: TaButtonToolReadonlyExample,
     },
   ],
   notes:
-    "`type` n'accepte que la valeur `\"primary\"` (union à un seul membre) : pas de variante à démontrer. `stopPropagationActivation` (`true` par défaut) empêche le clic de remonter à un conteneur cliquable englobant (ex. une ligne de tableau) ; non démontrable isolément, sans effet visuel propre.",
+    '`type` n\'accepte que la valeur `"primary"` (union à un seul membre) : pas de variante à démontrer. `stopPropagationActivation` (`true` par défaut) empêche le clic de remonter à un conteneur cliquable englobant (ex. une ligne de tableau) ; non démontrable isolément, sans effet visuel propre.',
 };

@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TaTreeChildrenComponent, TaTreeContainerComponent, TaTreeItemComponent } from "@ta/ui";
+import { TaTreeChildrenComponent, TaTreeContainerComponent, TaTreeItemComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-tree-container-regions",
+  selector: 'app-ex-ta-tree-container-regions',
   imports: [TaTreeChildrenComponent, TaTreeContainerComponent, TaTreeItemComponent],
   template: `
     <ta-tree-container>
@@ -30,8 +29,8 @@ import { ComponentDemo } from "../../demo.types";
 export class TaTreeContainerRegionsExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-tree-container",
-  group: "Arbre",
+  id: 'ta-tree-container',
+  group: 'Arbre',
   summary: "Conteneur racine d'un arbre : enveloppe une hiérarchie de `ta-tree-item`, sans logique propre.",
-  examples: [{ title: "Hiérarchie de régions", layout: "stack", component: TaTreeContainerRegionsExample }],
+  examples: [{ title: 'Hiérarchie de régions', layout: 'stack', component: TaTreeContainerRegionsExample }],
 };

@@ -1,27 +1,26 @@
-import { NgClass } from "@angular/common";
-import { Component, input, output } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input, output } from '@angular/core';
 
-import { FontIconComponent } from "@ta/icons";
-import { TaSizes, TaState } from "@ta/styles";
-import { StopPropagationDirective } from "@ta/utils";
+import { FontIconComponent } from '@ta/icons';
+import { TaSizes, TaState } from '@ta/styles';
+import { StopPropagationDirective } from '@ta/utils';
 
 @Component({
-  selector: "ta-copy-link-button",
-  templateUrl: "./copy-link-button.component.html",
-  styleUrl: "./copy-link-button.component.scss",
-  standalone: true,
+  selector: 'ta-copy-link-button',
+  templateUrl: './copy-link-button.component.html',
+  styleUrl: './copy-link-button.component.scss',
   imports: [NgClass, FontIconComponent, StopPropagationDirective],
 })
 export class CopyLinkButtonComponent {
   /**
    * Button state
    */
-  state = input<TaState>("classic");
+  state = input<TaState>('classic');
 
   /**
    * Button size
    */
-  size = input<"small" | "medium" | "large">("medium");
+  size = input<'small' | 'medium' | 'large'>('medium');
 
   /**
    * Text to copy to clipboard
@@ -38,7 +37,7 @@ export class CopyLinkButtonComponent {
   constructor() {}
 
   public async handleClick() {
-    if (this.state() !== "classic") {
+    if (this.state() !== 'classic') {
       return;
     }
 
@@ -51,13 +50,13 @@ export class CopyLinkButtonComponent {
   }
 
   private _sizeMap: Record<string, TaSizes> = {
-    small: "sm",
-    medium: "md",
-    large: "lg",
+    small: 'sm',
+    medium: 'md',
+    large: 'lg',
   };
 
   public getIconSize(): TaSizes {
-    return this._sizeMap[this.size()] || "md";
+    return this._sizeMap[this.size()] || 'md';
   }
 
   public getClass() {

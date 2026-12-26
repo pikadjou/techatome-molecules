@@ -1,5 +1,5 @@
-<ta-input-layout [input]="this.input">
-  <div class="range-slider" [class.is-disabled]="this.input.disabled">
+<ta-input-layout [input]="this.input()">
+  <div class="range-slider" [class.is-disabled]="this.input().disabled">
     <div class="range-slider-values" aria-hidden="true">
       <span class="range-slider-value">{{ this.lowLabel() }}</span>
       <span class="range-slider-value">{{ this.highLabel() }}</span>
@@ -14,22 +14,22 @@
         #focusedElement
         type="range"
         class="range-slider-input"
-        [min]="this.input.min"
-        [max]="this.input.max"
-        [step]="this.input.step"
-        [disabled]="this.input.disabled || this.input.readonly"
-        [attr.aria-label]="'form.range-slider.minimum' | translate: { label: (this.input.label | translate) }"
+        [min]="this.input().min"
+        [max]="this.input().max"
+        [step]="this.input().step"
+        [disabled]="this.input().disabled || this.input().readonly"
+        [attr.aria-label]="'form.range-slider.minimum' | translate: { label: (this.input().label | translate) }"
         [ngModel]="this.first()"
         (ngModelChange)="this.onFirst($event)"
       />
       <input
         type="range"
         class="range-slider-input"
-        [min]="this.input.min"
-        [max]="this.input.max"
-        [step]="this.input.step"
-        [disabled]="this.input.disabled || this.input.readonly"
-        [attr.aria-label]="'form.range-slider.maximum' | translate: { label: (this.input.label | translate) }"
+        [min]="this.input().min"
+        [max]="this.input().max"
+        [step]="this.input().step"
+        [disabled]="this.input().disabled || this.input().readonly"
+        [attr.aria-label]="'form.range-slider.maximum' | translate: { label: (this.input().label | translate) }"
         [ngModel]="this.second()"
         (ngModelChange)="this.onSecond($event)"
       />

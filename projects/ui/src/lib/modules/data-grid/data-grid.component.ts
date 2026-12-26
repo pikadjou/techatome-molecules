@@ -9,7 +9,6 @@ export type DataGridOrientation = 'row' | 'stack' | 'fact';
   selector: 'ta-data-grid',
   templateUrl: './data-grid.component.html',
   styleUrl: './data-grid.component.scss',
-  standalone: true,
   imports: [NgClass],
 })
 export class DataGridComponent {

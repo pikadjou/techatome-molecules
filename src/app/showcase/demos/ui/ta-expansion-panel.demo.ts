@@ -1,12 +1,11 @@
-import { Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 
-import { ExpansionPanelInput, TaExpansionPanelComponent } from "@ta/ui";
+import { ExpansionPanelInput, TaExpansionPanelComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-expansion-panel-sections",
+  selector: 'app-ex-ta-expansion-panel-sections',
   imports: [TaExpansionPanelComponent],
   template: `
     <ta-expansion-panel [templates]="this.panels"></ta-expansion-panel>
@@ -27,10 +26,10 @@ export class TaExpansionPanelSectionsExample implements OnInit {
   // `templates` attend des `TemplateRef`, capturables seulement via `@ViewChild` —
   // ici `{ static: true }` car ces `ng-template` de premier niveau ne dépendent
   // d'aucune directive structurelle, donc résolus avant `ngOnInit`.
-  @ViewChild("titleInfo", { static: true }) private _titleInfo!: TemplateRef<unknown>;
-  @ViewChild("contentInfo", { static: true }) private _contentInfo!: TemplateRef<unknown>;
-  @ViewChild("titleBilling", { static: true }) private _titleBilling!: TemplateRef<unknown>;
-  @ViewChild("contentBilling", { static: true }) private _contentBilling!: TemplateRef<unknown>;
+  @ViewChild('titleInfo', { static: true }) private _titleInfo!: TemplateRef<unknown>;
+  @ViewChild('contentInfo', { static: true }) private _contentInfo!: TemplateRef<unknown>;
+  @ViewChild('titleBilling', { static: true }) private _titleBilling!: TemplateRef<unknown>;
+  @ViewChild('contentBilling', { static: true }) private _contentBilling!: TemplateRef<unknown>;
 
   panels: ExpansionPanelInput[] = [];
 
@@ -43,15 +42,15 @@ export class TaExpansionPanelSectionsExample implements OnInit {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-expansion-panel",
-  group: "Conteneurs",
-  summary: "Accordéon Material : une entrée `templates`, un couple `{ title, content }` de `TemplateRef` par panneau.",
+  id: 'ta-expansion-panel',
+  group: 'Conteneurs',
+  summary: 'Accordéon Material : une entrée `templates`, un couple `{ title, content }` de `TemplateRef` par panneau.',
   examples: [
     {
-      title: "Sections",
-      layout: "stack",
+      title: 'Sections',
+      layout: 'stack',
       description:
-        "Deux panneaux Material qui se déplient et se replient indépendamment, mais restent vides : voir « Bug de bibliothèque vérifié » ci-dessous.",
+        'Deux panneaux Material qui se déplient et se replient indépendamment, mais restent vides : voir « Bug de bibliothèque vérifié » ci-dessous.',
       component: TaExpansionPanelSectionsExample,
     },
   ],

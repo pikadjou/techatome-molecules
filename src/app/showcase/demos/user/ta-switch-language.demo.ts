@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TaTranslationService } from "@ta/translation";
-import { TextComponent } from "@ta/ui";
-import { SwitchLanguageComponent, TA_LANGUAGES, TaLanguageConfig } from "@ta/user";
+import { TaTranslationService } from '@ta/translation';
+import { TextComponent } from '@ta/ui';
+import { SwitchLanguageComponent, TA_LANGUAGES, TaLanguageConfig } from '@ta/user';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 const DEMO_LANGUAGES: TaLanguageConfig[] = [
-  { id: "fr", name: "Français" },
-  { id: "en", name: "English" },
+  { id: 'fr', name: 'Français' },
+  { id: 'en', name: 'English' },
 ];
 
 /**
@@ -19,7 +19,7 @@ const DEMO_LANGUAGES: TaLanguageConfig[] = [
  */
 class DemoTranslationService {
   getLanguage(): string {
-    return "fr";
+    return 'fr';
   }
 
   use(_lang: string): void {
@@ -28,8 +28,7 @@ class DemoTranslationService {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-switch-language-modes",
+  selector: 'app-ex-ta-switch-language-modes',
   imports: [SwitchLanguageComponent, TextComponent],
   providers: [
     { provide: TA_LANGUAGES, useValue: DEMO_LANGUAGES },
@@ -54,13 +53,15 @@ class DemoTranslationService {
 export class TaSwitchLanguageModesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-switch-language",
-  group: "Authentification",
-  summary: "Sélecteur de langue, dans l'une de trois présentations : liste de pastilles en ligne, menu déroulant ou panneau modal.",
+  id: 'ta-switch-language',
+  group: 'Authentification',
+  summary:
+    "Sélecteur de langue, dans l'une de trois présentations : liste de pastilles en ligne, menu déroulant ou panneau modal.",
   examples: [
     {
       title: "Modes d'affichage",
-      description: "`mode` accepte `inline` (liste de pastilles, l'une active), `dropdown` (déclencheur + panneau ancré) et `modal` (déclencheur + panneau superposé). `dropdown` et `modal` s'ouvrent au clic sur le déclencheur ; ils sont montrés ici fermés.",
+      description:
+        "`mode` accepte `inline` (liste de pastilles, l'une active), `dropdown` (déclencheur + panneau ancré) et `modal` (déclencheur + panneau superposé). `dropdown` et `modal` s'ouvrent au clic sur le déclencheur ; ils sont montrés ici fermés.",
       component: TaSwitchLanguageModesExample,
     },
   ],

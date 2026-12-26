@@ -1,12 +1,17 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { CardComponent, CardContentComponent, CardHeaderComponent, CardImageComponent, CardTitleComponent } from "@ta/ui";
+import {
+  CardComponent,
+  CardContentComponent,
+  CardHeaderComponent,
+  CardImageComponent,
+  CardTitleComponent,
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-image-src",
+  selector: 'app-ex-ta-card-image-src',
   imports: [CardComponent, CardContentComponent, CardHeaderComponent, CardImageComponent, CardTitleComponent],
   template: `
     <ta-card>
@@ -29,8 +34,9 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCardImageSrcExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-card-image",
-  group: "Cartes",
-  summary: "Image en tête d'une carte : `src` (chaîne, vide par défaut) est liée directement à l'attribut `src` de la balise `<img>`.",
-  examples: [{ title: "Deux images", component: TaCardImageSrcExample }],
+  id: 'ta-card-image',
+  group: 'Cartes',
+  summary:
+    "Image en tête d'une carte : `src` (chaîne, vide par défaut) est liée directement à l'attribut `src` de la balise `<img>`.",
+  examples: [{ title: 'Deux images', component: TaCardImageSrcExample }],
 };

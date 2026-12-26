@@ -7,7 +7,6 @@ import { ColorType, TaSizes } from '@ta/styles';
   selector: 'ta-bullet',
   templateUrl: './bullet.component.html',
   styleUrl: './bullet.component.scss',
-  standalone: true,
   imports: [NgClass],
 })
 export class BulletComponent {

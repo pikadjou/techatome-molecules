@@ -1,14 +1,13 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { Department } from "./interface";
-import { DepartmentIconListComponent } from "./department-icon-list/department-icon-list.component";
-import { DepartmentProfessionsComponent } from "./professions/professions.component";
+import { DepartmentIconListComponent } from './department-icon-list/department-icon-list.component';
+import { Department } from './interface';
+import { DepartmentProfessionsComponent } from './professions/professions.component';
 
 @Component({
-  selector: "ta-departments",
-  templateUrl: "./departments.component.html",
-  styleUrl: "./departments.component.scss",
-  standalone: true,
+  selector: 'ta-departments',
+  templateUrl: './departments.component.html',
+  styleUrl: './departments.component.scss',
   imports: [DepartmentIconListComponent, DepartmentProfessionsComponent],
 })
 export class DepartmentsComponent {

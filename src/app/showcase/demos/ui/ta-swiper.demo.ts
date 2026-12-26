@@ -1,17 +1,19 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { SwiperComponent } from "@ta/ui";
+import { SwiperComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-swiper-scroll",
+  selector: 'app-ex-ta-swiper-scroll',
   imports: [SwiperComponent],
   template: `
     <ta-swiper>
       @for (label of this.slides; track label) {
-        <div style="display: inline-block; width: 160px; margin-right: 16px; vertical-align: top" class="p-space-md bdr-radius-rounded">
+        <div
+          style="display: inline-block; width: 160px; margin-right: 16px; vertical-align: top"
+          class="p-space-md bdr-radius-rounded"
+        >
           {{ label }}
         </div>
       }
@@ -20,18 +22,20 @@ import { ComponentDemo } from "../../demo.types";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaSwiperScrollExample {
-  readonly slides = ["Slide 1", "Slide 2", "Slide 3", "Slide 4", "Slide 5"];
+  readonly slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5'];
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-swiper",
-  group: "Conteneurs",
-  summary: "Conteneur à défilement horizontal, sans aucune entrée : c'est le contenu projeté qui porte la mise en page.",
+  id: 'ta-swiper',
+  group: 'Conteneurs',
+  summary:
+    "Conteneur à défilement horizontal, sans aucune entrée : c'est le contenu projeté qui porte la mise en page.",
   examples: [
     {
-      title: "Défilement horizontal",
-      layout: "stack",
-      description: "Le conteneur applique `overflow-x: auto; white-space: nowrap` ; les enfants doivent être `inline-block` pour s'aligner côte à côte plutôt que de s'empiler.",
+      title: 'Défilement horizontal',
+      layout: 'stack',
+      description:
+        "Le conteneur applique `overflow-x: auto; white-space: nowrap` ; les enfants doivent être `inline-block` pour s'aligner côte à côte plutôt que de s'empiler.",
       component: TaSwiperScrollExample,
     },
   ],

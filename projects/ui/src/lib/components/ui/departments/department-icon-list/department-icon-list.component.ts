@@ -1,12 +1,11 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { Department } from "../interface";
+import { Department } from '../interface';
 
 @Component({
-  selector: "ta-department-icon-list",
-  templateUrl: "./department-icon-list.component.html",
-  styleUrl: "./department-icon-list.component.scss",
-  standalone: true,
+  selector: 'ta-department-icon-list',
+  templateUrl: './department-icon-list.component.html',
+  styleUrl: './department-icon-list.component.scss',
   imports: [],
 })
 export class DepartmentIconListComponent {

@@ -10,3 +10,4 @@ export * from './lib/modules/container/public-api';
 export * from './lib/modules/data-grid/public-api';
 export * from './lib/modules/list/public-api';
 export * from './lib/modules/overlay-panel/public-api';
+export * from './lib/translation.service';

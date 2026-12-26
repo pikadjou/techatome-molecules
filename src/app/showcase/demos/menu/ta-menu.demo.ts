@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { Menu, MenuComponent, MenuIcon } from "@ta/menu";
+import { Menu, MenuComponent, MenuIcon } from '@ta/menu';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-menu-containers",
+  selector: 'app-ex-ta-menu-containers',
   imports: [MenuComponent],
   template: `
     <div class="flex-row g-space-xl">
@@ -33,15 +32,14 @@ import { ComponentDemo } from "../../demo.types";
 export class TaMenuContainersExample {
   readonly menu = new Menu<MenuIcon>({
     elements: [
-      new MenuIcon({ key: "home", label: "Accueil", icon: "home" }),
-      new MenuIcon({ key: "contacts", label: "Contacts", icon: "person" }),
+      new MenuIcon({ key: 'home', label: 'Accueil', icon: 'home' }),
+      new MenuIcon({ key: 'contacts', label: 'Contacts', icon: 'person' }),
     ],
   });
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-menu-main-with-badge",
+  selector: 'app-ex-ta-menu-main-with-badge',
   imports: [MenuComponent],
   template: `
     <div style="max-width: 420px">
@@ -52,35 +50,35 @@ export class TaMenuContainersExample {
 })
 export class TaMenuMainWithBadgeExample {
   readonly menu = new Menu<MenuIcon>({
-    direction: "horizontal",
+    direction: 'horizontal',
     elements: [
-      new MenuIcon({ key: "home", label: "Tableau de bord", icon: "home" }),
+      new MenuIcon({ key: 'home', label: 'Tableau de bord', icon: 'home' }),
       new MenuIcon({
-        key: "notifications",
-        label: "Notifications",
-        icon: "notifications",
+        key: 'notifications',
+        label: 'Notifications',
+        icon: 'notifications',
         options: { notificationBadge: { label: 3 } },
       }),
-      new MenuIcon({ key: "settings", label: "Paramètres", icon: "settings" }),
+      new MenuIcon({ key: 'settings', label: 'Paramètres', icon: 'settings' }),
     ],
   });
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-menu",
-  group: "Menu",
+  id: 'ta-menu',
+  group: 'Menu',
   summary:
     "Liste de `ta-menu-item` construite à partir d'un `Menu` ; `container` choisit la classe CSS appliquée (`main-nav`, `second`, `overflow vertical`, ou aucune pour `panel`).",
   examples: [
     {
-      title: "Les quatre valeurs de `container`",
+      title: 'Les quatre valeurs de `container`',
       description:
         "`main` et `second` reprennent `menu.direction` (ici `responsive`, la valeur par défaut) ; `overflow` force une liste verticale quelle que soit `direction` ; `panel` n'ajoute aucune classe de disposition.",
       component: TaMenuContainersExample,
     },
     {
-      title: "Menu principal avec badge de notification",
-      layout: "stack",
+      title: 'Menu principal avec badge de notification',
+      layout: 'stack',
       description: "`direction: 'horizontal'` sur le `Menu`, avec un élément portant `options.notificationBadge`.",
       component: TaMenuMainWithBadgeExample,
     },

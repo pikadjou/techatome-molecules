@@ -15,7 +15,6 @@ export type LoaderSize = 'sm' | 'md' | 'lg';
   selector: 'ta-loader',
   templateUrl: './loader.component.html',
   styleUrl: './loader.component.scss',
-  standalone: true,
   imports: [NgClass, MatProgressSpinnerModule, PlaceholderComponent, TranslatePipe],
 })
 export class LoaderComponent {

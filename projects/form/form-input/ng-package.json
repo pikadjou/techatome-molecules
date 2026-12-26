@@ -5,7 +5,6 @@
     "@ta",
     "@types",
     "luxon",
-    "ngx-material-timepicker",
     "@editorjs",
     "codex-notifier",
     "codex-tooltip",

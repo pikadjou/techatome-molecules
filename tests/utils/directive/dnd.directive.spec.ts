@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DndDirective } from '@lib/utils/directive/dnd.directive';
 
 @Component({
-  standalone: true,
   imports: [DndDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div appDnd (fileDropped)="onFileDropped($event)">Drop zone</div>`,
 })
 class TestHostComponent {

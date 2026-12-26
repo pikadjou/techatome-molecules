@@ -6,7 +6,6 @@ import { InputCheckBox } from '@ta/form-model';
 import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-input-toggle-states',
   imports: [ToggleComponent],
   template: `
@@ -24,7 +23,6 @@ export class TaInputToggleStatesExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-input-toggle-disabled',
   imports: [ToggleComponent],
   template: ` <ta-input-toggle [input]="this.model" [standalone]="true"></ta-input-toggle> `,
@@ -35,7 +33,6 @@ export class TaInputToggleDisabledExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-input-toggle-state-labels',
   imports: [ToggleComponent],
   template: ` <ta-input-toggle [input]="this.model" [standalone]="true"></ta-input-toggle> `,

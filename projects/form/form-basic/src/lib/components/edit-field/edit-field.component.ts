@@ -1,42 +1,35 @@
+import { NgClass } from '@angular/common';
 import {
   Component,
   ElementRef,
-  inject,
-  input,
   OnChanges,
   OnInit,
-  output,
   SimpleChanges,
+  inject,
+  input,
+  output,
   signal,
-} from "@angular/core";
+} from '@angular/core';
 
-import { NgClass } from "@angular/common";
-import { StopPropagationDirective } from "@ta/utils";
-import { InputBase } from "@ta/form-model";
-import { LoaderComponent } from "@ta/ui";
-import { TaBaseComponent } from "@ta/utils";
-import { BehaviorSubject, Observable } from "rxjs";
-import { InputsComponent } from "../inputs/inputs.component";
+import { BehaviorSubject, Observable } from 'rxjs';
 
-export type Layout = "row" | "column";
+import { InputBase } from '@ta/form-model';
+import { LoaderComponent } from '@ta/ui';
+import { StopPropagationDirective } from '@ta/utils';
+import { TaBaseComponent } from '@ta/utils';
+
+import { InputsComponent } from '../inputs/inputs.component';
+
+export type Layout = 'row' | 'column';
 
 @Component({
-  selector: "ta-edit-field",
-  host: { "(document:click)": "onDocumentClick($event.target)" },
-  templateUrl: "./edit-field.component.html",
-  styleUrl: "./edit-field.component.scss",
-  standalone: true,
-  imports: [
-    NgClass,
-    StopPropagationDirective,
-    LoaderComponent,
-    InputsComponent,
-  ],
+  selector: 'ta-edit-field',
+  host: { '(document:click)': 'onDocumentClick($event.target)' },
+  templateUrl: './edit-field.component.html',
+  styleUrl: './edit-field.component.scss',
+  imports: [NgClass, StopPropagationDirective, LoaderComponent, InputsComponent],
 })
-export class EditFieldComponent
-  extends TaBaseComponent
-  implements OnInit, OnChanges
-{
+export class EditFieldComponent extends TaBaseComponent implements OnInit, OnChanges {
   getInput = input.required<() => InputBase<any>>();
 
   changeEditMode$ = input<Observable<boolean> | null>(null);
@@ -57,10 +50,7 @@ export class EditFieldComponent
     if (!this.editMode()) {
       return;
     }
-    if (
-      targetElement.tagName === "INPUT" &&
-      (targetElement as HTMLInputElement).type === "file"
-    ) {
+    if (targetElement.tagName === 'INPUT' && (targetElement as HTMLInputElement).type === 'file') {
       return;
     }
     const clickedInside = this._elementRef.nativeElement.contains(targetElement);
@@ -77,18 +67,15 @@ export class EditFieldComponent
   ngOnInit() {
     const changeEditMode = this.changeEditMode$();
     if (changeEditMode) {
-      this._registerSubscription(
-        changeEditMode.subscribe((value) => this.editMode.set(value))
-      );
+      this._registerSubscription(changeEditMode.subscribe(value => this.editMode.set(value)));
     }
     this._setInput();
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (
-      changes["isLoading"] &&
-      changes["isLoading"].currentValue !==
-        changes["isLoading"].previousValue &&
-      changes["isLoading"].currentValue === false
+      changes['isLoading'] &&
+      changes['isLoading'].currentValue !== changes['isLoading'].previousValue &&
+      changes['isLoading'].currentValue === false
     ) {
       this._setInput();
       this.editMode.set(false);

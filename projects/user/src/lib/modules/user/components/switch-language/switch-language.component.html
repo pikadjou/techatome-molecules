@@ -3,7 +3,7 @@
     @for (language of this.languages; track language.id) {
       <button
         class="language-compact-item"
-        [ngClass]="{ active: language.id === this.activeLanguage }"
+        [ngClass]="{ active: language.id === this.activeLanguage() }"
         (click)="this.changeLanguage(language.id)"
       >
         {{ language.id.toUpperCase() }}
@@ -16,7 +16,7 @@
     @for (language of this.languages; track language.id) {
       <button
         class="language-chip"
-        [ngClass]="{ active: language.id === this.activeLanguage }"
+        [ngClass]="{ active: language.id === this.activeLanguage() }"
         (click)="this.changeLanguage(language.id)"
       >
         <ta-flag-icon [code]="language.id" size="sm"></ta-flag-icon>
@@ -28,16 +28,16 @@
 @if (this.mode() === 'dropdown') {
   <div class="language-dropdown">
     <button class="dropdown-trigger" (click)="this.toggleDropdown()">
-      <ta-flag-icon [code]="this.activeLanguage" size="xs"></ta-flag-icon>
-      <span class="trigger-code">{{ this.activeLanguage.toUpperCase() }}</span>
+      <ta-flag-icon [code]="this.activeLanguage()" size="xs"></ta-flag-icon>
+      <span class="trigger-code">{{ this.activeLanguage().toUpperCase() }}</span>
       <ta-font-icon
         name="arrow-big-bottom"
-        [ngClass]="{ 'chevron-open': this.dropdownOpen }"
+        [ngClass]="{ 'chevron-open': this.dropdownOpen() }"
         class="chevron"
       ></ta-font-icon>
     </button>
 
-    @if (this.dropdownOpen) {
+    @if (this.dropdownOpen()) {
       <div class="dropdown-panel">
         <ta-list-container>
           @for (language of this.languages; track language.id) {
@@ -46,7 +46,7 @@
                 <ta-flag-icon [code]="language.id" size="xs"></ta-flag-icon>
                 {{ language.name | translate }}
               </ta-list-title>
-              @if (language.id === this.activeLanguage) {
+              @if (language.id === this.activeLanguage()) {
                 <ta-list-tag>
                   <ta-font-icon name="check-line" class="color-semantic-token-success"></ta-font-icon>
                 </ta-list-tag>
@@ -62,8 +62,8 @@
   <ta-overlay-panel [panelConfig]="this.panelConfig">
     <ng-template #panelTrigger>
       <button class="dropdown-trigger">
-        <ta-flag-icon [code]="this.activeLanguage" size="xs"></ta-flag-icon>
-        <span class="trigger-code">{{ this.activeLanguage.toUpperCase() }}</span>
+        <ta-flag-icon [code]="this.activeLanguage()" size="xs"></ta-flag-icon>
+        <span class="trigger-code">{{ this.activeLanguage().toUpperCase() }}</span>
         <ta-font-icon name="arrow-big-bottom" class="chevron"></ta-font-icon>
       </button>
     </ng-template>
@@ -76,7 +76,7 @@
               <ta-flag-icon [code]="language.id" size="xs"></ta-flag-icon>
               {{ language.name | translate }}
             </ta-list-title>
-            @if (language.id === this.activeLanguage) {
+            @if (language.id === this.activeLanguage()) {
               <ta-list-tag>
                 <ta-font-icon name="check-line" class="color-semantic-token-success"></ta-font-icon>
               </ta-list-tag>

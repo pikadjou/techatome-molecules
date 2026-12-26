@@ -11,7 +11,6 @@ import { InputLayoutComponent } from '../../input-layout/input-layout.component'
   selector: 'ta-input-rating',
   templateUrl: './rating.component.html',
   styleUrl: './rating.component.scss',
-  standalone: true,
   imports: [ReactiveFormsModule, InputLayoutComponent, TaRatingComponent],
 })
 export class RatingComponent extends TaAbstractInputComponent<InputRating, number> implements OnInit {
@@ -24,7 +23,7 @@ export class RatingComponent extends TaAbstractInputComponent<InputRating, numbe
   }
 
   public onRatingChange(value: number): void {
-    this.input.formControl?.setValue(value);
+    this.input().formControl?.setValue(value);
     this.onChange(value);
   }
 }

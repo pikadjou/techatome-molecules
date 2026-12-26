@@ -1,17 +1,16 @@
-import { Component, input } from "@angular/core";
-import { ValidatorFn, Validators } from "@angular/forms";
+import { Component, input } from '@angular/core';
+import { ValidatorFn, Validators } from '@angular/forms';
 
-import { TranslatePipe } from "@ta/translation";
+import { TranslatePipe } from '@ta/translation';
 
 @Component({
-  selector: "ta-form-label",
-  templateUrl: "./label.component.html",
-  styleUrl: "./label.component.scss",
-  standalone: true,
+  selector: 'ta-form-label',
+  templateUrl: './label.component.html',
+  styleUrl: './label.component.scss',
   imports: [TranslatePipe],
 })
 export class FormLabelComponent {
-  inputModel = input.required<{ label: string; validators: ValidatorFn[] }>({ alias: 'input' });
+  input = input.required<{ label: string; validators: ValidatorFn[] }>();
 
   withMarginBottom = input<boolean>(true);
 
@@ -20,7 +19,7 @@ export class FormLabelComponent {
    * d'un radio ou d'un interrupteur — c'est alors du texte courant, pas un
    * intitule, et il se lit a la taille du corps de texte.
    */
-  variant = input<"field" | "choice">("field");
+  variant = input<'field' | 'choice'>('field');
 
   public readonly validators = Validators;
 }

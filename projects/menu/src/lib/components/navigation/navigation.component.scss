@@ -26,6 +26,8 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      // Le défilement reste au doigt ; la barre, elle, doublait le filet des onglets.
+      scrollbar-width: none;
       // Un peu d'air autour des items dans la zone scrollable.
       padding: common.get-var(space, xs) common.get-var(space, sm);
 

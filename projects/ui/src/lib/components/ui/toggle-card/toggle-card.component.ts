@@ -1,15 +1,14 @@
-import { NgClass } from "@angular/common";
-import { Component, input, output } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input, output } from '@angular/core';
 
 @Component({
-  selector: "ta-toggle-card",
-  templateUrl: "./toggle-card.component.html",
-  styleUrl: "./toggle-card.component.scss",
-  standalone: true,
+  selector: 'ta-toggle-card',
+  templateUrl: './toggle-card.component.html',
+  styleUrl: './toggle-card.component.scss',
   imports: [NgClass],
 })
 export class ToggleCardComponent {
-  title = input<string>("");
+  title = input<string>('');
 
   description = input<string | undefined>(undefined);
 

@@ -11,13 +11,12 @@ import { FormLabelComponent } from '../../label/label.component';
   selector: 'ta-input-toggle',
   templateUrl: './toggle.component.html',
   styleUrl: './toggle.component.scss',
-  standalone: true,
   imports: [FormLabelComponent, ReactiveFormsModule, TranslatePipe],
 })
 export class ToggleComponent extends TaAbstractInputComponent<InputCheckBox, boolean> {
   /** Nom de l'état courant, si `onLabel` / `offLabel` sont définis. */
   public stateLabel(): string | null {
-    return (this.input.value ? this.input.onLabel : this.input.offLabel) ?? null;
+    return (this.input().value ? this.input().onLabel : this.input().offLabel) ?? null;
   }
 
   constructor() {

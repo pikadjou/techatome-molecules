@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   InputImageComponent,
@@ -7,9 +7,9 @@ import {
   InputSchemaComponent,
   UploadComponent,
   WysiswygComponent,
-} from "@ta/form-input";
-import { InputImages, InputLogo, InputSchema, InputUpload, InputWysiswyg } from "@ta/form-model";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/form-input';
+import { InputImages, InputLogo, InputSchema, InputUpload, InputWysiswyg } from '@ta/form-model';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « form-inputs-media » @ta/form-input — inputs média/fichier.
@@ -17,8 +17,7 @@ import { TaTestIdDirective } from "@ta/utils";
  * Route: /e2e-harness/form-inputs-media
  */
 @Component({
-  standalone: true,
-  selector: "app-case-form-inputs-media",
+  selector: 'app-case-form-inputs-media',
   imports: [
     InputImageComponent,
     InputImagesComponent,
@@ -39,9 +38,9 @@ import { TaTestIdDirective } from "@ta/utils";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormInputsMediaCase {
-  readonly upload = new InputUpload({ key: "upload", label: "Upload" });
-  readonly images = new InputImages({ key: "images", label: "Images" });
-  readonly logo = new InputLogo({ key: "logo", label: "Logo" });
-  readonly schema = new InputSchema({ key: "schema", label: "Schéma" });
-  readonly wysiswyg = new InputWysiswyg({ key: "wysiswyg", label: "Wysiwyg" });
+  readonly upload = new InputUpload({ key: 'upload', label: 'Upload' });
+  readonly images = new InputImages({ key: 'images', label: 'Images' });
+  readonly logo = new InputLogo({ key: 'logo', label: 'Logo' });
+  readonly schema = new InputSchema({ key: 'schema', label: 'Schéma' });
+  readonly wysiswyg = new InputWysiswyg({ key: 'wysiswyg', label: 'Wysiwyg' });
 }

@@ -10,7 +10,6 @@ export type LabelType = ColorType | 'neutral';
   selector: 'ta-label',
   templateUrl: './label.component.html',
   styleUrl: './label.component.scss',
-  standalone: true,
   imports: [FontIconComponent, NgClass],
 })
 export class LabelComponent {

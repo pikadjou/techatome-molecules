@@ -26,7 +26,7 @@
 
   &--warning {
     background-color: common.get-var(surface, warning);
-    color: common.get-var(neutral, white);
+    color: common.get-var(text, brand, primary);
   }
 
   &--success {

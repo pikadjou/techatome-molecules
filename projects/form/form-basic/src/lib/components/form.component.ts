@@ -1,5 +1,14 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, OnChanges, OnDestroy, OnInit, SimpleChanges, input, output } from '@angular/core';
+import {
+  Component,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  SimpleChanges,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import deepEqual from 'fast-deep-equal';
@@ -8,7 +17,7 @@ import { Observable, Subscription, distinctUntilChanged } from 'rxjs';
 import { IInputsError, InputBase } from '@ta/form-model';
 import { ENotificationCode, NotificationInlineComponent } from '@ta/notification';
 import { TranslatePipe } from '@ta/translation';
-import { ButtonComponent, LoaderComponent } from '@ta/ui';
+import { ButtonComponent, LoaderComponent, TextComponent } from '@ta/ui';
 import { TaBaseComponent } from '@ta/utils';
 
 import { TaTranslationForm } from '../translation.service';
@@ -18,7 +27,6 @@ import { InputsComponent } from './inputs/inputs.component';
   selector: 'ta-form',
   templateUrl: './form.component.html',
   styleUrl: './form.component.scss',
-  standalone: true,
   imports: [
     AsyncPipe,
     ReactiveFormsModule,
@@ -27,6 +35,7 @@ import { InputsComponent } from './inputs/inputs.component';
     ButtonComponent,
     TranslatePipe,
     InputsComponent,
+    TextComponent,
   ],
 })
 export class FormComponent extends TaBaseComponent implements OnInit, OnChanges, OnDestroy {
@@ -49,7 +58,10 @@ export class FormComponent extends TaBaseComponent implements OnInit, OnChanges,
 
   isFormValid = output<boolean>();
 
-  public form!: FormGroup;
+  public readonly form = signal<FormGroup>(new FormGroup({}));
+
+  /** Le bouton désactivé a été cliqué : on dit pourquoi rien ne part. */
+  public readonly invalidSubmitAsked = signal(false);
 
   private _formSubscription: Subscription | null = null;
 
@@ -59,7 +71,7 @@ export class FormComponent extends TaBaseComponent implements OnInit, OnChanges,
   }
 
   ngOnInit() {
-    this.form = this.toFormGroup(this.inputs());
+    this.form.set(this.toFormGroup(this.inputs()));
     this._watchForm();
 
     const askValidation = this.askValidation$();
@@ -70,7 +82,7 @@ export class FormComponent extends TaBaseComponent implements OnInit, OnChanges,
 
   ngOnChanges(simpleChanges: SimpleChanges) {
     if (simpleChanges['inputs'] && !simpleChanges['inputs'].firstChange) {
-      this.form = this.toFormGroup(this.inputs());
+      this.form.set(this.toFormGroup(this.inputs()));
       this._watchForm();
     }
   }
@@ -90,20 +102,21 @@ export class FormComponent extends TaBaseComponent implements OnInit, OnChanges,
     if (!this.isValid()) {
       // Sans ça, une soumission externe (askValidation$) échouait en silence : les erreurs
       // ne s'affichent que sur les champs touchés.
-      this.form.markAllAsTouched();
+      this.form().markAllAsTouched();
       return;
     }
-    this.valid.emit(this.form.value);
+    this.valid.emit(this.form().value);
   }
 
   public handleInvalidSubmit() {
     if (!this.isValid()) {
-      this.form.markAllAsTouched();
+      this.form().markAllAsTouched();
+      this.invalidSubmitAsked.set(true);
     }
   }
 
   public isValid(): boolean {
-    return this.form.valid && !this.loader();
+    return this.form().valid && !this.loader();
   }
 
   public toFormGroup(inputs: InputBase<any>[]): FormGroup {
@@ -120,11 +133,11 @@ export class FormComponent extends TaBaseComponent implements OnInit, OnChanges,
   // Un formulaire reconstruit (nouveaux `inputs`) doit être écouté à son tour, l'ancien lâché.
   private _watchForm() {
     this._formSubscription?.unsubscribe();
-    this._formSubscription = this.form.statusChanges.subscribe(() => this.isFormValid.emit(this.isValid()));
+    this._formSubscription = this.form().statusChanges.subscribe(() => this.isFormValid.emit(this.isValid()));
 
     if (this.onLive()) {
       this._formSubscription.add(
-        this.form.valueChanges
+        this.form().valueChanges
           .pipe(distinctUntilChanged((prev, curr) => deepEqual(prev, curr)))
           .subscribe(() => this.onSubmit())
       );

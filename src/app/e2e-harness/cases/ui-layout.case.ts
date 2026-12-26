@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   LayoutContentComponent,
@@ -17,16 +17,15 @@ import {
   LayoutTitleComponent,
   LayoutWithBottomNavComponent,
   LayoutWithPanelComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « layout » @ta/ui — briques de mise en page.
  * Route: /e2e-harness/ui-layout
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-layout",
+  selector: 'app-case-ui-layout',
   imports: [
     LayoutContentComponent,
     LayoutFlexComponent,

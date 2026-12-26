@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { Observable, of } from "rxjs";
+import { Observable, of } from 'rxjs';
 
 import {
   GuardComponent,
@@ -12,16 +12,16 @@ import {
   TA_LANGUAGES,
   TA_USER_SERVICE,
   UserProfile,
-} from "@ta/user";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/user';
+import { TaTestIdDirective } from '@ta/utils';
 
 const MOCK_PROFILE: UserProfile = {
-  id: "1",
-  firstname: "John",
-  lastname: "Doe",
-  email: "john.doe@example.com",
-  picture: "",
-  dateOfBirth: "1990-01-01",
+  id: '1',
+  firstname: 'John',
+  lastname: 'Doe',
+  email: 'john.doe@example.com',
+  picture: '',
+  dateOfBirth: '1990-01-01',
 };
 
 /** Auth service factice : neutralise auth0/backend pour monter les composants gardés. */
@@ -30,7 +30,7 @@ const MOCK_AUTH = {
   signin: () => undefined,
   logout: async () => null,
   load: () => undefined,
-  changePassword$: (): Observable<string> => of(""),
+  changePassword$: (): Observable<string> => of(''),
   fetchUserProfile$: (): Observable<UserProfile> => of(MOCK_PROFILE),
   get userProfile$(): Observable<UserProfile | null> {
     return of(MOCK_PROFILE);
@@ -54,8 +54,7 @@ const MOCK_USER_SERVICE = {
  * Route: /e2e-harness/user
  */
 @Component({
-  standalone: true,
-  selector: "app-case-user",
+  selector: 'app-case-user',
   imports: [
     GuardComponent,
     LoginCardComponent,
@@ -70,8 +69,8 @@ const MOCK_USER_SERVICE = {
     {
       provide: TA_LANGUAGES,
       useValue: [
-        { id: "fr", name: "Français" },
-        { id: "en", name: "English" },
+        { id: 'fr', name: 'Français' },
+        { id: 'en', name: 'English' },
       ],
     },
   ],

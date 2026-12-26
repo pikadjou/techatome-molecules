@@ -6,7 +6,6 @@ import { ModalState } from '@ta/utils';
 import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-validation-modal-external',
   imports: [ButtonComponent, ValidationModal],
   template: `

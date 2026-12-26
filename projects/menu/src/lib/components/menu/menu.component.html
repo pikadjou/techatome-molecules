@@ -1,4 +1,4 @@
-<ul class="menu" [ngClass]="this.containerCss">
+<ul class="menu" [ngClass]="this.containerCss()">
   @for (item of this.menu().elements; track item.key) {
     @if ((item.visible$ | async) === true) {
       <li>

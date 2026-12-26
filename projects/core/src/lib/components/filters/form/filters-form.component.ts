@@ -14,7 +14,6 @@ import { TaTranslationCore } from '../../../translation.service';
   selector: 'ta-filters-form',
   templateUrl: './filters-form.component.html',
   styleUrl: './filters-form.component.scss',
-  standalone: true,
   imports: [ButtonComponent, FormComponent, TranslatePipe],
 })
 export class FiltersFormComponent extends TaBaseComponent {

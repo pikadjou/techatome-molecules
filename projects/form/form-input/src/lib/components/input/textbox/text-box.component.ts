@@ -1,4 +1,4 @@
-import { Component, input, OnInit } from '@angular/core';
+import { Component, OnInit, input, signal, computed } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { InputTextBox } from '@ta/form-model';
@@ -12,17 +12,14 @@ import { TextareaComponent } from '../textarea/textarea.component';
   selector: 'ta-input-textbox',
   templateUrl: './text-box.component.html',
   styleUrl: './text-box.component.scss',
-  standalone: true,
   imports: [FontIconComponent, ReactiveFormsModule, TextareaComponent, InputLayoutComponent],
 })
 export class TextBoxComponent extends TaAbstractInputComponent<InputTextBox, string> implements OnInit {
   space = input<boolean>(true);
 
-  public hide = false;
+  public readonly hide = signal(false);
 
-  get isPassword() {
-    return this.input.type === 'password';
-  }
+  public readonly isPassword = computed(() => this.input().type === 'password');
 
   constructor() {
     super();
@@ -30,12 +27,12 @@ export class TextBoxComponent extends TaAbstractInputComponent<InputTextBox, str
 
   override ngOnInit() {
     super.ngOnInit();
-    if (this.isPassword) {
-      this.hide = true;
+    if (this.isPassword()) {
+      this.hide.set(true);
     }
   }
 
   public iconClicked() {
-    if (this.input.iconClicked) this.input.iconClicked();
+    this.input().iconClicked?.();
   }
 }

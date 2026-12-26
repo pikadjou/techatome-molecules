@@ -12,7 +12,7 @@ describe('AddressComponent', () => {
     number: '42',
     city: 'Paris',
     zipCode: '75001',
-    contry: 'France',
+    country: 'France',
     floor: '3',
   };
 

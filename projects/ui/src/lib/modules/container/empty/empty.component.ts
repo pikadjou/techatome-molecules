@@ -15,7 +15,6 @@ export type EmptyVariant = 'filled' | 'dashed';
   selector: 'ta-empty',
   templateUrl: './empty.component.html',
   styleUrl: './empty.component.scss',
-  standalone: true,
   imports: [TranslateModule, FontIconComponent],
 })
 export class EmptyComponent extends TaBaseComponent {

@@ -8,7 +8,6 @@ export type ProgressBarTone = 'brand' | 'accent' | 'highlight' | 'success' | 'wa
   selector: 'ta-progress-bar',
   templateUrl: './progress-bar.component.html',
   styleUrl: './progress-bar.component.scss',
-  standalone: true,
   imports: [NgClass],
 })
 export class ProgressBarComponent {

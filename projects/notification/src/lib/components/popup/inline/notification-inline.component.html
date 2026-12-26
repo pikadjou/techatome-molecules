@@ -1,4 +1,4 @@
-@if (this.showMessage) {
+@if (this.showMessage()) {
   <div class="notification" [ngClass]="this.getTypeClass()">
     <div class="notification_sidebar"></div>
     <div class="notification_content">
@@ -14,13 +14,13 @@
         }
       </div>
       <div class="notification_body">
-        @if (this.message) {
-          <span class="notification_message">{{ this.message | translate }}</span>
+        @if (this.message()) {
+          <span class="notification_message">{{ this.message() | translate }}</span>
         } @else {
           <span class="notification_message">{{ this.getDefaultMessageKey() | translate }}</span>
         }
       </div>
-      @if (this.isError) {
+      @if (this.isError()) {
         <div class="notification_footer">
           <ta-link size="sm" (action)="this.openErrorBox()">
             {{ 'notification.action.viewDetails' | translate }}

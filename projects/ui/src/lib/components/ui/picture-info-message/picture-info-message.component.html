@@ -13,11 +13,11 @@
   ></ta-font-icon>
   }
 
-  <div class="pt-space-xs">{{ this.displayedText | translate }}</div>
+  <div class="pt-space-xs">{{ this.displayedText() | translate }}</div>
 </div>
 } @else {
 <ta-typed-message
-  [text]="this.displayedText"
+  [text]="this.displayedText()"
   [type]="this.type() ?? 'info'"
 ></ta-typed-message>
 }

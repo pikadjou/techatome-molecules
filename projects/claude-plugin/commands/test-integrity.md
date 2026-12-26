@@ -13,7 +13,7 @@ $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 1. **Lis le skill `test-integrity`** — il contient les pièges détaillés et les cas réels.
 2. **Ne conclus jamais d'un test vert qu'un comportement est protégé.** La seule preuve est

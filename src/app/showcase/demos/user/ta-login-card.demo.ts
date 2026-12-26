@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
-import { TextComponent } from "@ta/ui";
-import { LoginCardComponent, TA_AUTH_TOKEN } from "@ta/user";
+import { TextComponent } from '@ta/ui';
+import { LoginCardComponent, TA_AUTH_TOKEN } from '@ta/user';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 /**
  * `LoginCardComponent.login()` ne fait que relayer `TA_AUTH_TOKEN.login()` — en
@@ -19,14 +19,13 @@ class DemoAuthService {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-login-card-default",
+  selector: 'app-ex-ta-login-card-default',
   imports: [LoginCardComponent, TextComponent],
   providers: [{ provide: TA_AUTH_TOKEN, useClass: DemoAuthService }],
   template: `
     <div class="flex-column g-space-sm">
       <ta-login-card></ta-login-card>
-      <ta-text size="sm">Connexion demandée : {{ this.auth.loginRequested() ? "oui" : "non" }}</ta-text>
+      <ta-text size="sm">Connexion demandée : {{ this.auth.loginRequested() ? 'oui' : 'non' }}</ta-text>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,13 +37,15 @@ export class TaLoginCardDefaultExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-login-card",
-  group: "Authentification",
-  summary: "Carte cliquable déclenchant la connexion, via le jeton d'injection `TA_AUTH_TOKEN` (`@ta/user`) que l'application hôte doit fournir.",
+  id: 'ta-login-card',
+  group: 'Authentification',
+  summary:
+    "Carte cliquable déclenchant la connexion, via le jeton d'injection `TA_AUTH_TOKEN` (`@ta/user`) que l'application hôte doit fournir.",
   examples: [
     {
-      title: "Utilisation",
-      description: "La carte entière et son bouton appellent tous deux `login()` de l'auth service injecté ; aucun état de connexion n'est représenté par le composant lui-même.",
+      title: 'Utilisation',
+      description:
+        "La carte entière et son bouton appellent tous deux `login()` de l'auth service injecté ; aucun état de connexion n'est représenté par le composant lui-même.",
       component: TaLoginCardDefaultExample,
     },
   ],

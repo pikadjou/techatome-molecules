@@ -1,26 +1,22 @@
 @if (!this.hasChild()) {
-<ng-container [style.cursor]="this.item().callback ? 'pointer' : 'default'">
-  @if (this.getLink()) {
-  <a
-    class="link"
-    [ngClass]="this.getStyleType()"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: this.item().exact }"
-    [routerLink]="[this.getLink()]"
-    [replaceUrl]="this.item().replaceUrl"
-  >
-    <ng-template [ngTemplateOutlet]="Item"></ng-template>
-  </a>
-  } @else {
-  <a
-    (click)="this.executeCallback()"
-    class="link"
-    [ngClass]="this.getStyleType()"
-  >
-    <ng-template [ngTemplateOutlet]="Item"></ng-template>
-  </a>
-  }
-</ng-container>
+  <ng-container [style.cursor]="this.item().callback ? 'pointer' : 'default'">
+    @if (this.getLink()) {
+      <a
+        class="link"
+        [ngClass]="this.getStyleType()"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: this.item().exact }"
+        [routerLink]="[this.getLink()]"
+        [replaceUrl]="this.item().replaceUrl"
+      >
+        <ng-template [ngTemplateOutlet]="Item"></ng-template>
+      </a>
+    } @else {
+      <a (click)="this.executeCallback()" class="link" [ngClass]="this.getStyleType()">
+        <ng-template [ngTemplateOutlet]="Item"></ng-template>
+      </a>
+    }
+  </ng-container>
 }
 
 @let template = this.getTemplate();
@@ -38,20 +34,12 @@
 }
 
 <ng-template #Item [typedTemplate]="this.typeToken">
-  <div
-    class="item pointer"
-    [class.disable]="this.item().disabled"
-    (mouseenter)="this.openPanelOnHover()"
-  >
+  <div class="item pointer" [class.disable]="this.item().disabled" (mouseenter)="this.openPanelOnHover()">
     <div class="icon">
       @if (this.hasFontIcon()) {
-      <span class="icon-material">
-        <ta-font-icon
-          [name]="this.getFontIcon()"
-          size="xs"
-          [ngClass]="this.item().iconsColor"
-        ></ta-font-icon>
-      </span>
+        <span class="icon-material">
+          <ta-font-icon [name]="this.getFontIcon()" size="xs" [ngClass]="this.item().iconsColor"></ta-font-icon>
+        </span>
       }
     </div>
 
@@ -59,30 +47,31 @@
 
     <div class="badge-container d-flex">
       @if (this.item().options?.notificationBadge?.label) {
-      <ta-notification-badge
-        [number]="this.item().options?.notificationBadge?.label || 0"
-        [style]="'brand-700'"
-        fontSize="xs"
-        [relative]="true"
-      ></ta-notification-badge>
-      } @let extraTemplate = this.item().options?.extraTemplate; @if (extraTemplate) {
-      <ng-template [ngTemplateOutlet]="extraTemplate"></ng-template>
+        <ta-notification-badge
+          [number]="this.item().options?.notificationBadge?.label || 0"
+          [style]="'brand-700'"
+          fontSize="xs"
+          [relative]="true"
+        ></ta-notification-badge>
+      }
+      @let extraTemplate = $safeNavigationMigration(this.item().options?.extraTemplate);
+      @if (extraTemplate) {
+        <ng-template [ngTemplateOutlet]="extraTemplate"></ng-template>
       }
     </div>
     @if (this.item().endingIcon) {
-    <div class="ending-icon-container">
-      <ta-font-icon
-        [name]="this.item().endingIcon!"
-        [ngClass]="this.item().iconsColor"
-      ></ta-font-icon>
-    </div>
-    } @let panelTemplate = this.getTemplate(); @if (panelTemplate) {
-    <div class="trigger-container">
-      <div class="trigger" [matMenuTriggerFor]="menu" #triggerPanel></div>
-      <mat-menu #menu="matMenu" class="ta-menu-panel">
-        <ng-container [ngTemplateOutlet]="panelTemplate"></ng-container>
-      </mat-menu>
-    </div>
+      <div class="ending-icon-container">
+        <ta-font-icon [name]="this.item().endingIcon!" [ngClass]="this.item().iconsColor"></ta-font-icon>
+      </div>
+    }
+    @let panelTemplate = this.getTemplate();
+    @if (panelTemplate) {
+      <div class="trigger-container">
+        <div class="trigger" [matMenuTriggerFor]="menu" #triggerPanel></div>
+        <mat-menu #menu="matMenu" class="ta-menu-panel">
+          <ng-container [ngTemplateOutlet]="panelTemplate"></ng-container>
+        </mat-menu>
+      </div>
     }
   </div>
 </ng-template>

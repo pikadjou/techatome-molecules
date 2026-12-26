@@ -49,7 +49,6 @@ const PRESETS: Preset[] = [
 ];
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-grid-control-full',
   imports: [TaGridComponent, TaGridContainerComponent, TaGridControlComponent, TaGridTagsComponent],
   template: `
@@ -80,7 +79,6 @@ export class TaGridControlFullExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-grid-control-compact',
   imports: [TaGridComponent, TaGridContainerComponent, TaGridControlComponent],
   template: `

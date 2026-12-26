@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -42,8 +42,8 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 
 ### Services HTTP
 
-- `TaServerService` — service HTTP de base.
-- `BaseService` — classe de base à étendre pour tous les services HTTP (get, post, put, delete…).
+- `TaServerSevice` (sic, orthographe du code) — service HTTP de base.
+- `TaBaseService` — classe de base à étendre pour tous les services HTTP (get, post, put, delete…).
 - `CacheInterceptor` — intercepteur de cache HTTP.
 
 ### Gestion des erreurs
@@ -54,7 +54,7 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 
 ### Strapi
 
-- `TaStrapiService` / `BaseStrapiService` — services Strapi pour CMS.
+- `TaStrapiService` / `TaBaseStrapiService` — services Strapi pour CMS ; `provideStrapi()` pour la configuration.
 
 ### Helpers d'état
 
@@ -76,8 +76,8 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 
 ## Conventions
 
-- Toujours étendre `BaseService` pour les services HTTP (pas d'accès direct à `HttpClient`).
+- Étendre `TaBaseService` pour les services HTTP (pas d'accès direct à `HttpClient`).
 - Utiliser `TaGraphService` pour toutes les requêtes GraphQL.
 - Configurer `NOTIFICATION_HANDLER_TOKEN` pour que les erreurs GraphQL apparaissent en toast.
 - `WhereType<T>` pour les filtres, `OrderType<T>` pour le tri.
-- Clés d'objets triées alphabétiquement (`sort-keys` ESLint).
+- Dans les applications, clés d'objets triées alphabétiquement (`sort-keys` ESLint ; règle désactivée dans le dépôt des librairies).

@@ -1,12 +1,17 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { BadgeComponent, ListContainerComponent, ListElementComponent, ListTagComponent, ListTitleComponent } from "@ta/ui";
+import {
+  BadgeComponent,
+  ListContainerComponent,
+  ListElementComponent,
+  ListTagComponent,
+  ListTitleComponent,
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-tag-admin",
+  selector: 'app-ex-ta-list-tag-admin',
   imports: [BadgeComponent, ListContainerComponent, ListElementComponent, ListTagComponent, ListTitleComponent],
   template: `
     <ta-list-container>
@@ -21,8 +26,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaListTagAdminExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-tag-viewer",
+  selector: 'app-ex-ta-list-tag-viewer',
   imports: [BadgeComponent, ListContainerComponent, ListElementComponent, ListTagComponent, ListTitleComponent],
   template: `
     <ta-list-container>
@@ -40,12 +44,16 @@ export class TaListTagAdminExample {}
 export class TaListTagViewerExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-list-tag",
-  group: "Listes",
+  id: 'ta-list-tag',
+  group: 'Listes',
   summary:
     "Zone d'étiquette d'une ligne de liste, projetée à droite du titre dans `ta-list-element` (sélecteur `ta-list-tag`) ; ne porte elle-même aucun style.",
   examples: [
-    { title: "Une étiquette", component: TaListTagAdminExample },
-    { title: "Plusieurs étiquettes", description: "La zone accepte plusieurs badges projetés côte à côte.", component: TaListTagViewerExample },
+    { title: 'Une étiquette', component: TaListTagAdminExample },
+    {
+      title: 'Plusieurs étiquettes',
+      description: 'La zone accepte plusieurs badges projetés côte à côte.',
+      component: TaListTagViewerExample,
+    },
   ],
 };

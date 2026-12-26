@@ -45,6 +45,7 @@ export class TaTranslationService {
     if (!lang || !this._config.supportedLanguages.find(langId => langId === lang)) {
       lang = this._config.default;
     }
+    const startupLang = lang;
     this.translateService.use(lang);
     this._registry.newRegistrationSubscription$
       .pipe(
@@ -63,6 +64,11 @@ export class TaTranslationService {
     this.translateService.onLangChange.pipe(takeUntilDestroyed()).subscribe(({ lang }) => {
       if (!LocalStorage.has('lang')) {
         LocalStorage.set('lang', lang);
+        // Une langue demandée avant la fin du premier chargement arrive ici en premier : la page a
+        // pourtant démarré (LOCALE_ID, formats de date) dans la langue de départ.
+        if (lang !== startupLang) {
+          location.reload();
+        }
         return;
       }
 

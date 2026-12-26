@@ -1,15 +1,14 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { of } from "rxjs";
+import { of } from 'rxjs';
 
-import { BulletComponent } from "@ta/notification";
-import { TaGraphService } from "@ta/server";
+import { BulletComponent } from '@ta/notification';
+import { TaGraphService } from '@ta/server';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-notification-bullet-count",
+  selector: 'app-ex-ta-notification-bullet-count',
   imports: [BulletComponent],
   // `BulletComponent` s'appuie sur `TaNotificationDataService`, interne à
   // @ta/notification et non exporté par son `public-api.ts` : impossible de le
@@ -33,10 +32,10 @@ import { ComponentDemo } from "../../demo.types";
 export class TaNotificationBulletCountExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-notification-bullet",
-  group: "Notifications",
-  summary: "Pastille numérique affichant un décompte de notifications, obtenu par une requête GraphQL comptée.",
-  examples: [{ title: "Nombre affiché", component: TaNotificationBulletCountExample }],
+  id: 'ta-notification-bullet',
+  group: 'Notifications',
+  summary: 'Pastille numérique affichant un décompte de notifications, obtenu par une requête GraphQL comptée.',
+  examples: [{ title: 'Nombre affiché', component: TaNotificationBulletCountExample }],
   notes:
     "L'entrée `filters` (`NotificationFilter` : `projectId`, `isNew`, `take`) restreint le décompte à un projet ou un statut de lecture donné — elle ne change que la requête envoyée à `GET_NOTIFICATIONS_COUNT`, pas la façon dont le résultat est rendu, et n'est donc pas démontrée séparément ici.",
 };

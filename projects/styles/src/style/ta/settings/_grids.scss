@@ -21,6 +21,10 @@
       @include grid.full();
     }
 
+    .three-fourths {
+      @include grid.three-fourths();
+    }
+
     .two-thirds {
       @include grid.two-thirds();
     }
@@ -55,6 +59,10 @@
       @include mediaQueriesRanges.to($size) {
         .#{$col-size}-full {
           @include grid.full();
+        }
+
+        .#{$col-size}-three-fourths {
+          @include grid.three-fourths();
         }
 
         .#{$col-size}-two-thirds {

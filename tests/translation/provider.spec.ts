@@ -41,7 +41,7 @@ describe('Translation Provider', () => {
         supportedLanguages: ['en', 'fr'],
       });
       expect(Array.isArray(providers)).toBe(true);
-      expect(providers.length).toBeGreaterThan(0);
+      expect((providers as unknown[]).length).toBeGreaterThan(0);
     });
 
     it('should include TRANSLATION_CONFIG provider', () => {

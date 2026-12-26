@@ -1,15 +1,14 @@
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 
-import { InputCulture } from "@ta/form-model";
+import { InputCulture } from '@ta/form-model';
 
-import { TaAbstractInputComponent } from "../../abstract.component";
-import { DropdownComponent } from "../dropdown/dropdown.component";
+import { TaAbstractInputComponent } from '../../abstract.component';
+import { DropdownComponent } from '../dropdown/dropdown.component';
 
 @Component({
-  selector: "ta-input-culture",
-  templateUrl: "./culture.component.html",
-  styleUrl: "./culture.component.scss",
-  standalone: true,
+  selector: 'ta-input-culture',
+  templateUrl: './culture.component.html',
+  styleUrl: './culture.component.scss',
   imports: [DropdownComponent],
 })
 export class CultureComponent extends TaAbstractInputComponent<InputCulture> {

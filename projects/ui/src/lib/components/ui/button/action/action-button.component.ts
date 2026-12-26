@@ -1,16 +1,15 @@
-import { NgClass } from "@angular/common";
-import { FontIconComponent, LocalIconComponent } from "@ta/icons";
-import { Component, input } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input, signal } from '@angular/core';
 
-import { getFontIcon, isFontIcon, isLocalIcon } from "@ta/icons";
+import { FontIconComponent, LocalIconComponent } from '@ta/icons';
+import { getFontIcon, isFontIcon, isLocalIcon } from '@ta/icons';
 
-import { ActionButtonData } from "./action-button-data";
+import { ActionButtonData } from './action-button-data';
 
 @Component({
-  selector: "ta-action-button",
-  templateUrl: "./action-button.component.html",
-  styleUrl: "./action-button.component.scss",
-  standalone: true,
+  selector: 'ta-action-button',
+  templateUrl: './action-button.component.html',
+  styleUrl: './action-button.component.scss',
   imports: [NgClass, FontIconComponent, LocalIconComponent],
 })
 export class ActionButtonComponent {
@@ -31,7 +30,7 @@ export class ActionButtonComponent {
     return isLocalIcon(action.icon);
   }
 
-  public isOpen: boolean = false;
+  public readonly isOpen = signal(false);
 
   public openBullet(): void {
     if (this.actions().length === 0) {
@@ -39,7 +38,7 @@ export class ActionButtonComponent {
     }
     if (this.actions().length > 1) {
       // more than one feature, we open all options
-      this.isOpen = !this.isOpen;
+      this.isOpen.update(open => !open);
       return;
     }
 

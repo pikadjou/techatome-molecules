@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   FilterContainerComponent,
@@ -8,8 +8,8 @@ import {
   SearchDisplayerComponent,
   SearchHistoryDisplayerComponent,
   TextToClipboardComponent,
-} from "@ta/core";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/core';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « core » @ta/core — composants montables sans backend (inputs directs).
@@ -18,8 +18,7 @@ import { TaTestIdDirective } from "@ta/utils";
  * Route: /e2e-harness/core
  */
 @Component({
-  standalone: true,
-  selector: "app-case-core",
+  selector: 'app-case-core',
   imports: [
     FilterContainerComponent,
     FilterDisplayerComponent,

@@ -1,22 +1,16 @@
-import { Component } from "@angular/core";
+import { Component, signal } from '@angular/core';
 
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 
-import { FontIconComponent } from "@ta/icons";
-import {
-  LayoutContentComponent,
-  LayoutPanelComponent,
-  LayoutWithPanelComponent,
-  LinkComponent,
-} from "@ta/ui";
+import { FontIconComponent } from '@ta/icons';
+import { LayoutContentComponent, LayoutPanelComponent, LayoutWithPanelComponent, LinkComponent } from '@ta/ui';
 
-import { FiltersFormComponent } from "./form/filters-form.component";
+import { FiltersFormComponent } from './form/filters-form.component';
 
 @Component({
-  selector: "ta-filters",
-  templateUrl: "./filters.component.html",
-  styleUrl: "./filters.component.scss",
-  standalone: true,
+  selector: 'ta-filters',
+  templateUrl: './filters.component.html',
+  styleUrl: './filters.component.scss',
   imports: [
     FontIconComponent,
     LinkComponent,
@@ -27,14 +21,14 @@ import { FiltersFormComponent } from "./form/filters-form.component";
   ],
 })
 export class FiltersComponent {
-  public isFilterOpen = false;
+  public readonly isFilterOpen = signal(false);
 
   public askValidation$ = new Subject<null>();
 
   public changeFilterOpen() {
-    if (this.isFilterOpen) {
+    if (this.isFilterOpen()) {
       this.askValidation$.next(null);
     }
-    this.isFilterOpen = !this.isFilterOpen;
+    this.isFilterOpen.update(open => !open);
   }
 }

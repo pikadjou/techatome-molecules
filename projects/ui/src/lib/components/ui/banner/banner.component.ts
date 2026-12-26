@@ -1,25 +1,24 @@
-import { NgClass } from "@angular/common";
-import { Component, input } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input } from '@angular/core';
 
-import { TranslateModule } from "@ngx-translate/core";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { ColorType } from "@ta/styles";
-import { TranslatePipe } from "@ta/translation";
-import { TaBaseComponent } from "@ta/utils";
+import { ColorType } from '@ta/styles';
+import { TranslatePipe } from '@ta/translation';
+import { TaBaseComponent } from '@ta/utils';
 
-import { TaTranslationUI } from "../../../translation.service";
+import { TaTranslationUI } from '../../../translation.service';
 
 @Component({
-  selector: "ta-banner",
-  templateUrl: "./banner.component.html",
-  styleUrl: "./banner.component.scss",
-  standalone: true,
+  selector: 'ta-banner',
+  templateUrl: './banner.component.html',
+  styleUrl: './banner.component.scss',
   imports: [NgClass, TranslatePipe, TranslateModule],
 })
 export class BannerComponent extends TaBaseComponent {
   inline = input<boolean>(false);
   message = input.required<string>();
-  type = input<ColorType>("warning");
+  type = input<ColorType>('warning');
 
   constructor() {
     super();
@@ -28,7 +27,7 @@ export class BannerComponent extends TaBaseComponent {
 
   public getClasses(): Record<string, boolean> {
     return {
-      "banner--inline": this.inline(),
+      'banner--inline': this.inline(),
       [`banner--${this.type()}`]: true,
     };
   }

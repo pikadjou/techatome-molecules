@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -11,6 +11,7 @@ import { ModalState } from '@lib/utils/helpers/modal/state';
 @Component({
   standalone: true,
   selector: 'ta-test-modal',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 class TestBaseModal extends TaBaseModal<{ id: number }, boolean> {}

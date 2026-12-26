@@ -1,13 +1,28 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { BadgeComponent, ListContainerComponent, ListElementComponent, ListExtraInformationComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent } from "@ta/ui";
+import {
+  BadgeComponent,
+  ListContainerComponent,
+  ListElementComponent,
+  ListExtraInformationComponent,
+  ListSubTitleComponent,
+  ListTagComponent,
+  ListTitleComponent,
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-extra-information-basic",
-  imports: [BadgeComponent, ListContainerComponent, ListElementComponent, ListExtraInformationComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent],
+  selector: 'app-ex-ta-list-extra-information-basic',
+  imports: [
+    BadgeComponent,
+    ListContainerComponent,
+    ListElementComponent,
+    ListExtraInformationComponent,
+    ListSubTitleComponent,
+    ListTagComponent,
+    ListTitleComponent,
+  ],
   template: `
     <ta-list-container>
       <ta-list-element>
@@ -29,8 +44,9 @@ import { ComponentDemo } from "../../demo.types";
 export class TaListExtraInformationBasicExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-list-extra-information",
-  group: "Listes",
-  summary: "Information annexe d'une ligne de liste, projetée en fin de ligne dans `ta-list-element` (sélecteur `ta-list-extra-information`).",
-  examples: [{ title: "Dernière connexion", layout: "stack", component: TaListExtraInformationBasicExample }],
+  id: 'ta-list-extra-information',
+  group: 'Listes',
+  summary:
+    "Information annexe d'une ligne de liste, projetée en fin de ligne dans `ta-list-element` (sélecteur `ta-list-extra-information`).",
+  examples: [{ title: 'Dernière connexion', layout: 'stack', component: TaListExtraInformationBasicExample }],
 };

@@ -36,25 +36,27 @@ describe('PwaComponent', () => {
   });
 
   it('should default isShowed to false when no PWA capability', () => {
-    expect(component.isShowed).toBeFalse();
+    expect(component.isShowed()).toBeFalse();
   });
 
   it('should hide on no click', () => {
-    component.isShowed = true;
+    component.isShowed.set(true);
     component.onNoClick();
-    expect(component.isShowed).toBeFalse();
+    expect(component.isShowed()).toBeFalse();
+    // « Annuler » fait taire l'invitation un mois : elle ne revient pas à la connexion suivante.
+    expect(Number(localStorage.getItem('askForPwaAbilityAfter')?.replace(/"/g, ''))).toBeGreaterThan(Date.now());
   });
 
   it('should hide and launch install on yes click', () => {
-    component.isShowed = true;
+    component.isShowed.set(true);
     component.onYesClick();
-    expect(component.isShowed).toBeFalse();
+    expect(component.isShowed()).toBeFalse();
     expect(mockPwaService.launchInstall).toHaveBeenCalled();
   });
 
   it('should hide on dontAsk', () => {
-    component.isShowed = true;
+    component.isShowed.set(true);
     component.dontAsk();
-    expect(component.isShowed).toBeFalse();
+    expect(component.isShowed()).toBeFalse();
   });
 });

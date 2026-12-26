@@ -1,17 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TextComponent, TitleComponent } from "@ta/ui";
-import {
-  FileSizePipe,
-  JoinPipe,
-  SafePipe,
-  StopPropagationDirective,
-} from "@ta/utils";
+import { TextComponent, TitleComponent } from '@ta/ui';
+import { FileSizePipe, JoinPipe, SafePipe, StopPropagationDirective } from '@ta/utils';
 
-import { PageLayoutComponent } from "../../layout/page-layout.component";
+import { PageLayoutComponent } from '../../layout/page-layout.component';
 
 @Component({
-  standalone: true,
   imports: [
     FileSizePipe,
     JoinPipe,
@@ -21,14 +15,14 @@ import { PageLayoutComponent } from "../../layout/page-layout.component";
     TextComponent,
     TitleComponent,
   ],
-  templateUrl: "./utils.component.html",
-  styleUrl: "./utils.component.scss",
+  templateUrl: './utils.component.html',
+  styleUrl: './utils.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UtilsPage {
   fileSizeBytes = 1048576;
   fileSizeLarge = 2147483648;
-  joinArray = ["Angular", "React", "Vue", "Svelte"];
+  joinArray = ['Angular', 'React', 'Vue', 'Svelte'];
   htmlContent = '<strong>Bold text</strong> and <em>italic text</em>';
   stopPropClicked = false;
 

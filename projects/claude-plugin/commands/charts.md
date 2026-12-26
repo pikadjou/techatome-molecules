@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -38,19 +38,19 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 
 ### Composants
 
-- `ta-bar-chart` (`BarChartComponent`) — graphique en barres.
-- `ta-line-chart` (`LineChartComponent`) — graphique en courbes.
-- `ta-doughnut-chart` (`DoughnutChartComponent`) — graphique donut.
-- `ta-mixed-chart` (`MixedChartComponent`) — graphique mixte (barres + courbes).
-- `ta-pie-chart` (`PieChartComponent`) — graphique en secteurs (camembert).
+- `ta-bar-chart` (`TaChartBarComponent`) — graphique en barres.
+- `ta-line-chart` (`TaChartLineComponent`) — graphique en courbes.
+- `ta-doughnut-chart` (`TaChartDoughnutComponent`) — graphique donut.
+- `ta-mixed-chart` (`TaChartMixedComponent`) — graphique mixte (barres + courbes).
+- `ta-pie-chart` (`TaChartPieComponent`) — graphique en secteurs (camembert).
 
 ### Utilitaires
 
-- `ChartColor` — palette de couleurs standardisée pour les graphiques (Blue, Green, Orange, Red, Gray…).
+- `ChartColors` (clés : `ChartColorKey`) — palette de couleurs standardisée pour les graphiques (`blue900` … `blue200`, etc.).
 
 ## Conventions
 
-- Utiliser `ChartColor` pour toutes les couleurs (jamais de valeurs hex hardcodées).
+- Utiliser `ChartColors` pour toutes les couleurs (pas de valeurs hex écrites à la main).
 - Titres de graphiques via le système de traduction.
-- Ne pas importer `ChartsModule` (deprecated) — composants standalone.
+- Composants standalone : les importer directement.
 - Les labels de données sont des strings (pas de traduction nécessaire).

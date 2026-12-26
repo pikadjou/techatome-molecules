@@ -1,4 +1,4 @@
-import { Component, input, viewChild } from '@angular/core';
+import { Component, input, viewChild, signal } from '@angular/core';
 
 import { InputDropdown } from '@ta/form-model';
 import { FontIconComponent } from '@ta/icons';
@@ -13,7 +13,6 @@ import { InputLayoutComponent } from '../../input-layout/input-layout.component'
   selector: 'ta-input-dropdown',
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss',
-  standalone: true,
   imports: [FontIconComponent, TaOverlayPanelComponent, LabelComponent, TranslatePipe, InputLayoutComponent],
 })
 export class DropdownComponent extends TaAbstractInputComponent<InputDropdown<any>, any> {
@@ -21,8 +20,8 @@ export class DropdownComponent extends TaAbstractInputComponent<InputDropdown<an
 
   overlayPanelRef = viewChild.required(TaOverlayPanelComponent);
 
-  public optionsList: { id: string; name: string; disabled?: boolean }[] = [];
-  public filteredOptions: { id: string; name: string; disabled?: boolean }[] = [];
+  public readonly optionsList = signal<{ id: string; name: string; disabled?: boolean }[]>([]);
+  public readonly filteredOptions = signal<{ id: string; name: string; disabled?: boolean }[]>([]);
 
   constructor() {
     super();
@@ -31,44 +30,44 @@ export class DropdownComponent extends TaAbstractInputComponent<InputDropdown<an
   override ngOnInit() {
     super.ngOnInit();
     this._registerSubscription(
-      this.input.options$.subscribe(options => {
-        this.optionsList = options;
-        this.filteredOptions = this._cap(this.optionsList);
+      this.input().options$.subscribe(options => {
+        this.optionsList.set(options);
+        this.filteredOptions.set(this._cap(this.optionsList()));
       })
     );
   }
 
   private _cap(options: { id: string; name: string; disabled?: boolean }[]) {
-    return this.input.maxResults ? options.slice(0, this.input.maxResults) : options;
+    return this.input().maxResults ? options.slice(0, this.input().maxResults) : options;
   }
 
   public getOptionName(id: any): string {
-    const found = this.optionsList.find(opt => opt.id === id);
+    const found = this.optionsList().find(opt => opt.id === id);
     return found ? found.name : '';
   }
 
   public onMenuSelect(selectedId: any) {
-    if (this.input.multiple) {
-      let currentValue = this.input.value || [];
+    if (this.input().multiple) {
+      let currentValue = this.input().value || [];
       if (currentValue.includes(selectedId)) {
         currentValue = currentValue.filter((v: any) => v !== selectedId);
       } else {
         currentValue = [...currentValue, selectedId];
       }
-      this.input.value = currentValue;
+      this.input().value = currentValue;
     } else {
-      this.input.value = selectedId;
+      this.input().value = selectedId;
       this.overlayPanelRef().close();
     }
   }
 
   public onOverlayClosed(): void {
-    this.filteredOptions = this._cap(this.optionsList);
+    this.filteredOptions.set(this._cap(this.optionsList()));
   }
 
   public isSelected(id: any): boolean {
-    const currentValue = this.input.value;
-    return this.input.multiple ? Array.isArray(currentValue) && currentValue.includes(id) : currentValue === id;
+    const currentValue = this.input().value;
+    return this.input().multiple ? Array.isArray(currentValue) && currentValue.includes(id) : currentValue === id;
   }
 
   public selectOption(id: any, event: MouseEvent): void {
@@ -76,13 +75,13 @@ export class DropdownComponent extends TaAbstractInputComponent<InputDropdown<an
   }
 
   public onSearchChange(event: Event): void {
-    if (!this.input.withSearch) return;
+    if (!this.input().withSearch) return;
     const target = event.target as HTMLInputElement;
     const searchTerm = target.value.trim();
     const filtered =
       searchTerm.length >= 0
-        ? this.optionsList.filter(opt => opt.name.toLowerCase().includes(searchTerm.toLowerCase()))
-        : this.optionsList;
-    this.filteredOptions = this._cap(filtered);
+        ? this.optionsList().filter(opt => opt.name.toLowerCase().includes(searchTerm.toLowerCase()))
+        : this.optionsList();
+    this.filteredOptions.set(this._cap(filtered));
   }
 }

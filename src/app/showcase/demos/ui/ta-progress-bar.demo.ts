@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ProgressBarComponent } from "@ta/ui";
+import { ProgressBarComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-progress-bar-values",
+  selector: 'app-ex-ta-progress-bar-values',
   imports: [ProgressBarComponent],
   template: `
     <div class="flex-column g-space-md full-width">
@@ -20,14 +19,15 @@ import { ComponentDemo } from "../../demo.types";
 export class TaProgressBarValuesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-progress-bar",
-  group: "Progression",
-  summary: "Barre de progression minimale : un élément HTML `<progress>` natif, sans libellé ni couleur configurable.",
+  id: 'ta-progress-bar',
+  group: 'Progression',
+  summary: 'Barre de progression minimale : un élément HTML `<progress>` natif, sans libellé ni couleur configurable.',
   examples: [
     {
-      title: "Avancement",
-      layout: "stack",
-      description: "`current`/`max` alimentent directement les attributs `value`/`max` du `<progress>` natif — aucune autre mise en forme.",
+      title: 'Avancement',
+      layout: 'stack',
+      description:
+        '`current`/`max` alimentent directement les attributs `value`/`max` du `<progress>` natif — aucune autre mise en forme.',
       component: TaProgressBarValuesExample,
     },
   ],

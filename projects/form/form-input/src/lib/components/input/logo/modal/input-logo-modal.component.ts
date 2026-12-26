@@ -1,4 +1,4 @@
-import { Component, effect } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 
 import { Observable, Subscription, map } from 'rxjs';
 
@@ -18,11 +18,10 @@ export type InputLogoModalInput = {
   selector: 'ta-input-logo-modal',
   styleUrl: './input-logo-modal.component.scss',
   templateUrl: './input-logo-modal.component.html',
-  standalone: true,
   imports: [ButtonComponent, DualButtonComponent, FontIconComponent, TaModalComponent, TitleComponent, TranslatePipe],
 })
 export class InputLogoModal extends TaBaseModal<InputLogoModalInput, string | null> {
-  public selection: string | null = null;
+  public readonly selection = signal<string | null>(null);
   public tempFiles = new TemporaryFile();
 
   private _fileSubscription?: Subscription;
@@ -39,11 +38,11 @@ export class InputLogoModal extends TaBaseModal<InputLogoModalInput, string | nu
   public getPics$() {
     return this.modalState()
       ?.input()
-      ?.availableFile$?.pipe(map(file => ({ ...file, isSelected: this.selection === file.url })));
+      ?.availableFile$?.pipe(map(file => ({ ...file, isSelected: this.selection() === file.url })));
   }
 
   public onFileSelected(file: FileData) {
-    this.selection = this.selection === file.url ? null : file.url;
+    this.selection.update(selection => (selection === file.url ? null : file.url));
   }
 
   public uploadPics = async () => {
@@ -54,12 +53,12 @@ export class InputLogoModal extends TaBaseModal<InputLogoModalInput, string | nu
         this.tempFiles.addFiles(pics);
         fn(pics[0]);
       }
-      this.selection = pics[0].localUrl!;
+      this.selection.set(pics[0].localUrl!);
     }
   };
 
   public selected = () => {
-    this.confirm(this.selection);
+    this.confirm(this.selection());
   };
 
   public cancel = () => {
@@ -67,12 +66,12 @@ export class InputLogoModal extends TaBaseModal<InputLogoModalInput, string | nu
   };
 
   public clearSelection = () => {
-    this.selection = null;
+    this.selection.set(null);
   };
 
   /** Repart de l'entrée à chaque ouverture. */
   private _init(data: InputLogoModalInput | null | undefined) {
-    this.selection = data?.initialSelection ?? null;
+    this.selection.set(data?.initialSelection ?? null);
     this._fileSubscription?.unsubscribe();
     if (data?.availableFile$) {
       this._fileSubscription = data.availableFile$.subscribe(() => this.tempFiles.removeAll());

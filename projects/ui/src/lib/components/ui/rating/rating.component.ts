@@ -1,5 +1,5 @@
 import { DecimalPipe, NgClass, NgStyle } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -10,7 +10,6 @@ import { TextComponent } from '../text/text.component';
   selector: 'ta-rating',
   templateUrl: './rating.component.html',
   styleUrl: './rating.component.scss',
-  standalone: true,
   imports: [DecimalPipe, NgClass, NgStyle, TextComponent, TranslateModule],
 })
 export class RatingComponent {
@@ -74,17 +73,15 @@ export class RatingComponent {
    */
   hoverChange = output<number>();
 
-  public hoveredRating: number | null = null;
+  public readonly hoveredRating = signal<number | null>(null);
 
-  get stars() {
-    return Array.from({ length: this.max() }, (_, i) => i + 1);
-  }
+  readonly stars = computed(() => Array.from({ length: this.max() }, (_, i) => i + 1));
 
   /**
    * Get fill percentage for a star (0-100)
    */
   public getStarFillPercentage(star: number): number {
-    const effectiveValue = this.hoveredRating ?? this.value();
+    const effectiveValue = this.hoveredRating() ?? this.value();
 
     if (effectiveValue >= star) {
       return 100;
@@ -108,7 +105,7 @@ export class RatingComponent {
    */
   public onStarHover(star: number): void {
     if (!this.readonly() && this.showHover()) {
-      this.hoveredRating = star;
+      this.hoveredRating.set(star);
       this.hoverChange.emit(star);
     }
   }
@@ -117,7 +114,7 @@ export class RatingComponent {
    * Handle mouse leave
    */
   public onMouseLeave(): void {
-    this.hoveredRating = null;
+    this.hoveredRating.set(null);
     if (!this.readonly() && this.showHover()) {
       this.hoverChange.emit(this.value());
     }

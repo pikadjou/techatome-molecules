@@ -1,17 +1,12 @@
-import { NgTemplateOutlet } from "@angular/common";
-import {
-  CUSTOM_ELEMENTS_SCHEMA,
-  Component,
-  TemplateRef,
-  input,
-  signal,
-} from "@angular/core";
+import { NgTemplateOutlet } from '@angular/common';
+import { CUSTOM_ELEMENTS_SCHEMA, Component, TemplateRef, input, signal } from '@angular/core';
 
-import { FontIconComponent } from "@ta/icons";
-import { TaBaseComponent } from "@ta/utils";
-import { Observable } from "rxjs";
+import { Observable } from 'rxjs';
 
-import { TaModalComponent } from "../../modal/modal.component";
+import { FontIconComponent } from '@ta/icons';
+import { TaBaseComponent } from '@ta/utils';
+
+import { TaModalComponent } from '../../modal/modal.component';
 
 interface UserLogoNaming {
   name: string;
@@ -20,10 +15,9 @@ interface UserLogoNaming {
 }
 
 @Component({
-  selector: "ta-layout-header-logo",
-  templateUrl: "./layout-header-logo.component.html",
-  styleUrl: "./layout-header-logo.component.scss",
-  standalone: true,
+  selector: 'ta-layout-header-logo',
+  templateUrl: './layout-header-logo.component.html',
+  styleUrl: './layout-header-logo.component.scss',
   imports: [NgTemplateOutlet, FontIconComponent, TaModalComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
@@ -49,7 +43,7 @@ export class LayoutHeaderLogoComponent extends TaBaseComponent {
     naming: UserLogoNaming | null;
   } {
     if (!this.profile()) {
-      return { naming: null, profilePictureUrl: "" };
+      return { naming: null, profilePictureUrl: '' };
     }
     return {
       naming: this.profile()!.user.naming,
@@ -58,7 +52,7 @@ export class LayoutHeaderLogoComponent extends TaBaseComponent {
   }
 
   public goToHome() {
-    this._router.navigateByUrl("/");
+    this._router.navigateByUrl('/');
   }
 
   public openProfile() {

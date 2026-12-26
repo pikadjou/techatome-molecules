@@ -16,7 +16,6 @@ intlTelInput.attachUtils(() => import('intl-tel-input/utils') as any);
   selector: 'ta-input-phone',
   templateUrl: './input-phone.component.html',
   styleUrl: './input-phone.component.scss',
-  standalone: true,
   imports: [InputLayoutComponent, LoaderComponent],
 })
 export class InputPhoneComponent extends TaAbstractInputComponent<InputPhone> {
@@ -44,11 +43,11 @@ export class InputPhoneComponent extends TaAbstractInputComponent<InputPhone> {
   private _initPhoneInput() {
     this._iti = intlTelInput(this.phoneInput().nativeElement, {
       initialCountry: 'be',
-      countryOrder: this.input.preferredCountries as any,
+      countryOrder: this.input().preferredCountries as any,
       separateDialCode: true,
     });
 
-    const control = this.input.formControl;
+    const control = this.input().formControl;
     if (!control) {
       return;
     }
@@ -84,7 +83,7 @@ export class InputPhoneComponent extends TaAbstractInputComponent<InputPhone> {
 
   override ngOnDestroy() {
     if (this._validator) {
-      this.input.formControl?.removeValidators(this._validator);
+      this.input().formControl?.removeValidators(this._validator);
     }
     this._iti?.destroy();
     super.ngOnDestroy();
@@ -102,11 +101,11 @@ export class InputPhoneComponent extends TaAbstractInputComponent<InputPhone> {
       return;
     }
     this._dispatch();
-    this.input.formControl?.updateValueAndValidity();
+    this.input().formControl?.updateValueAndValidity();
   }
 
   private _dispatch() {
-    const control = this.input.formControl;
+    const control = this.input().formControl;
     if (!control) {
       return;
     }

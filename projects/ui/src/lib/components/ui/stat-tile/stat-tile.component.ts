@@ -15,7 +15,6 @@ export type StatTileLayout = 'value-first' | 'label-first';
   selector: 'ta-stat-tile',
   templateUrl: './stat-tile.component.html',
   styleUrl: './stat-tile.component.scss',
-  standalone: true,
   imports: [FontIconComponent, NgClass, OverlineComponent],
 })
 export class StatTileComponent {

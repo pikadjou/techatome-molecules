@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { LogoComponent } from "@ta/ui";
+import { LogoComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-logo-colors",
+  selector: 'app-ex-ta-logo-colors',
   imports: [LogoComponent],
   template: `
     <div style="padding: 16px; background: #f2f2f2;">
@@ -24,8 +23,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaLogoColorsExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-logo-type-and-width",
+  selector: 'app-ex-ta-logo-type-and-width',
   imports: [LogoComponent],
   template: `
     <ta-logo type="oneline" [widthPercentage]="150"></ta-logo>
@@ -36,19 +34,20 @@ export class TaLogoColorsExample {}
 export class TaLogoTypeAndWidthExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-logo",
-  group: "Affichage",
-  summary: "Logo Techatome, décliné en variantes de couleur et de mise en page, servi depuis `assets/partners/logo/`.",
+  id: 'ta-logo',
+  group: 'Affichage',
+  summary: 'Logo Techatome, décliné en variantes de couleur et de mise en page, servi depuis `assets/partners/logo/`.',
   examples: [
     {
-      title: "Couleurs",
+      title: 'Couleurs',
       description:
-        "`color` (`\"white\"` | `\"black\"` | non renseigné) choisit le fichier `logo[-color].png` (`getImagePath()`) ; le fond sombre ici rend la version blanche visible.",
+        '`color` (`"white"` | `"black"` | non renseigné) choisit le fichier `logo[-color].png` (`getImagePath()`) ; le fond sombre ici rend la version blanche visible.',
       component: TaLogoColorsExample,
     },
     {
-      title: "Variante « oneline » et largeur",
-      description: "`type=\"oneline\"` prend `logo-oneline.png` ; `widthPercentage` (100 par défaut) fixe la largeur de l'image en `%`.",
+      title: 'Variante « oneline » et largeur',
+      description:
+        '`type="oneline"` prend `logo-oneline.png` ; `widthPercentage` (100 par défaut) fixe la largeur de l\'image en `%`.',
       component: TaLogoTypeAndWidthExample,
     },
   ],

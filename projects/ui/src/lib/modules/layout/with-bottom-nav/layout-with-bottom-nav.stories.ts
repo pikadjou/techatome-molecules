@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/angular";
-import { __classicMenu } from "projects/menu/src/lib/components/menu/__mock__/menu";
+import { __classicMenu } from "../../../../../../menu/src/lib/components/menu/__mock__/menu";
 
 import { Menu } from "@ta/menu";
 

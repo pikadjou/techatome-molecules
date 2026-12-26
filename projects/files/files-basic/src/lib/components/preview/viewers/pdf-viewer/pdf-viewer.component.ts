@@ -11,7 +11,6 @@ import { PreviewDocumentDto } from '../../type';
   selector: 'ta-pdf-viewer',
   templateUrl: './pdf-viewer.component.html',
   styleUrl: './pdf-viewer.component.scss',
-  standalone: true,
   imports: [NgxDocViewerModule, LoaderComponent],
 })
 export class PdfViewerComponent extends TaAbstractComponent {

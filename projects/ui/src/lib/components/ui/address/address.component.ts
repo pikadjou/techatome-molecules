@@ -1,6 +1,6 @@
-import { Component, computed, input } from "@angular/core";
+import { Component, LOCALE_ID, computed, inject, input } from '@angular/core';
 
-import { getCountryName } from "@ta/utils";
+import { getCountryName, resolveCountryCode } from '@ta/utils';
 
 export interface Address {
   id: string;
@@ -13,14 +13,19 @@ export interface Address {
 }
 
 @Component({
-  selector: "ta-address",
-  templateUrl: "./address.component.html",
-  styleUrl: "./address.component.scss",
+  selector: 'ta-address',
+  templateUrl: './address.component.html',
+  styleUrl: './address.component.scss',
   standalone: true,
 })
 export class AddressComponent {
   address = input.required<Address>();
 
-  // Le pays est stocké sous forme de code ISO (ex. "BE") ; on l'affiche localisé.
-  countryName = computed(() => getCountryName(this.address().country));
+  private readonly _locale = inject(LOCALE_ID);
+
+  // Code ISO ("BE") ou ancien nom complet ("Belgium") : dans les deux cas, le pays s'affiche dans la langue de l'application.
+  countryName = computed(() => {
+    const country = this.address().country;
+    return getCountryName(resolveCountryCode(country) ?? country, this._locale);
+  });
 }

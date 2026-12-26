@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, computed } from '@angular/core';
 
 import { Observable } from 'rxjs';
 
@@ -14,7 +14,6 @@ import { Feature, UploadComponent } from '../upload/files-upload.component';
   selector: 'ta-files-display',
   templateUrl: './files-display.component.html',
   styleUrl: './files-display.component.scss',
-  standalone: true,
   imports: [AsyncPipe, LoaderComponent, ErrorComponent, UploadComponent, FileListComponent, NavigationComponent],
 })
 export class FilesDisplayComponent extends TaBaseComponent {
@@ -28,7 +27,7 @@ export class FilesDisplayComponent extends TaBaseComponent {
   moreInformationSelected = output<FileData>();
   fileUploading = output<FileStructure[]>();
 
-  get canSelectMultipleFiles(): boolean {
+  readonly canSelectMultipleFiles = computed<boolean>(() => {
     switch (this.fileType()) {
       case 'Document':
         return false;
@@ -37,11 +36,9 @@ export class FilesDisplayComponent extends TaBaseComponent {
       default:
         return false;
     }
-  }
+  });
 
-  get canDisplayTempsFiles(): boolean {
-    return this.tempFiles()?.length > 0;
-  }
+  readonly canDisplayTempsFiles = computed<boolean>(() => this.tempFiles()?.length > 0);
 
   public getFeature(): Feature[] {
     switch (this.fileType()) {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ListComponent } from '@lib/menu/components/list/list.component';
@@ -6,8 +6,8 @@ import { MenuIcon } from '@lib/menu/models/menu/item/icon';
 import { Menu } from '@lib/menu/models/menu/menu';
 
 @Component({
-  standalone: true,
   imports: [ListComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<ta-list [menu]="menu"></ta-list>',
 })
 class TestHostComponent {

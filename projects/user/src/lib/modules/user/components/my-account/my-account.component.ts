@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { Component, OnInit, inject, input, output, signal, computed } from '@angular/core';
 
 import { Observable, map } from 'rxjs';
 
@@ -20,7 +20,6 @@ import { TA_USER_SERVICE } from '../../services/user.service';
   selector: 'ta-my-account',
   templateUrl: './my-account.component.html',
   styleUrl: './my-account.component.scss',
-  standalone: true,
   imports: [
     AsyncPipe,
     FontIconComponent,
@@ -78,7 +77,7 @@ export class MyAccountComponent extends TaBaseComponent implements OnInit {
     TaTranslationUser.getInstance();
   }
 
-  get profile$() {
+  readonly profile$ = computed(() => {
     return this._userService.userProfile.get$().pipe(
       map(data => {
         return {
@@ -89,7 +88,7 @@ export class MyAccountComponent extends TaBaseComponent implements OnInit {
         };
       })
     );
-  }
+  });
 
   ngOnInit() {
     this.disconnectionMenu.set(this.getDisconnectionMenu());

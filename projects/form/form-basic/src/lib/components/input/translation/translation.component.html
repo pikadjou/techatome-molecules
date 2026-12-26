@@ -1,12 +1,12 @@
 <div class="translation-container">
-  @if (this.input.label) {
-    <ta-title [level]="3" [isBold]="true">{{ this.input.label | translate }}</ta-title>
+  @if (this.input().label) {
+    <ta-title [level]="3" [isBold]="true">{{ this.input().label | translate }}</ta-title>
   }
   <div class="flex-row align-center g-space-md">
-    @if (this.cultureMenu) {
+    @if (this.cultureMenu()) {
       cultureMenu
       <!-- <ta-toggle-navigation
-      [menu]="this.cultureMenu"
+      [menu]="this.cultureMenu()"
       container="tab"
     ></ta-toggle-navigation> -->
     }
@@ -14,7 +14,7 @@
   </div>
 
   <div class="pt-space-md">
-    @for (input of this.getInputs(this.currentCulture); track input) {
+    @for (input of this.getInputs(this.currentCulture()); track input) {
       @if (input) {
         <div [ngClass]="input.class">
           <ng-container

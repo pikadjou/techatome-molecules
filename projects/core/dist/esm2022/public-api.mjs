@@ -1,8 +1,0 @@
-/*
- * Public API Surface of core
- */
-export * from './lib/components/public-api';
-export * from './lib/modules/maps/public-api';
-export * from './lib/providerGTM';
-export * from './lib/components/text-to-clipboard/text-to-clipboard.component';
-//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHVibGljLWFwaS5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uLy4uL3NyYy9wdWJsaWMtYXBpLnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBOztHQUVHO0FBRUgsY0FBYyw2QkFBNkIsQ0FBQztBQUU1QyxjQUFjLCtCQUErQixDQUFDO0FBRTlDLGNBQWMsbUJBQW1CLENBQUM7QUFDbEMsY0FBYyxnRUFBZ0UsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbIi8qXG4gKiBQdWJsaWMgQVBJIFN1cmZhY2Ugb2YgY29yZVxuICovXG5cbmV4cG9ydCAqIGZyb20gJy4vbGliL2NvbXBvbmVudHMvcHVibGljLWFwaSc7XG5cbmV4cG9ydCAqIGZyb20gJy4vbGliL21vZHVsZXMvbWFwcy9wdWJsaWMtYXBpJztcblxuZXhwb3J0ICogZnJvbSAnLi9saWIvcHJvdmlkZXJHVE0nO1xuZXhwb3J0ICogZnJvbSAnLi9saWIvY29tcG9uZW50cy90ZXh0LXRvLWNsaXBib2FyZC90ZXh0LXRvLWNsaXBib2FyZC5jb21wb25lbnQnO1xuIl19

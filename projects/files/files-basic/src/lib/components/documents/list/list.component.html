@@ -1,4 +1,4 @@
-@let documents = this.documents$ | async;
+@let documents = this.documents$() | async;
 <ta-loader
   [isLoading]="this.requestState.isLoading()"
 >

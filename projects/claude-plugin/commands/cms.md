@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -41,20 +41,20 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 - `ta-cms` (`CmsComponent`) — composant principal d'affichage de contenu CMS Strapi.
 - `ta-sale` (`SaleComponent`) — composant de vente/promotion CMS.
 - `ta-rich-text` (`RichTextComponent`) — rendu de texte riche Strapi.
-- `ta-text` (`TextComponent`) — rendu de texte simple Strapi.
-- `ta-link` (`LinkComponent`) — rendu de liens Strapi.
+- `ta-rich-paragraph-text` (`TextComponent`) — rendu de texte simple Strapi.
+- `ta-rich-paragraph-link` (`LinkComponent`) — rendu de liens Strapi.
 
 ### Services
 
 - `TaCmsService` — service principal de communication avec l'API Strapi.
 
-### Module
+### Provider
 
-- `StrapiModule` — module NgModule pour l'intégration Strapi (configuration `forRoot`).
+- `provideStrapi()` (de `@ta/server`) — configuration Strapi dans `app.config.ts`.
 
 ## Conventions
 
 - Ne pas accéder directement à l'API Strapi — passer par les services de `@ta/cms`.
-- Utiliser les composants typés (`ta-rich-text`, `ta-text`, `ta-link`) selon le type de contenu.
+- Utiliser les composants typés (`ta-rich-text`, `ta-rich-paragraph-text`, `ta-rich-paragraph-link`) selon le type de contenu.
 - Les clés de contenu CMS sont des identifiants Strapi (strings).
 - Vérifier que `standalone: true` et les imports explicites pour les nouveaux composants.

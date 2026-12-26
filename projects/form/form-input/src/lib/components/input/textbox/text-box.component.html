@@ -1,23 +1,23 @@
-@if (this.input.type === 'textarea') {
+@if (this.input().type === 'textarea') {
 <ta-input-textarea
-  [input]="this.input"
+  [input]="this.input()"
   [matcher]="this.matcher()"
 ></ta-input-textarea>
 } @else {
-<ta-input-layout [input]="this.input">
+<ta-input-layout [input]="this.input()">
   <div>
     <input
       #box
       #focusedElement
       class="form-control"
-      [formControl]="$any(this.input.formControl)"
-      [readonly]="this.input.disabled || this.input.readonly"
-      [type]="this.isPassword && !this.hide ? 'text' : this.input.type"
-      [attr.step]="this.input.step || null"
+      [formControl]="$any(this.input().formControl)"
+      [readonly]="this.input().disabled || this.input().readonly"
+      [type]="this.isPassword() && !this.hide() ? 'text' : this.input().type"
+      [attr.step]="this.input().step || null"
       (keyup)="this.onChange(box.value)"
     />
-    @if (this.isPassword) {
-    <span class="toggle-icon" (click)="this.hide = !this.hide">
+    @if (this.isPassword()) {
+    <span class="toggle-icon" (click)="this.hide.set(!this.hide())">
       <ta-font-icon name="eye"></ta-font-icon>
     </span>
     }

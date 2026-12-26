@@ -1,30 +1,29 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 
-import { TitleComponent } from "@ta/ui";
+import { TitleComponent } from '@ta/ui';
 
-import type { TaApiEntry, TaApiMember } from "../generated/api-metadata";
+import type { TaApiEntry, TaApiMember } from '../generated/api-metadata';
 
 /** Le générateur lit l'AST sans vérificateur de types : un accesseur sans
  * annotation de retour produit ce type, qui ne dit rien du composant lui-même. */
-const UNANNOTATED_TYPE = "unknown";
-const UNANNOTATED_TITLE = "Type non annoté dans la source";
+const UNANNOTATED_TYPE = 'unknown';
+const UNANNOTATED_TITLE = 'Type non annoté dans la source';
 
 @Component({
-  standalone: true,
-  selector: "app-api-table",
+  selector: 'app-api-table',
   imports: [TitleComponent],
-  templateUrl: "./api-table.component.html",
-  styleUrl: "./api-table.component.scss",
+  templateUrl: './api-table.component.html',
+  styleUrl: './api-table.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ApiTableComponent {
   entry = input.required<TaApiEntry>();
 
   /** Membres déclarés par le composant lui-même. */
-  own = computed(() => this.entry().members.filter((m) => !m.inheritedFrom));
+  own = computed(() => this.entry().members.filter(m => !m.inheritedFrom));
 
   /** Membres venus des classes de base, repliés par défaut. */
-  inherited = computed(() => this.entry().members.filter((m) => !!m.inheritedFrom));
+  inherited = computed(() => this.entry().members.filter(m => !!m.inheritedFrom));
 
   /** Signal plutôt que champ simple, pour rester cohérent avec le bloc d'exemple. */
   readonly showInherited = signal(false);
@@ -42,7 +41,7 @@ export class ApiTableComponent {
    * pour le type réel.
    */
   typeLabel(type: string): string {
-    return type === UNANNOTATED_TYPE ? "—" : type;
+    return type === UNANNOTATED_TYPE ? '—' : type;
   }
 
   typeTitle(type: string): string | null {
@@ -50,15 +49,15 @@ export class ApiTableComponent {
   }
 
   inputsOf(members: TaApiMember[]): TaApiMember[] {
-    return members.filter((m) => m.kind === "input");
+    return members.filter(m => m.kind === 'input');
   }
 
   outputsOf(members: TaApiMember[]): TaApiMember[] {
-    return members.filter((m) => m.kind === "output");
+    return members.filter(m => m.kind === 'output');
   }
 
   methodsOf(members: TaApiMember[]): TaApiMember[] {
-    return members.filter((m) => m.kind === "method");
+    return members.filter(m => m.kind === 'method');
   }
 
   /**
@@ -66,10 +65,10 @@ export class ApiTableComponent {
    * dépôt, dont `ta-input-textbox` qui en expose trois.
    */
   propertiesOf(members: TaApiMember[]): TaApiMember[] {
-    return members.filter((m) => m.kind === "property");
+    return members.filter(m => m.kind === 'property');
   }
 
   toggleInherited(): void {
-    this.showInherited.update((value) => !value);
+    this.showInherited.update(value => !value);
   }
 }

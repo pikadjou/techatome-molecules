@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { RatingComponent } from "@ta/ui";
+import { RatingComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-rating-interactive",
+  selector: 'app-ex-ta-rating-interactive',
   imports: [RatingComponent],
   template: `
     <ta-rating [value]="this.value" (ratingChange)="this.value = $event"></ta-rating>
@@ -21,8 +20,7 @@ export class TaRatingInteractiveExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-rating-readonly",
+  selector: 'app-ex-ta-rating-readonly',
   imports: [RatingComponent],
   template: `
     <div class="flex-column g-space-sm">
@@ -36,8 +34,7 @@ export class TaRatingInteractiveExample {
 export class TaRatingReadonlyExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-rating-colors",
+  selector: 'app-ex-ta-rating-colors',
   imports: [RatingComponent],
   template: `<ta-rating [value]="4" [readonly]="true" color="#22c55e" emptyColor="#e5e7eb" [size]="32"></ta-rating>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,22 +42,29 @@ export class TaRatingReadonlyExample {}
 export class TaRatingColorsExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-rating",
-  group: "Progression",
-  summary: "Étoiles de notation cliquables, avec remplissage partiel décimal, en lecture seule ou personnalisées (couleurs, taille).",
+  id: 'ta-rating',
+  group: 'Progression',
+  summary:
+    'Étoiles de notation cliquables, avec remplissage partiel décimal, en lecture seule ou personnalisées (couleurs, taille).',
   examples: [
     {
-      title: "Interactif",
-      description: "Cliquer une étoile émet `ratingChange` ; `hoverChange` s'émet aussi au survol tant que `readonly` est faux et `showHover` (vrai par défaut) l'autorise.",
+      title: 'Interactif',
+      description:
+        "Cliquer une étoile émet `ratingChange` ; `hoverChange` s'émet aussi au survol tant que `readonly` est faux et `showHover` (vrai par défaut) l'autorise.",
       component: TaRatingInteractiveExample,
     },
     {
-      title: "Lecture seule",
-      description: "`readonly` bloque les clics (`onStarClick` ne fait rien) ; `3.5` illustre le remplissage partiel d'une étoile via `getStarFillPercentage()`.",
+      title: 'Lecture seule',
+      description:
+        "`readonly` bloque les clics (`onStarClick` ne fait rien) ; `3.5` illustre le remplissage partiel d'une étoile via `getStarFillPercentage()`.",
       component: TaRatingReadonlyExample,
     },
-    { title: "Couleurs et taille", description: "`color`/`emptyColor` (couleurs CSS) et `size` (pixels) personnalisent l'apparence des étoiles.", component: TaRatingColorsExample },
+    {
+      title: 'Couleurs et taille',
+      description: "`color`/`emptyColor` (couleurs CSS) et `size` (pixels) personnalisent l'apparence des étoiles.",
+      component: TaRatingColorsExample,
+    },
   ],
   notes:
-    "Avec `value` à `0` (sa valeur par défaut) et `readonly` à vrai, le composant affiche `\"ui.rating.no-evaluation\"` traduit plutôt que des étoiles vides (`@if (this.value() || !this.readonly())` dans `rating.component.html` : la condition ne passe que si une valeur existe ou que le composant reste éditable) — non démontré ci-dessus, tous les exemples utilisent une valeur non nulle ou restent éditables.",
+    'Avec `value` à `0` (sa valeur par défaut) et `readonly` à vrai, le composant affiche `"ui.rating.no-evaluation"` traduit plutôt que des étoiles vides (`@if (this.value() || !this.readonly())` dans `rating.component.html` : la condition ne passe que si une valeur existe ou que le composant reste éditable) — non démontré ci-dessus, tous les exemples utilisent une valeur non nulle ou restent éditables.',
 };

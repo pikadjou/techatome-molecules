@@ -40,19 +40,19 @@ describe('EmptyComponent', () => {
   });
 
   it('should default text to empty message key', () => {
-    expect(component.text()).toBe('ui.container.empty.light-message');
+    expect(component.text()).toBe('ui.container.empty.title');
   });
 
-  it('should default type to info', () => {
-    expect(component.type()).toBe('info');
+  it('should default variant to filled', () => {
+    expect(component.variant()).toBe('filled');
   });
 
-  it('should default icon to ghost', () => {
-    expect(component.icon()).toBe('ghost');
+  it('should default emptyIcon to sentiment_dissatisfied', () => {
+    expect(component.emptyIcon()).toBe('sentiment_dissatisfied');
   });
 
-  it('should default iconSize to lg', () => {
-    expect(component.iconSize()).toBe('lg');
+  it('should default iconSize to xl', () => {
+    expect(component.iconSize()).toBe('xl');
   });
 
   it('should accept isEmpty false', () => {
@@ -68,14 +68,14 @@ describe('EmptyComponent', () => {
   });
 
   it('should accept a custom icon', () => {
-    fixture.componentRef.setInput('icon', 'search');
+    fixture.componentRef.setInput('emptyIcon', 'search');
     fixture.detectChanges();
-    expect(component.icon()).toBe('search');
+    expect(component.emptyIcon()).toBe('search');
   });
 
-  it('should accept a custom type', () => {
-    fixture.componentRef.setInput('type', 'warning');
+  it('should accept a custom variant', () => {
+    fixture.componentRef.setInput('variant', 'dashed');
     fixture.detectChanges();
-    expect(component.type()).toBe('warning');
+    expect(component.variant()).toBe('dashed');
   });
 });

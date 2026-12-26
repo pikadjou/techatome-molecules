@@ -11,7 +11,6 @@ import { TaAbstractGridComponent } from '../abstract.component';
 
 @Component({
   selector: 'ta-grid-form',
-  standalone: true,
   imports: [FormComponent, TitleComponent, TextComponent, TranslatePipe, PluralTranslatePipe, ButtonComponent],
   templateUrl: './form.component.html',
   styleUrl: './form.component.scss',

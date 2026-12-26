@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -42,18 +42,17 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 
 ### Classes abstraites
 
-- `AbstractTranslationModule` — base pour créer un module de traduction par librairie.
+- `TaAbstractTranslationModule` — base pour créer un module de traduction par librairie.
 
 ### Services
 
 - `TaTranslationService` (`TranslationService`) — service principal de traduction (instant, get…).
-- `TranslationRegistryService` — registre des traductions chargées.
-- `LazyTranslationService` — chargement lazy des fichiers de traduction par namespace.
+- `TaTranslationRegistryService` — registre des traductions chargées.
+- `TaLazyTranslationService` — chargement lazy des fichiers de traduction par namespace.
 
 ### Pipes
 
-- `ArrayPipe` — traduction d'éléments d'un tableau.
-- `PluralTranslatePipe` (`PluralPipe`) — gestion du pluriel dans les traductions.
+- `PluralTranslatePipe` (exporté par `@ta/utils`) — gestion du pluriel dans les traductions.
 
 ### Provider
 
@@ -62,18 +61,18 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 ## Structure des fichiers i18n
 
 ```
-projects/<lib>/src/lib/i18n/
+projects/<lib>/src/i18n/
   en.json
   fr.json
+  de.json
   nl.json
-  es.json
 ```
 
 Les clés JSON doivent être triées alphabétiquement (`sort-keys`).
 
 ## Conventions
 
-- Toujours fournir les 4 langues : en, fr, nl, es (ou minima en + fr).
+- Fournir les 4 langues : en, fr, de, nl.
 - Utiliser `TranslatePipe` dans les templates (standalone).
 - Ne jamais hardcoder de texte visible — toujours passer par les traductions.
-- Chaque librairie gère ses propres traductions via `AbstractTranslationModule`.
+- Chaque librairie gère ses propres traductions via `TaAbstractTranslationModule`.

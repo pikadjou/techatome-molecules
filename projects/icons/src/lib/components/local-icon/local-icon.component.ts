@@ -1,19 +1,18 @@
-import { NgClass } from "@angular/common";
-import { Component, input, inject } from "@angular/core";
-import { DomSanitizer } from "@angular/platform-browser";
+import { NgClass } from '@angular/common';
+import { Component, inject, input } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 
-import { TaSizes } from "@ta/styles";
+import { TaSizes } from '@ta/styles';
 
-import { TaIconType, TaIconsService } from "../../services/icons.service";
+import { TaIconType, TaIconsService } from '../../services/icons.service';
 
 /**
  * @deprecated
  */
 @Component({
-  selector: "ta-local-icon",
-  templateUrl: "./local-icon.component.html",
-  styleUrl: "./local-icon.component.scss",
-  standalone: true,
+  selector: 'ta-local-icon',
+  templateUrl: './local-icon.component.html',
+  styleUrl: './local-icon.component.scss',
   imports: [NgClass],
 })
 export class LocalIconComponent {
@@ -25,7 +24,7 @@ export class LocalIconComponent {
   /**
    * Size of the icon
    */
-  public size = input<TaSizes | "xl">("xs");
+  public size = input<TaSizes | 'xl'>('xs');
 
   /**
    * If set to true, icon will have a rotation animation
@@ -36,27 +35,25 @@ export class LocalIconComponent {
   private readonly _sanitizer = inject(DomSanitizer);
 
   public getSvgIcon() {
-    return this._sanitizer.bypassSecurityTrustHtml(
-      this._iconService.getIcon(this.type() as TaIconType)
-    );
+    return this._sanitizer.bypassSecurityTrustHtml(this._iconService.getIcon(this.type() as TaIconType));
   }
   public getSize(): string {
-    if (this.size() === "xs") {
-      return "28px";
+    if (this.size() === 'xs') {
+      return '28px';
     }
-    if (this.size() === "sm") {
-      return "35px";
+    if (this.size() === 'sm') {
+      return '35px';
     }
-    if (this.size() === "md") {
-      return "50px";
+    if (this.size() === 'md') {
+      return '50px';
     }
-    if (this.size() === "lg") {
-      return "120px";
+    if (this.size() === 'lg') {
+      return '120px';
     }
-    if (this.size() === "xl") {
-      return "120px";
+    if (this.size() === 'xl') {
+      return '120px';
     }
 
-    return "auto";
+    return 'auto';
   }
 }

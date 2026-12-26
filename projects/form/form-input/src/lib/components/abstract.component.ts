@@ -2,59 +2,41 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
-  input,
   OnDestroy,
   OnInit,
+  input,
   output,
   viewChild,
-} from "@angular/core";
-import { Validators } from "@angular/forms";
-import { ErrorStateMatcher } from "@angular/material/core";
+} from '@angular/core';
+import { Validators } from '@angular/forms';
+import { ErrorStateMatcher } from '@angular/material/core';
 
-import { EMPTY, Observable, Subject, delay, merge } from "rxjs";
+import { EMPTY, Observable, Subject, delay, merge } from 'rxjs';
 
-import { InputBase } from "@ta/form-model";
-import { TaBaseComponent } from "@ta/utils";
+import { InputBase } from '@ta/form-model';
+import { TaBaseComponent } from '@ta/utils';
 
-@Component({ standalone: true, template: "" })
-export abstract class TaAbstractInputComponent<
-    C extends InputBase<any>,
-    V = unknown
-  >
+@Component({ template: '' })
+export abstract class TaAbstractInputComponent<C extends InputBase<any>, V = unknown>
   extends TaBaseComponent
   implements OnInit, AfterViewInit, OnDestroy
 {
-  inputModel = input.required<C>({ alias: 'input' });
+  input = input.required<C>();
 
   matcher = input<ErrorStateMatcher>(new ErrorStateMatcher());
 
-  standaloneMode = input<boolean>(false, { alias: 'standalone' });
+  standalone = input<boolean>(false);
 
   /** Prend le focus dès que le champ est affiché (recherche d'une liste qui s'ouvre). */
   autoFocus = input<boolean>(false);
 
   private readonly _autoFocus$ = new Subject<void>();
 
-  onFocusObs = input<Observable<void> | undefined>(undefined, { alias: 'onFocus' });
+  onFocus = input<Observable<void> | undefined>(undefined);
 
   valueChanged = output<V>();
 
-  // Getter for backward compatibility with subclasses
-  get input(): C {
-    return this.inputModel();
-  }
-
-  // Getter for backward compatibility
-  get standalone(): boolean {
-    return this.standaloneMode();
-  }
-
-  // Getter for backward compatibility
-  get onFocus(): Observable<void> | undefined {
-    return this.onFocusObs();
-  }
-
-  focusedElement = viewChild("focusedElement", { read: ElementRef });
+  focusedElement = viewChild('focusedElement', { read: ElementRef });
 
   readonly validators = Validators;
 
@@ -63,19 +45,19 @@ export abstract class TaAbstractInputComponent<
   }
 
   ngOnInit() {
-    if (this.standalone) {
-      this.input.createFormControl();
+    if (this.standalone()) {
+      this.input().createFormControl();
     }
     this._registerSubscription(
-      this.input.changeValue$.subscribe({
-        next: (value) => this.onChange(value),
+      this.input().changeValue$.subscribe({
+        next: value => this.onChange(value),
       })
     );
   }
 
   ngAfterViewInit() {
     this._registerSubscription(
-      merge(this._autoFocus$, this.onFocus ?? EMPTY)
+      merge(this._autoFocus$, this.onFocus() ?? EMPTY)
         .pipe(delay(1))
         .subscribe({
           next: () => {
@@ -94,8 +76,8 @@ export abstract class TaAbstractInputComponent<
 
   override ngOnDestroy() {
     super.ngOnDestroy();
-    if (this.standalone) {
-      this.input.destroy();
+    if (this.standalone()) {
+      this.input().destroy();
     }
   }
 

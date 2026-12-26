@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   ProgressBarComponent,
@@ -6,16 +6,15 @@ import {
   ProgressCircleComponent,
   ProgressComponent,
   RatingComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « progress » @ta/ui.
  * Route: /e2e-harness/ui-progress
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-progress",
+  selector: 'app-case-ui-progress',
   imports: [
     ProgressBarComponent,
     ProgressBarDataComponent,

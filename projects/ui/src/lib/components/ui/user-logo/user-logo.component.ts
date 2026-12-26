@@ -1,5 +1,5 @@
 import { NgStyle } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, computed } from '@angular/core';
 
 import { FontIconComponent } from '@ta/icons';
 import { TaSizes } from '@ta/styles';
@@ -15,7 +15,6 @@ export interface UserLogoData {
   selector: 'ta-user-logo',
   templateUrl: './user-logo.component.html',
   styleUrl: './user-logo.component.scss',
-  standalone: true,
   imports: [NgStyle, FontIconComponent, TrigramComponent],
 })
 export class UserLogoComponent {
@@ -36,7 +35,7 @@ export class UserLogoComponent {
 
   tone = input<TrigramTone>('brand');
 
-  get sizeValue() {
+  readonly sizeValue = computed(() => {
     if (this.forcedSize()) {
       return this.forcedSize();
     }
@@ -52,7 +51,7 @@ export class UserLogoComponent {
       default:
         return 48;
     }
-  }
+  });
 
   public getTrigram() {
     return this._trigram(this.user().firstname);

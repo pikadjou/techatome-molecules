@@ -92,7 +92,7 @@ export class TaGraphService {
             return throwError(() => err);
           }),
           catchError((err: ApolloError) => {
-            Logger.LogError('[GraphQL] [Error] fetchPagedQueryList:', {
+            Logger.LogError('[GraphQL] [Error] fetchQueryList:', {
               payload,
               node,
               context,
@@ -264,7 +264,7 @@ export class TaGraphService {
           filter(response => !!response.data),
           map(data => data.data[node]),
           catchError((err: ApolloError) => {
-            Logger.LogError('[GraphQL] [Error] fetchPagedQueryList:', {
+            Logger.LogError('[GraphQL] [Error] fetchQuery:', {
               payload,
               node,
               context,
@@ -290,7 +290,7 @@ export class TaGraphService {
         return response!.data![mutationName];
       }),
       catchError((err: ApolloError) => {
-        Logger.LogError('[GraphQL] [Error] fetchPagedQueryList:', {
+        Logger.LogError('[GraphQL] [Error] mutate:', {
           payload,
           context,
           message: err.message,

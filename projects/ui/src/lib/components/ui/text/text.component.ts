@@ -7,7 +7,6 @@ import { ColorType, TaSizes } from '@ta/styles';
   selector: 'ta-text',
   templateUrl: './text.component.html',
   styleUrl: './text.component.scss',
-  standalone: true,
   imports: [NgClass],
 })
 export class TextComponent {

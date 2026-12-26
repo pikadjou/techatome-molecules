@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -38,8 +38,8 @@ Format : nom — description courte. Le fichier de référence est `references/s
 ### Types TypeScript
 
 - `ColorType` — `'default' | 'secondary' | 'success' | 'warning' | 'alert' | 'purple' | 'new'`
-- `taSizes` — `'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'big'`
-- `taState` — `'classic' | 'disabled' | 'inactive' | 'selected' | 'unselected'`
+- `TaSizes` — `'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'big'`
+- `TaState` — `'classic' | 'disabled' | 'inactive' | 'selected' | 'unselected'`
 
 ### Mixins SCSS (`references/styles/mixin-flex.md`, `mixin-fonts.md`, `mixin-text.md`, `mixin-common.md`, `mixin-media-queries.md`)
 

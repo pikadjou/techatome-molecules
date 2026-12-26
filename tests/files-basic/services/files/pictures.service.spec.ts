@@ -1,7 +1,6 @@
-import { TestBed } from '@angular/core/testing';
-
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { TaPicturesService } from '@lib/files-basic/services/files/pictures.service';
 
@@ -10,11 +9,7 @@ describe('TaPicturesService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(),
-        provideHttpClientTesting(),
-        TaPicturesService,
-      ],
+      providers: [provideHttpClient(withXhr()), provideHttpClientTesting(), TaPicturesService],
     });
     service = TestBed.inject(TaPicturesService);
   });

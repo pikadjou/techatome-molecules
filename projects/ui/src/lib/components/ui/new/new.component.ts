@@ -1,14 +1,13 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { TaSizes } from "@ta/styles";
+import { TaSizes } from '@ta/styles';
 
-import { BulletComponent } from "../bullet/bullet.component";
+import { BulletComponent } from '../bullet/bullet.component';
 
 @Component({
-  selector: "ta-new",
-  templateUrl: "./new.component.html",
-  styleUrl: "./new.component.scss",
-  standalone: true,
+  selector: 'ta-new',
+  templateUrl: './new.component.html',
+  styleUrl: './new.component.scss',
   imports: [BulletComponent],
 })
 export class NewComponent {
@@ -16,5 +15,5 @@ export class NewComponent {
 
   isRelative = input<boolean>(false);
 
-  size = input<TaSizes>("md");
+  size = input<TaSizes>('md');
 }

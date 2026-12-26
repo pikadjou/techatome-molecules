@@ -1,13 +1,13 @@
-<ta-input-layout [input]="this.input">
+<ta-input-layout [input]="this.input()">
   <textarea
     #focusedElement
     cdkTextareaAutosize
     class="form-control"
-    [value]="this.input.value"
-    [formControl]="$any(this.input.formControl)"
-    [attr.aria-invalid]="this.input.formControl?.invalid"
+    [value]="this.input().value"
+    [formControl]="$any(this.input().formControl)"
+    [attr.aria-invalid]="this.input().formControl?.invalid"
     [attr.aria-describedby]="
-      this.input.formControl?.invalid && this.input.formControl?.touched
+      this.input().formControl?.invalid && this.input().formControl?.touched
         ? 'error-message'
         : null
     "

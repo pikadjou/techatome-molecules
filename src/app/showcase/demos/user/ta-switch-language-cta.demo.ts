@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TaTranslationService } from "@ta/translation";
-import { SwitchLanguageCtaComponent, TA_LANGUAGES, TaLanguageConfig } from "@ta/user";
+import { TaTranslationService } from '@ta/translation';
+import { SwitchLanguageCtaComponent, TA_LANGUAGES, TaLanguageConfig } from '@ta/user';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 const DEMO_LANGUAGES: TaLanguageConfig[] = [
-  { id: "fr", name: "Français" },
-  { id: "en", name: "English" },
+  { id: 'fr', name: 'Français' },
+  { id: 'en', name: 'English' },
 ];
 
 /**
@@ -18,7 +18,7 @@ const DEMO_LANGUAGES: TaLanguageConfig[] = [
  */
 class DemoTranslationService {
   getLanguage(): string {
-    return "fr";
+    return 'fr';
   }
 
   use(_lang: string): void {
@@ -27,8 +27,7 @@ class DemoTranslationService {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-switch-language-cta-default",
+  selector: 'app-ex-ta-switch-language-cta-default',
   imports: [SwitchLanguageCtaComponent],
   providers: [
     { provide: TA_LANGUAGES, useValue: DEMO_LANGUAGES },
@@ -40,10 +39,11 @@ class DemoTranslationService {
 export class TaSwitchLanguageCtaDefaultExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-switch-language-cta",
-  group: "Authentification",
-  summary: "Bouton d'accès rapide au changement de langue : un simple alias de `ta-switch-language` figé en `mode=\"modal\"`.",
-  examples: [{ title: "Utilisation", component: TaSwitchLanguageCtaDefaultExample }],
+  id: 'ta-switch-language-cta',
+  group: 'Authentification',
+  summary:
+    'Bouton d\'accès rapide au changement de langue : un simple alias de `ta-switch-language` figé en `mode="modal"`.',
+  examples: [{ title: 'Utilisation', component: TaSwitchLanguageCtaDefaultExample }],
   notes:
-    "Composant sans input ni sortie propre — voir `switch-language-cta.component.ts` : son template est intégralement `<ta-switch-language mode=\"modal\"></ta-switch-language>`. La démo `ta-switch-language` couvre les trois modes et le rôle de `TA_LANGUAGES`.",
+    'Composant sans input ni sortie propre — voir `switch-language-cta.component.ts` : son template est intégralement `<ta-switch-language mode="modal"></ta-switch-language>`. La démo `ta-switch-language` couvre les trois modes et le rôle de `TA_LANGUAGES`.',
 };

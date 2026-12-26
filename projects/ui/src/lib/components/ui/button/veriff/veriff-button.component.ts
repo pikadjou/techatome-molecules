@@ -1,31 +1,30 @@
-import { NgClass } from "@angular/common";
-import { Component, input, output } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input, output } from '@angular/core';
 
-import { TaState } from "@ta/styles";
-import { StopPropagationDirective } from "@ta/utils";
+import { TaState } from '@ta/styles';
+import { StopPropagationDirective } from '@ta/utils';
 
 @Component({
-  selector: "ta-veriff-button",
-  templateUrl: "./veriff-button.component.html",
-  styleUrl: "./veriff-button.component.scss",
-  standalone: true,
+  selector: 'ta-veriff-button',
+  templateUrl: './veriff-button.component.html',
+  styleUrl: './veriff-button.component.scss',
   imports: [NgClass, StopPropagationDirective],
 })
 export class VeriffButtonComponent {
   /**
    * Button state
    */
-  state = input<TaState>("classic");
+  state = input<TaState>('classic');
 
   /**
    * Button size
    */
-  size = input<"small" | "medium" | "large">("medium");
+  size = input<'small' | 'medium' | 'large'>('medium');
 
   /**
    * Display mode: 'full' shows logo + text, 'logo' shows only the logo
    */
-  mode = input<"full" | "logo">("full");
+  mode = input<'full' | 'logo'>('full');
 
   stopPropagationActivation = input<boolean>(true);
 
@@ -37,7 +36,7 @@ export class VeriffButtonComponent {
   constructor() {}
 
   public handleClick() {
-    if (this.state() === "classic") {
+    if (this.state() === 'classic') {
       this.action.emit();
     }
   }

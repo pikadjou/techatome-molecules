@@ -1,5 +1,5 @@
 ---
-description: Assistant contextuel @ta/testing — catalogue compact + pointeurs vers references/testing/<name>.md
+description: Assistant contextuel @ta/testing — catalogue compact (fiches de référence pas encore écrites)
 argument-hint: [question ou tâche]
 allowed-tools: [Read, Glob, Grep]
 ---
@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 

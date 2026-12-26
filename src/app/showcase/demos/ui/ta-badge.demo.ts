@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { BadgeComponent } from "@ta/ui";
+import { BadgeComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-badge-types",
+  selector: 'app-ex-ta-badge-types',
   imports: [BadgeComponent],
   template: `
     <ta-badge type="primary" value="Primary"></ta-badge>
@@ -23,8 +22,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaBadgeTypesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-badge-icon",
+  selector: 'app-ex-ta-badge-icon',
   imports: [BadgeComponent],
   template: `
     <ta-badge type="success" value="Validé" icon="check"></ta-badge>
@@ -35,8 +33,7 @@ export class TaBadgeTypesExample {}
 export class TaBadgeIconExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-badge-clickable",
+  selector: 'app-ex-ta-badge-clickable',
   imports: [BadgeComponent],
   template: `
     <ta-badge type="info" value="Cliquer ici" (clickAction)="this.clicks = this.clicks + 1"></ta-badge>
@@ -49,15 +46,16 @@ export class TaBadgeClickableExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-badge",
-  group: "Bases",
+  id: 'ta-badge',
+  group: 'Bases',
   summary: "Pastille d'état, déclinée en huit intentions de couleur, avec icône optionnelle et clic toujours actif.",
   examples: [
-    { title: "Types", description: "Les huit valeurs de `type`.", component: TaBadgeTypesExample },
-    { title: "Avec icône", component: TaBadgeIconExample },
+    { title: 'Types', description: 'Les huit valeurs de `type`.', component: TaBadgeTypesExample },
+    { title: 'Avec icône', component: TaBadgeIconExample },
     {
-      title: "Cliquable",
-      description: "Le conteneur porte `(click)` sans condition : il n'existe aucun état désactivé, chaque badge émet toujours `clickAction`.",
+      title: 'Cliquable',
+      description:
+        "Le conteneur porte `(click)` sans condition : il n'existe aucun état désactivé, chaque badge émet toujours `clickAction`.",
       component: TaBadgeClickableExample,
     },
   ],

@@ -1,17 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import {
-  CardComponent,
-  CardContentComponent,
-  CardHeaderComponent,
-  CardTitleComponent,
-} from "@ta/ui";
+import { CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-basic",
+  selector: 'app-ex-ta-card-basic',
   imports: [CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent],
   template: `
     <ta-card>
@@ -26,8 +20,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCardBasicExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-flags",
+  selector: 'app-ex-ta-card-flags',
   imports: [CardComponent, CardContentComponent],
   template: `
     <ta-card [highlight]="true">
@@ -45,8 +38,7 @@ export class TaCardBasicExample {}
 export class TaCardFlagsExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-direction",
+  selector: 'app-ex-ta-card-direction',
   imports: [CardComponent, CardContentComponent],
   template: `
     <ta-card directionCard="vertical">
@@ -61,12 +53,12 @@ export class TaCardFlagsExample {}
 export class TaCardDirectionExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-card",
-  group: "Cartes",
-  summary: "Conteneur de contenu à projection, avec en-tête, titre et corps optionnels.",
+  id: 'ta-card',
+  group: 'Cartes',
+  summary: 'Conteneur de contenu à projection, avec en-tête, titre et corps optionnels.',
   examples: [
-    { title: "Composition", description: "En-tête, titre et contenu projetés.", component: TaCardBasicExample },
-    { title: "Drapeaux", component: TaCardFlagsExample },
-    { title: "Direction", component: TaCardDirectionExample },
+    { title: 'Composition', description: 'En-tête, titre et contenu projetés.', component: TaCardBasicExample },
+    { title: 'Drapeaux', component: TaCardFlagsExample },
+    { title: 'Direction', component: TaCardDirectionExample },
   ],
 };

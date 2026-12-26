@@ -6,8 +6,8 @@ import {
   ViewEncapsulation,
   inject,
   input,
-  signal,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 
@@ -71,7 +71,6 @@ const TOOLBAR_BLOCK_CONFIG: {
   selector: 'ta-cms-editor-input',
   templateUrl: './input.component.html',
   styleUrl: './input.component.scss',
-  standalone: true,
   imports: [EditorToolbarComponent],
   // DOM EditorJS hors encapsulation : chaque règle SCSS est préfixée par le sélecteur du composant.
   encapsulation: ViewEncapsulation.None,
@@ -116,7 +115,7 @@ export class EditorInputComponent extends TaBaseComponent implements OnInit, Aft
   /** Outil du bloc sous le curseur, que la barre met en évidence. */
   public readonly activeTool = signal<string | null>(null);
 
-  public toolbarLabels: { [key: string]: string } = {};
+  public readonly toolbarLabels = signal<{ [key: string]: string }>({});
 
   private _translationService = inject(TaTranslationService);
   public readonly languages: {
@@ -143,7 +142,7 @@ export class EditorInputComponent extends TaBaseComponent implements OnInit, Aft
   }
 
   ngOnInit() {
-    this.toolbarLabels = this._getLanguagePack()?.toolbar ?? {};
+    this.toolbarLabels.set(this._getLanguagePack()?.toolbar ?? {});
     const requestSave = this.requestSave$();
     if (requestSave) {
       this._registerSubscription(

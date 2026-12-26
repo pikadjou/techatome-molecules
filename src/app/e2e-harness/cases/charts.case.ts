@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ChartDataset } from "chart.js";
+import { ChartDataset } from 'chart.js';
 
 import {
   TaChartBarComponent,
@@ -8,12 +8,11 @@ import {
   TaChartLineComponent,
   TaChartMixedComponent,
   TaChartPieComponent,
-} from "@ta/charts";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/charts';
+import { TaTestIdDirective } from '@ta/utils';
 
 @Component({
-  standalone: true,
-  selector: "app-case-charts",
+  selector: 'app-case-charts',
   imports: [
     TaChartBarComponent,
     TaChartDoughnutComponent,
@@ -59,31 +58,37 @@ import { TaTestIdDirective } from "@ta/utils";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartsCase {
-  labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+  labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 
   barDatasets: ChartDataset[] = [
-    { label: "Revenue", data: [65, 59, 80, 81, 56, 55], backgroundColor: "rgba(54, 162, 235, 0.5)" },
-    { label: "Expenses", data: [28, 48, 40, 19, 86, 27], backgroundColor: "rgba(255, 99, 132, 0.5)" },
+    { label: 'Revenue', data: [65, 59, 80, 81, 56, 55], backgroundColor: 'rgba(54, 162, 235, 0.5)' },
+    { label: 'Expenses', data: [28, 48, 40, 19, 86, 27], backgroundColor: 'rgba(255, 99, 132, 0.5)' },
   ];
 
   lineDatasets: ChartDataset[] = [
-    { label: "Visits", data: [65, 59, 80, 81, 56, 55], borderColor: "rgba(75, 192, 192, 1)", fill: false },
+    { label: 'Visits', data: [65, 59, 80, 81, 56, 55], borderColor: 'rgba(75, 192, 192, 1)', fill: false },
   ];
 
-  pieLabels = ["Chrome", "Firefox", "Safari", "Edge"];
+  pieLabels = ['Chrome', 'Firefox', 'Safari', 'Edge'];
 
   doughnutDatasets: ChartDataset[] = [
-    { data: [55, 35, 10, 20], backgroundColor: ["#36a2eb", "#ff6384", "#ffce56", "#4bc0c0"] },
+    { data: [55, 35, 10, 20], backgroundColor: ['#36a2eb', '#ff6384', '#ffce56', '#4bc0c0'] },
   ];
 
   pieDatasets: ChartDataset[] = [
-    { data: [45, 25, 20, 10], backgroundColor: ["#36a2eb", "#ff6384", "#ffce56", "#4bc0c0"] },
+    { data: [45, 25, 20, 10], backgroundColor: ['#36a2eb', '#ff6384', '#ffce56', '#4bc0c0'] },
   ];
 
-  mixedLabels = ["Q1", "Q2", "Q3", "Q4"];
+  mixedLabels = ['Q1', 'Q2', 'Q3', 'Q4'];
 
   mixedDatasets: ChartDataset[] = [
-    { type: "bar" as const, label: "Sales", data: [200, 300, 250, 400], backgroundColor: "rgba(54, 162, 235, 0.5)" },
-    { type: "line" as const, label: "Target", data: [250, 250, 300, 350], borderColor: "rgba(255, 99, 132, 1)", fill: false },
+    { type: 'bar' as const, label: 'Sales', data: [200, 300, 250, 400], backgroundColor: 'rgba(54, 162, 235, 0.5)' },
+    {
+      type: 'line' as const,
+      label: 'Target',
+      data: [250, 250, 300, 350],
+      borderColor: 'rgba(255, 99, 132, 1)',
+      fill: false,
+    },
   ];
 }

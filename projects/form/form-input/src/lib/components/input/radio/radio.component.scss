@@ -20,19 +20,21 @@
   margin-right: auto;
 }
 
-/// Cartes de choix : plein contre plein, sans contour. L'option retenue passe
+/// Cartes de choix, cernées d'un filet pour rester lisibles sur un fond blanc. L'option retenue passe
 /// en navy et fait ressortir son icône en jaune ; les autres restent sur le
 /// gris de surface.
 .radio-container {
   display: flex !important;
   flex-direction: row;
+  flex-wrap: wrap;
   gap: common.get-var(components, segment, gap);
 
   .radio-element {
     display: flex;
     flex: 1;
     min-height: 50px;
-    border: none;
+    border: 1px solid common.get-var(border, tertiary);
+    white-space: nowrap;
     border-radius: common.get-var(components, segment, radius);
     padding: common.get-var(components, segment, padding-vertical) common.get-var(space, md);
     box-sizing: border-box;
@@ -54,6 +56,7 @@
     &.validated {
       color: common.get-var(components, segment, selected, color);
       background-color: common.get-var(components, segment, selected, background);
+      border-color: common.get-var(components, segment, selected, background);
 
       span {
         color: common.get-var(components, segment, selected, color);

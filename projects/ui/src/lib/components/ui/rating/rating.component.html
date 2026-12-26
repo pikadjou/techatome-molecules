@@ -23,7 +23,7 @@
 } @else if (this.value() || !this.readonly()) {
   <div class="align-center g-space-sm" [class]="this.containerClass()">
     <div class="ta-rating-container" (mouseleave)="this.onMouseLeave()" [ngStyle]="{ cursor: this.getCursorStyle() }">
-      @for (star of this.stars; track star) {
+      @for (star of this.stars(); track star) {
         <div
           class="ta-rating-star"
           [ngClass]="{ 'ta-rating-star--readonly': this.readonly() }"
@@ -65,7 +65,7 @@
       }
     </div>
     @if (this.showValue()) {
-      <ta-text>{{ this.value() }} / {{ this.max() }}</ta-text>
+      <ta-text>{{ this.value() | number: '1.0-1' }} / {{ this.max() }}</ta-text>
     }
   </div>
 } @else {

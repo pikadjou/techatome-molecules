@@ -1,44 +1,30 @@
-import {
-  AsyncPipe,
-  NgClass,
-  NgTemplateOutlet,
-} from "@angular/common";
-import { Component, Inject } from "@angular/core";
-import { MAT_BOTTOM_SHEET_DATA } from "@angular/material/bottom-sheet";
+import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
+import { Component, Inject } from '@angular/core';
+import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 
-import { TranslateModule } from "@ngx-translate/core";
-import { Observable } from "rxjs";
+import { TranslateModule } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 
-import { FontIconComponent } from "@ta/icons";
-import { ContainerValidationComponent } from "@ta/ui";
+import { FontIconComponent } from '@ta/icons';
+import { ContainerValidationComponent } from '@ta/ui';
 
-import { BottomSheetData } from "../../../../models/bottom/bottom-sheet-data";
-import { TaTranslationMenu } from "../../../../translation.service";
+import { BottomSheetData } from '../../../../models/bottom/bottom-sheet-data';
+import { TaTranslationMenu } from '../../../../translation.service';
 
 export interface BottomSheetTemplateBasicParams {
-  orientation: "horizontal" | "vertical";
+  orientation: 'horizontal' | 'vertical';
   menu$: Observable<BottomSheetData[]>;
 }
 @Component({
-  selector: "ta-bottom-sheet-template-basic",
-  templateUrl: "./bottom-sheet-template-basic.component.html",
-  styleUrl: "./bottom-sheet-template-basic.component.scss",
-  standalone: true,
-  imports: [
-    NgClass,
-    AsyncPipe,
-    NgTemplateOutlet,
-    TranslateModule,
-    FontIconComponent,
-    ContainerValidationComponent,
-  ],
+  selector: 'ta-bottom-sheet-template-basic',
+  templateUrl: './bottom-sheet-template-basic.component.html',
+  styleUrl: './bottom-sheet-template-basic.component.scss',
+  imports: [NgClass, AsyncPipe, NgTemplateOutlet, TranslateModule, FontIconComponent, ContainerValidationComponent],
 })
 export class BottomSheetTemplateBasicComponent {
   public typeItem!: { item: BottomSheetData };
 
-  constructor(
-    @Inject(MAT_BOTTOM_SHEET_DATA) public data: BottomSheetTemplateBasicParams
-  ) {
+  constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public data: BottomSheetTemplateBasicParams) {
     TaTranslationMenu.getInstance();
   }
 }

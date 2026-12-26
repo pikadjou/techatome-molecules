@@ -1,8 +1,0 @@
-/*
- * Public API Surface of form-model
- */
-export * from "./lib/validators/bce.validator";
-export * from "./lib/validators/phone.validator";
-export * from "./lib/validators/slug.validator";
-export * from "./lib/models/public-api";
-//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHVibGljLWFwaS5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbIi4uLy4uL3NyYy9wdWJsaWMtYXBpLnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBOztHQUVHO0FBRUgsY0FBYyxnQ0FBZ0MsQ0FBQztBQUMvQyxjQUFjLGtDQUFrQyxDQUFDO0FBQ2pELGNBQWMsaUNBQWlDLENBQUM7QUFFaEQsY0FBYyx5QkFBeUIsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbIi8qXG4gKiBQdWJsaWMgQVBJIFN1cmZhY2Ugb2YgZm9ybS1tb2RlbFxuICovXG5cbmV4cG9ydCAqIGZyb20gXCIuL2xpYi92YWxpZGF0b3JzL2JjZS52YWxpZGF0b3JcIjtcbmV4cG9ydCAqIGZyb20gXCIuL2xpYi92YWxpZGF0b3JzL3Bob25lLnZhbGlkYXRvclwiO1xuZXhwb3J0ICogZnJvbSBcIi4vbGliL3ZhbGlkYXRvcnMvc2x1Zy52YWxpZGF0b3JcIjtcblxuZXhwb3J0ICogZnJvbSBcIi4vbGliL21vZGVscy9wdWJsaWMtYXBpXCI7XG4iXX0=

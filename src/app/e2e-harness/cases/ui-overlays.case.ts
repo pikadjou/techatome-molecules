@@ -15,7 +15,6 @@ import { ModalState, TaTestIdDirective } from '@ta/utils';
  * Route: /e2e-harness/ui-overlays
  */
 @Component({
-  standalone: true,
   selector: 'app-case-ui-overlays',
   imports: [
     LayoutModalComponent,

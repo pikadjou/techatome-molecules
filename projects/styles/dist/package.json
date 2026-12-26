@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "main": "./dist",
   "peerDependencies": {
-    "@angular/common": "^19.0.0",
-    "@angular/core": "^19.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
@@ -12,16 +12,15 @@
   "sideEffects": false,
   "license": "MIT",
   "module": "fesm2022/ta-styles.mjs",
-  "typings": "index.d.ts",
+  "typings": "types/ta-styles.d.ts",
   "exports": {
     "./package.json": {
       "default": "./package.json"
     },
     ".": {
-      "types": "./index.d.ts",
-      "esm2022": "./esm2022/ta-styles.mjs",
-      "esm": "./esm2022/ta-styles.mjs",
+      "types": "./types/ta-styles.d.ts",
       "default": "./fesm2022/ta-styles.mjs"
     }
-  }
+  },
+  "type": "module"
 }

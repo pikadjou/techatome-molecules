@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -73,7 +73,6 @@ Si plusieurs éléments sont concernés, lis **toutes** les fiches pertinentes a
 
 ### Helpers
 
-- `DateHelper` — manipulation des dates dans les formulaires (`toApiFormat`, `fromApiFormat`).
 - `InputFactory` — factory pour créer des instances d'input de manière programmatique.
 
 ## Conventions

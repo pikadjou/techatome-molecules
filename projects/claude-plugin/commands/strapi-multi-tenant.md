@@ -13,7 +13,7 @@ $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 1. **Lis le skill `strapi-multi-tenant`** — il contient les règles détaillées et les défauts
    réellement survenus qui les motivent.

@@ -1,6 +1,6 @@
 @if (this.entry(); as entry) {
   <app-page-layout
-    [eyebrow]="this.api()?.pkg"
+    [eyebrow]="$safeNavigationMigration(this.api()?.pkg)"
     [title]="entry.id"
     [description]="this.demo()?.summary ?? ''"
   >
@@ -10,7 +10,9 @@
           <ta-title [level]="2">Import</ta-title>
           <pre class="identity-import" data-testid="import-line"><code>{{ this.importLine() }}</code></pre>
           <ta-text size="sm">
-            Classe <code>{{ api.className }}</code> — source
+            Classe
+            <code>{{ api.className }}</code>
+            — source
             <code>{{ api.file }}</code>
           </ta-text>
           @if (api.doc) {
@@ -48,8 +50,8 @@
         <section class="load-error" data-testid="demo-load-error">
           <ta-title [level]="2">Démonstration indisponible</ta-title>
           <ta-text size="sm">
-            Le chargement de cette démonstration a échoué. Le tableau d'API ci-dessous
-            reste exact, et la navigation vers les autres composants fonctionne.
+            Le chargement de cette démonstration a échoué. Le tableau d'API ci-dessous reste exact, et la navigation
+            vers les autres composants fonctionne.
           </ta-text>
         </section>
       } @else {

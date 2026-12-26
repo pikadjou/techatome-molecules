@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ButtonComponent, TaDefaultPanelComponent, TaOverlayPanelComponent } from "@ta/ui";
+import { ButtonComponent, TaDefaultPanelComponent, TaOverlayPanelComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-default-panel-overlay",
+  selector: 'app-ex-ta-default-panel-overlay',
   imports: [ButtonComponent, TaOverlayPanelComponent],
   template: `
     <ta-overlay-panel [panelConfig]="{ menuComponent: this.defaultPanel }">
@@ -14,7 +13,9 @@ import { ComponentDemo } from "../../demo.types";
         <ta-button type="secondary" icon="expand_more" [stopPropagationActivation]="false">Ouvrir le panneau</ta-button>
       </ng-template>
       <ng-template #panelContent>
-        <div class="p-space-md">Contenu projeté par #panelContent, affiché par ta-default-panel via l'injection MENU_TEMPLATE.</div>
+        <div class="p-space-md">
+          Contenu projeté par #panelContent, affiché par ta-default-panel via l'injection MENU_TEMPLATE.
+        </div>
       </ng-template>
     </ta-overlay-panel>
   `,
@@ -33,12 +34,13 @@ export class TaDefaultPanelOverlayExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-default-panel",
-  group: "Overlays",
-  summary: "Panneau générique qui projette un `TemplateRef` reçu par injection ; c'est le contenu par défaut d'un `ta-overlay-panel`.",
+  id: 'ta-default-panel',
+  group: 'Overlays',
+  summary:
+    "Panneau générique qui projette un `TemplateRef` reçu par injection ; c'est le contenu par défaut d'un `ta-overlay-panel`.",
   examples: [
     {
-      title: "Via ta-overlay-panel",
+      title: 'Via ta-overlay-panel',
       description:
         "Cliquer le bouton ouvre l'overlay CDK ; `TaOverlayService.openMenu()` instancie `ta-default-panel` en lui injectant `MENU_TEMPLATE` (le `#panelContent` ci-dessus) et `MENU_MAX_HEIGHT`, que le composant projette avec `ngTemplateOutlet`.",
       component: TaDefaultPanelOverlayExample,

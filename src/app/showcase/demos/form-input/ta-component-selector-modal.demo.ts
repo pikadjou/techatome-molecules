@@ -8,7 +8,6 @@ import { ModalState } from '@ta/utils';
 import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-component-selector-modal-basic',
   imports: [ComponentSelectorModal, ButtonComponent],
   template: `

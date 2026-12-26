@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   ContainerValidationComponent,
@@ -7,16 +7,15 @@ import {
   LoaderComponent,
   SwiperComponent,
   SwiperLightComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « container » @ta/ui — états et conteneurs.
  * Route: /e2e-harness/ui-container
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-container",
+  selector: 'app-case-ui-container',
   imports: [
     ContainerValidationComponent,
     EmptyComponent,
@@ -42,5 +41,5 @@ import { TaTestIdDirective } from "@ta/utils";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiContainerCase {
-  readonly items = ["A", "B", "C"];
+  readonly items = ['A', 'B', 'C'];
 }

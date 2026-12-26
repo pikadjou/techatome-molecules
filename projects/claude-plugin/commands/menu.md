@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -40,32 +40,27 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 - `ta-menu` (`MenuComponent`) — composant menu principal.
 - `ta-menu-item` (`MenuItemComponent`) — élément de menu individuel.
 - `ta-main-menu` (`MainMenuComponent`) — menu principal de l'application.
-- `ta-navigation` (`NavigationComponent`) — barre de navigation.
+- `ta-menu-navigation` (`NavigationComponent`) — barre de navigation (fiche : `references/menu/ta-navigation.md`).
 - `ta-context-menu` (`ContextMenuComponent`) — menu contextuel (clic droit / actions).
-- `ta-quick-actions` (`QuickActionsComponent`) — actions rapides.
-- `ta-quick-actions-custom` (`QuickActionsCustomComponent`) — actions rapides personnalisées.
-- `ta-toggle-navigation` (`ToggleNavigationComponent`) — toggle navigation.
-- `ta-bottom-sheet-basic` (`BottomSheetTemplateBasicComponent`) — template bottom sheet basique (mobile).
-- `ta-bottom-sheet-generic` (`BottomSheetTemplateGenericComponent`) — template bottom sheet générique (mobile).
+- `ta-bottom-sheet-template-basic` (`BottomSheetTemplateBasicComponent`) — template bottom sheet basique (mobile).
+- `ta-bottom-sheet-template-generic` (`BottomSheetTemplateGenericComponent`) — template bottom sheet générique (mobile).
 
 ### Modèles
 
 - `Menu` — modèle de menu racine.
 - `MenuBase` — modèle de base pour les éléments de menu.
-- `MenuIcon` (`MenuItemIcon`) — modèle élément avec icône.
-- `MenuCollapse` (`MenuItemCollapse`) — modèle élément repliable.
-- `MenuPanel` (`MenuItemPanel`) — modèle élément panneau.
+- `MenuIcon` — modèle élément avec icône.
+- `MenuPanel` — modèle élément panneau.
 - `MenuAction` — modèle action de menu.
 - `BottomSheetData` — données pour le bottom sheet.
 
 ### Helpers et types
 
-- `taRoutes` / `Routes` — routes du menu (voir `/patterns` section 1 pour le routing).
+- `TaRoutes` / `TaRoutesCore` / `TaMainRoute` — routes du menu (voir `/patterns` section 1 pour le routing).
 - Fonctions utilitaires pour la construction du menu.
 
 ## Conventions
 
 - Labels de menu = clés de traduction (via `@ta/translation`).
 - Routes dans les éléments de menu = routes Angular existantes.
-- Clés d'objets `MenuItemBase` triées alphabétiquement.
-- Ne pas utiliser `MenuModule` (deprecated) — composants standalone.
+- Composants standalone : les importer directement.

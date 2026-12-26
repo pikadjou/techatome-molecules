@@ -1,10 +1,11 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { TranslateModule } from "@ngx-translate/core";
-import { TaSizes } from "@ta/styles";
+import { TranslateModule } from '@ngx-translate/core';
 
-import { TaTranslationUI } from "../../../translation.service";
-import { UserLogoComponent, UserLogoData } from "../user-logo/user-logo.component";
+import { TaSizes } from '@ta/styles';
+
+import { TaTranslationUI } from '../../../translation.service';
+import { UserLogoComponent, UserLogoData } from '../user-logo/user-logo.component';
 
 export interface UserLogoNaming {
   firstName?: string;
@@ -12,19 +13,21 @@ export interface UserLogoNaming {
 }
 
 @Component({
-  selector: "ta-hello-user",
-  templateUrl: "./hello-user.component.html",
-  styleUrl: "./hello-user.component.scss",
-  standalone: true,
+  selector: 'ta-hello-user',
+  templateUrl: './hello-user.component.html',
+  styleUrl: './hello-user.component.scss',
   imports: [TranslateModule, UserLogoComponent],
 })
 export class HelloUserComponent {
   title = input<string | undefined>(undefined);
-  userInfo = input<{
-    profilePictureUrl?: string;
-    naming: UserLogoNaming | null;
-  } | undefined>(undefined);
-  bulletSize = input<TaSizes>("lg");
+  userInfo = input<
+    | {
+        profilePictureUrl?: string;
+        naming: UserLogoNaming | null;
+      }
+    | undefined
+  >(undefined);
+  bulletSize = input<TaSizes>('lg');
   footer = input<string | undefined>(undefined);
 
   constructor() {

@@ -1,16 +1,15 @@
-import { Component } from "@angular/core";
-import { ReactiveFormsModule } from "@angular/forms";
+import { Component } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 
-import { InputSlider } from "@ta/form-model";
+import { InputSlider } from '@ta/form-model';
 
-import { TaAbstractInputComponent } from "../../abstract.component";
-import { InputLayoutComponent } from "../../input-layout/input-layout.component";
+import { TaAbstractInputComponent } from '../../abstract.component';
+import { InputLayoutComponent } from '../../input-layout/input-layout.component';
 
 @Component({
-  selector: "ta-input-slider",
-  templateUrl: "./slider.component.html",
-  styleUrl: "./slider.component.scss",
-  standalone: true,
+  selector: 'ta-input-slider',
+  templateUrl: './slider.component.html',
+  styleUrl: './slider.component.scss',
   imports: [InputLayoutComponent, ReactiveFormsModule],
 })
 export class SliderComponent extends TaAbstractInputComponent<InputSlider> {

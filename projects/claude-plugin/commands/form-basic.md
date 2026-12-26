@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -43,13 +43,13 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 
 ### Composants internes (sous-composants)
 
-- `InputDynamicComponent` — rendu dynamique d'un input selon son type `InputBase`.
-- `InputPanelComponent` — rendu d'un `InputPanel` avec ses enfants.
-- `InputTranslationComponent` — rendu d'un `InputTranslation`.
+- `ta-input-dynamic` (`DynamicComponent`) — rendu dynamique d'un input selon son type `InputBase`.
+- `ta-form-panel` (`PanelComponent`) — rendu d'un `InputPanel` avec ses enfants.
+- `ta-input-translation` (`InputTranslationComponent`) — rendu d'un `InputTranslation`.
 
-### Services
+### Traductions
 
-- `FormTranslationService` — service de traduction du module form-basic.
+- `TaTranslationForm` — enregistre les traductions de la librairie.
 
 ## Architecture form system (3 couches)
 
@@ -61,7 +61,7 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 
 ## Conventions
 
-- Les modèles d'input viennent **toujours** de `@ta/form-model`.
+- Les modèles d'input viennent de `@ta/form-model`.
 - `ta-form` gère le `FormGroup` — ne pas créer de FormGroup manuellement si `ta-form` suffit.
 - Les labels sont des clés de traduction (pas de texte hardcodé).
-- Ne pas utiliser `FormModule` (deprecated) — utiliser les composants standalone.
+- Composants standalone : les importer directement.

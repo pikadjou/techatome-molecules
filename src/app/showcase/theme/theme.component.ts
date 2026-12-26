@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TextComponent, TitleComponent } from "@ta/ui";
+import { TextComponent, TitleComponent } from '@ta/ui';
 
-import { PageLayoutComponent } from "../../layout/page-layout.component";
+import { PageLayoutComponent } from '../../layout/page-layout.component';
 
 @Component({
-  standalone: true,
   imports: [PageLayoutComponent, TitleComponent, TextComponent],
-  templateUrl: "./theme.component.html",
-  styleUrl: "./theme.component.scss",
+  templateUrl: './theme.component.html',
+  styleUrl: './theme.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemePage {}

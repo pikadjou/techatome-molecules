@@ -1,21 +1,17 @@
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 
-import { InputCheckBox } from "@ta/form-model";
+import { InputCheckBox } from '@ta/form-model';
 
-import { TaAbstractInputComponent } from "../../abstract.component";
-import { FormLabelComponent } from "../../label/label.component";
+import { TaAbstractInputComponent } from '../../abstract.component';
+import { FormLabelComponent } from '../../label/label.component';
 
 @Component({
-  selector: "ta-input-checkbox",
-  templateUrl: "./checkbox.component.html",
-  styleUrl: "./checkbox.component.scss",
-  standalone: true,
+  selector: 'ta-input-checkbox',
+  templateUrl: './checkbox.component.html',
+  styleUrl: './checkbox.component.scss',
   imports: [FormLabelComponent],
 })
-export class CheckboxComponent extends TaAbstractInputComponent<
-  InputCheckBox,
-  boolean
-> {
+export class CheckboxComponent extends TaAbstractInputComponent<InputCheckBox, boolean> {
   constructor() {
     super();
   }

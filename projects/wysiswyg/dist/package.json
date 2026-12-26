@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "main": "./dist",
   "peerDependencies": {
-    "@angular/common": "^18.2.13",
-    "@angular/core": "^18.2.13"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "dependencies": {
     "@ta/notification": "^0.0.0",
@@ -32,16 +32,15 @@
   "sideEffects": false,
   "license": "MIT",
   "module": "fesm2022/ta-wysiswyg.mjs",
-  "typings": "index.d.ts",
+  "typings": "types/ta-wysiswyg.d.ts",
   "exports": {
     "./package.json": {
       "default": "./package.json"
     },
     ".": {
-      "types": "./index.d.ts",
-      "esm2022": "./esm2022/ta-wysiswyg.mjs",
-      "esm": "./esm2022/ta-wysiswyg.mjs",
+      "types": "./types/ta-wysiswyg.d.ts",
       "default": "./fesm2022/ta-wysiswyg.mjs"
     }
-  }
+  },
+  "type": "module"
 }

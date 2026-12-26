@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   ActionButtonComponent,
@@ -12,16 +12,15 @@ import {
   ShareButtonComponent,
   VeriffButtonComponent,
   WhatsappButtonComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « buttons » @ta/ui.
  * Route: /e2e-harness/ui-buttons
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-buttons",
+  selector: 'app-case-ui-buttons',
   imports: [
     ActionButtonComponent,
     ButtonToolComponent,
@@ -48,7 +47,7 @@ import { TaTestIdDirective } from "@ta/utils";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiButtonsCase {
-  readonly actions: ActionButtonData[] = [{ icon: "user", label: "Action", callback: () => undefined }];
-  readonly first: DualButtonInput = { icon: "user", label: "Premier", callback: () => undefined };
-  readonly second: DualButtonInput = { icon: "settings", label: "Second", callback: () => undefined };
+  readonly actions: ActionButtonData[] = [{ icon: 'user', label: 'Action', callback: () => undefined }];
+  readonly first: DualButtonInput = { icon: 'user', label: 'Premier', callback: () => undefined };
+  readonly second: DualButtonInput = { icon: 'settings', label: 'Second', callback: () => undefined };
 }

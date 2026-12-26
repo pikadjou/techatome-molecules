@@ -1,3 +1,0 @@
-export * from './lib/components/public-api';
-export * from './lib/helpers/public-api';
-export * from './lib/models/public-api';

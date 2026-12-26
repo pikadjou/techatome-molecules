@@ -6,7 +6,7 @@
 <div (click)="this.open()">
   <ta-font-icon [name]="this.iconType()"></ta-font-icon>
 </div>
-} @if (!this.mobileDetection) { @if (this.isFilterOpen) {
+} @if (!this.mobileDetection) { @if (this.isFilterOpen()) {
 <ta-layout-full-panel (closeEvent)="this.close()">
   <ng-template [ngTemplateOutlet]="filterTemplate"></ng-template>
 </ta-layout-full-panel>

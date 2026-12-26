@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { SearchHistoryDisplayerComponent } from "@ta/core";
+import { SearchHistoryDisplayerComponent } from '@ta/core';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-search-history-displayer-inline",
+  selector: 'app-ex-ta-search-history-displayer-inline',
   imports: [SearchHistoryDisplayerComponent],
   template: `
     <div style="max-width: 320px">
@@ -24,14 +23,13 @@ import { ComponentDemo } from "../../demo.types";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaSearchHistoryDisplayerInlineExample {
-  readonly searchType = { type: "vitrine-search-history-inline" };
+  readonly searchType = { type: 'vitrine-search-history-inline' };
 
-  selected = "";
+  selected = '';
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-search-history-displayer-dropdown",
+  selector: 'app-ex-ta-search-history-displayer-dropdown',
   imports: [SearchHistoryDisplayerComponent],
   template: `
     <div style="max-width: 320px">
@@ -49,26 +47,27 @@ export class TaSearchHistoryDisplayerInlineExample {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaSearchHistoryDisplayerDropdownExample {
-  readonly searchType = { type: "vitrine-search-history-dropdown" };
+  readonly searchType = { type: 'vitrine-search-history-dropdown' };
 
-  selected = "";
+  selected = '';
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-search-history-displayer",
-  group: "Recherche",
+  id: 'ta-search-history-displayer',
+  group: 'Recherche',
   summary:
-    "Champ de recherche (`ta-search-field`) avec liste des dernières recherches persistées en `localStorage`, en liste inline ou en menu déroulant.",
+    'Champ de recherche (`ta-search-field`) avec liste des dernières recherches persistées en `localStorage`, en liste inline ou en menu déroulant.',
   examples: [
     {
-      title: "Liste inline",
+      title: 'Liste inline',
       description:
         "Avec `searchHistory().type` renseigné et `isDropDown=false`, la liste des recherches récentes reste affichée sous le champ, sans interaction préalable. Valider une nouvelle recherche (Entrée, ou un second clic sur la loupe) l'ajoute en tête (cinq entrées max).",
       component: TaSearchHistoryDisplayerInlineExample,
     },
     {
-      title: "Menu déroulant",
-      description: "`isDropDown=true` : le même historique se présente dans un `mat-menu` qui s'ouvre au clic sur le champ, plutôt que de rester affiché en permanence.",
+      title: 'Menu déroulant',
+      description:
+        "`isDropDown=true` : le même historique se présente dans un `mat-menu` qui s'ouvre au clic sur le champ, plutôt que de rester affiché en permanence.",
       component: TaSearchHistoryDisplayerDropdownExample,
     },
   ],

@@ -1,7 +1,7 @@
-import { Component, computed, input, inject } from "@angular/core";
-import { DomSanitizer } from "@angular/platform-browser";
+import { Component, computed, inject, input } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 
-import { TaSizes } from "@ta/styles";
+import { TaSizes } from '@ta/styles';
 
 const FLAG_SVGS: Record<string, string> = {
   fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><rect width="213.3" height="480" fill="#002654"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce1126"/></svg>',
@@ -14,21 +14,17 @@ const FLAG_SVGS: Record<string, string> = {
 };
 
 const SIZE_MAP: Record<string, string> = {
-  xs: "20px",
-  sm: "24px",
-  md: "32px",
-  lg: "48px",
+  xs: '20px',
+  sm: '24px',
+  md: '32px',
+  lg: '48px',
 };
 
 @Component({
-  selector: "ta-flag-icon",
+  selector: 'ta-flag-icon',
   template: `
     @if (this.svgContent()) {
-      <div
-        [innerHTML]="this.svgContent()"
-        [style.width]="this.getWidth()"
-        class="flag-icon"
-      ></div>
+      <div [innerHTML]="this.svgContent()" [style.width]="this.getWidth()" class="flag-icon"></div>
     }
   `,
   styles: `
@@ -46,7 +42,7 @@ const SIZE_MAP: Record<string, string> = {
 })
 export class FlagIconComponent {
   code = input.required<string>();
-  size = input<TaSizes>("sm");
+  size = input<TaSizes>('sm');
 
   private readonly _sanitizer = inject(DomSanitizer);
 
@@ -57,6 +53,6 @@ export class FlagIconComponent {
   });
 
   getWidth(): string {
-    return SIZE_MAP[this.size()] ?? "24px";
+    return SIZE_MAP[this.size()] ?? '24px';
   }
 }

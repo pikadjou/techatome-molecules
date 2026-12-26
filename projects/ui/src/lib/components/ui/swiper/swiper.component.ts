@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA, Component, ViewEncapsulation } from '@angular/core';
 
 import { Observable } from 'rxjs';
@@ -10,11 +9,10 @@ export interface SwiperData {
 
 @Component({
   selector: 'ta-swiper',
-  standalone: true,
   templateUrl: './swiper.component.html',
   styleUrl: './swiper.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   encapsulation: ViewEncapsulation.None,
-  imports: [CommonModule],
+  imports: [],
 })
 export class SwiperComponent {}

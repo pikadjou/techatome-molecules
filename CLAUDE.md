@@ -8,23 +8,6 @@ This is **Techatome Molecules** (internally called "Taelot"), an Angular monorep
 
 The repository uses the `@ta/` namespace for all published packages and follows a structured approach to component library development with Storybook for documentation and testing.
 
-## Custom Slash Commands
-
-This project has dedicated slash commands for accelerating development:
-
-| Command | Description |
-|---------|-------------|
-| `/ta-component` | Create a new Angular component following all @ta conventions |
-| `/ta-form-input` | Create a new form input type with abstract input pattern |
-| `/ta-service` | Create a new injectable service |
-| `/ta-story` | Create a Storybook story for a component |
-| `/ta-build` | Smart dependency-aware build |
-| `/ta-graphql` | Create GraphQL queries/mutations with @ta/server |
-| `/ta-library` | Scaffold a new @ta/ library |
-| `/ta-translate` | Manage i18n translations |
-| `/ta-model` | Create models, interfaces, enums |
-| `/ta-doc` | Generate component/library documentation |
-
 ## Common Development Commands
 
 ### Dependencies & Setup
@@ -40,7 +23,7 @@ yarn checkfiles                 # Verify installed dependencies
 yarn start                      # Start main application dev server
 yarn start-local                # Start with local environment config
 yarn build                     # Clean every .build, then build all libraries in dependency order (Nx)
-yarn watch                     # Watch for changes and rebuild + start dev server
+yarn watch                     # Alias of watch:lib (rebuilds affected libraries, no dev server)
 ```
 
 ### Library Development
@@ -95,6 +78,7 @@ The project is organized into specialized libraries under the `projects/` direct
 - **Feature Libraries**: `@ta/charts`, `@ta/wysiswyg`, `@ta/translation`, `@ta/features`
 - **File Management**: `@ta/files-basic`, `@ta/files-extended`
 - **Configuration**: `@ta/eslint-config`, `@ta/prettier-config`
+- **Testing**: `@ta/testing`
 - **Integration**: `@ta/capacitor`, `@ta/cms`, `@ta/user`
 
 ### Dependency Graph (build order)
@@ -104,19 +88,20 @@ Layer 0:  @ta/styles, @ta/charts, @ta/testing, @ta/eslint-config, @ta/prettier-c
 Layer 1:  @ta/icons
 Layer 2:  @ta/utils
 Layer 3:  @ta/server
-Layer 4:  @ta/capacitor, @ta/translation
-Layer 5:  @ta/ui
-Layer 6:  @ta/menu, @ta/notification
-Layer 7:  @ta/services
-Layer 8:  @ta/wysiswyg
-Layer 9:  @ta/form-model
-Layer 10: @ta/files-basic
-Layer 11: @ta/form-input, @ta/files-extended
-Layer 12: @ta/form-basic, @ta/cms, @ta/user
-Layer 13: @ta/core, @ta/features
+Layer 4:  @ta/translation
+Layer 5:  @ta/capacitor
+Layer 6:  @ta/ui
+Layer 7:  @ta/menu, @ta/notification
+Layer 8:  @ta/services
+Layer 9:  @ta/wysiswyg
+Layer 10: @ta/form-model
+Layer 11: @ta/files-basic
+Layer 12: @ta/form-input, @ta/files-extended
+Layer 13: @ta/form-basic, @ta/cms, @ta/user
+Layer 14: @ta/core, @ta/features
 ```
 
-Computed from the libraries' `package.json` on 2026-10-13; `nx graph` is the source of truth.
+Computed from the libraries' `package.json` on 2026-11-24; `nx graph` is the source of truth.
 
 ### Build Output: `.build` (local) vs `dist` (versioned)
 
@@ -135,9 +120,7 @@ Computed from the libraries' `package.json` on 2026-10-13; `nx graph` is the sou
 - Uses **Nx** for task orchestration (graph, ordering, caching) over Yarn workspaces
 - The dependency graph is read from each library's `package.json` — `analyzeSourceFiles`
   is off in `nx.json`: the `@ta/ui` stories import `@ta/menu` while `menu → ui`, which Nx
-  would report as a cycle. (The former source cycle `ui → services → notification → ui` was
-  broken on 2026-10-13 by moving `TaSharedMenuService` to `@ta/utils`.)
-  A library that gains a dependency must therefore declare it in its `package.json`,
+  would report as a cycle. A library that gains a dependency must therefore declare it in its `package.json`,
   or Nx will build it too early.
 - All packages follow the `@ta/` namespace convention
 - Each library has its own `package.json`, `ng-package.json`, and TypeScript configurations
@@ -151,24 +134,24 @@ Computed from the libraries' `package.json` on 2026-10-13; `nx graph` is the sou
 - **Testing**: Karma + Jasmine for unit tests
 - **Linting**: ESLint with Angular-specific rules
 
-## Coding Conventions (MUST FOLLOW)
+## Coding Conventions
 
 ### Component Rules
 
-1. **ALWAYS `standalone: true`** - no NgModules for components
-2. **ALWAYS use signal inputs**: `input<T>()` or `input.required<T>()` - NEVER `@Input()` decorator
-3. **ALWAYS extend base classes**: `TaBaseComponent` from `@ta/utils` (or `TaAbstractInputComponent` for form inputs).
+1. **`standalone: true`** - no NgModules for components
+2. **Signal inputs**: `input<T>()` or `input.required<T>()` - not the `@Input()` decorator
+3. **Base classes**: extend `TaBaseComponent` from `@ta/utils` (or `TaAbstractInputComponent` for form inputs).
    Only exception: a purely presentational component (no subscription, no request, no routing) may stay without a base class
 4. **Selector prefix**: always `ta-` (e.g., `ta-button`, `ta-user-card`)
-5. **Angular control flow**: use `@if`, `@for`, `@switch` - NEVER `*ngIf`, `*ngFor`
+5. **Angular control flow**: use `@if`, `@for`, `@switch` - not `*ngIf`, `*ngFor`
 6. **Subscription management**: always use `this._registerSubscription()` from base class
 7. **Request states**: use `this.requestState` from base class for loading/error states
 8. **Content projection**: prefer `<ng-content>` over complex template inputs
-9. **Outputs**: `output<T>()` - NEVER `@Output()` / `EventEmitter`
-10. **Queries**: `viewChild()` / `viewChildren()` / `contentChild()` - NEVER `@ViewChild()` / `@ContentChild()`
-11. **Host bindings**: `host: { '(event)': '…', '[attr.x]': '…' }` metadata - NEVER `@HostListener` / `@HostBinding`
+9. **Outputs**: `output<T>()` - not `@Output()` / `EventEmitter`
+10. **Queries**: `viewChild()` / `viewChildren()` / `contentChild()` - not `@ViewChild()` / `@ContentChild()`
+11. **Host bindings**: `host: { '(event)': '…', '[attr.x]': '…' }` metadata - not `@HostListener` / `@HostBinding`
 12. **Styles**: `styleUrl: './x.scss'` (singular), never `styleUrls: [...]`
-13. **Logs**: `Logger` from `@ta/server` - NEVER `console.*`
+13. **Logs**: `Logger` from `@ta/server` - not `console.*`
 14. **Secrets**: never hardcode API keys; the host application injects them (`provideGoogleMaps({ apiKey })`, `provideForm({ googleMapsApiKey })`)
 
 ### Import Ordering
@@ -194,7 +177,7 @@ import { MyLocalService } from '../services/my-local.service';
 ### SCSS Rules
 
 ```scss
-// ALWAYS import shared mixins
+// Import the shared mixins you use
 @use "ta/utils/mixins/common";
 @use "ta/utils/mixins/flex";
 @use "ta/utils/mixins/fonts";
@@ -232,7 +215,7 @@ import { MyLocalService } from '../services/my-local.service';
 }
 ```
 
-**Key color tokens:** `common.get-var(brand, 500)`, `common.get-var(text, primary/secondary/brand)`, `common.get-var(surface, primary/secondary/hover)`, `common.get-var(border, primary/secondary)`, `common.get-var(icon, primary/brand)`, `common.get-var(semantic, red/green/orange)`
+**Key color tokens:** `common.get-var(brand, 500)`, `common.get-var(text, primary/secondary)`, `common.get-var(surface, primary/secondary)`, `common.get-var(border, primary/secondary)`, `common.get-var(icon, primary/secondary)`; nested keys take a third argument: `common.get-var(text, brand, primary)`, `common.get-var(surface, hover, primary)`, `common.get-var(semantic, red/green/orange)`
 
 ### CSS Utility Classes (available in templates)
 
@@ -263,7 +246,7 @@ import { MyLocalService } from '../services/my-local.service';
 <span class="tov-e">Truncated with ellipsis...</span>
 
 <!-- Border radius -->
-<div class="bdr-radius-rounded">  <!-- 8px radius -->
+<div class="bdr-radius-rounded">  <!-- 10px radius -->
 ```
 
 ### Base Class Helpers (from TaAbstractComponent)
@@ -273,26 +256,26 @@ import { MyLocalService } from '../services/my-local.service';
 this.requestState.asked();          // Start loading
 this.requestState.completed();      // Stop loading
 this.requestState.onError(500, 'msg'); // Set error
-this.requestState.isLoading();      // signal<boolean>
+this.requestState.isLoading();      // boolean, read from the `loading` signal
 this.requestState.clean();          // Reset all
 // In template: <ta-loader [isLoading]="this.requestState.isLoading()">
 ```
 
 **BreakpointDetection** - responsive breakpoints:
 ```typescript
-this.breakpoints.isMobile    // sync boolean
-this.breakpoints.isDesktop   // sync boolean
-this.breakpoints.isLessThanMD  // sync: < 768px
-this.breakpoints.isMoreThanLG$ // Observable<boolean>: >= 992px
+this.breakpoints.isMobile    // sync: < 576px
+this.breakpoints.isDesktop   // sync: >= 1200px
+this.breakpoints.isLessThanMD  // sync: < 992px (XS + SM + MD ranges)
+this.breakpoints.isMoreThanLG$ // Observable<boolean>: >= 1200px
 ```
 Breakpoints: XS(0-575), SM(576-767), MD(768-991), LG(992-1199), XL(1200-1399), XXL(1400+)
 
 ### Service Rules
 
-- ALWAYS `@Injectable({ providedIn: 'root' })` for singletons
-- ALWAYS use `inject()` function, not constructor injection
-- ALWAYS prefix class name with `Ta` (e.g., `TaAuthService`)
-- ALWAYS return `Observable<T>`, never Promises
+- `@Injectable({ providedIn: 'root' })` for singletons
+- Use the `inject()` function, not constructor injection
+- Prefix the class name with `Ta` (e.g., `TaAuthService`)
+- Return `Observable<T>`, never Promises
 - Use `Logger.LogInfo()` / `Logger.LogError()` from `@ta/server`
 - Use private `_` prefix for services and methods: `private _myService = inject(MyService)`
 
@@ -322,8 +305,6 @@ const inputs = [
 
 **InputBase<T> runtime API:** `input.value` (get/set), `input.changeValue$` (Subject), `input.formControl`, `input.disable()`, `input.enable()`, `input.destroy()`
 
-See `.claude/reference/forms-reference.md` for all 25+ input types and complete API.
-
 ### GraphQL (via @ta/server)
 
 - Use `createQuery<T>()` for every read query; paginate with `paging: { mode: 'offset', skip }` (`totalCount` + `items`)
@@ -340,38 +321,29 @@ Pattern: `<library>.<feature>.<element>.<action>`
 Files: `projects/<lib>/src/i18n/{en,fr,de,nl}.json`
 Usage: `{{ 'key' | translate }}` or `TranslateService.instant('key')`
 
-## Detailed Reference Files
-
-For complete API documentation, see `.claude/reference/`:
-- **`.claude/reference/ui-reference.md`** - All 60+ UI components with selectors, inputs, outputs, usage
-- **`.claude/reference/utils-reference.md`** - All base classes, directives, pipes, helpers, utility functions
-- **`.claude/reference/styles-reference.md`** - All SCSS mixins, CSS classes, design tokens, breakpoints
-- **`.claude/reference/forms-reference.md`** - All 25+ form input types, form system API, validators
-- **`.claude/reference/server-reference.md`** - GraphQL, REST, Strapi, WhereType, mutations
-
 ## Component Catalog Quick Reference
 
 ### @ta/ui - UI Components (60+)
 **Basic**: `ButtonComponent`, `BadgeComponent`, `LabelComponent`, `TextComponent`, `LinkComponent`, `TitleComponent`, `BannerComponent`
-**Buttons**: `ActionButtonComponent`, `DualButtonComponent`, `ToolButtonComponent`
+**Buttons**: `ActionButtonComponent`, `DualButtonComponent`, `ButtonToolComponent`
 **Display**: `BooleanIconComponent`, `CivilityComponent`, `CriticityComponent`, `CultureComponent`, `DurationComponent`, `TimeAgoComponent`, `TrigramComponent`, `UserLogoComponent`, `UsersListComponent`, `AddressComponent`, `ContactInformationComponent`, `MegaoctetComponent`
 **Progress**: `ProgressComponent`, `ProgressCircleComponent`, `ProgressBarDataComponent`, `RatingComponent`
-**Interactive**: `ExpansionPanelComponent`, `ExpandableTextComponent`, `ToggleCardComponent`
+**Interactive**: `TaExpansionPanelComponent`, `ExpandableTextComponent`, `ToggleCardComponent`
 **Notification**: `ToastComponent`, `NotificationBadgeComponent`, `BulletComponent`
-**Layout**: `LayoutPageComponent`, `LayoutHeaderComponent`, `LayoutHeaderDefaultComponent`, `LayoutHeaderLogoComponent`, `LayoutTitleComponent`, `LayoutContentComponent`, `LayoutNavComponent`, `LayoutSideComponent`, `LayoutSideContentComponent`, `LayoutSideCtaComponent`, `LayoutPanelComponent`, `LayoutFullPanelComponent`, `LayoutFlexComponent`, `LayoutModalComponent`, `LayoutModalContainerComponent`, `LayoutWithBottomNavComponent`, `LayoutWithPanelComponent`
-**Container**: `LoaderComponent`, `EmptyComponent`, `ErrorComponent`, `SwiperLightComponent`, `ContainerValidationComponent`, `ModalValidationComponent`
-**Card**: `CardComponent`, `CardHeaderComponent`, `CardTitleComponent`, `CardSubtitleComponent`, `CardContentComponent`, `CardCtaComponent`, `CardImageComponent`, `CardTagComponent`, `DashboardComponent`
+**Layout**: `LayoutPageComponent`, `LayoutHeaderComponent`, `LayoutHeaderDefaultComponent`, `LayoutHeaderLogoComponent`, `LayoutTitleComponent`, `LayoutContentComponent`, `LayoutNavComponent`, `LayoutSideComponent`, `LayoutSideContentComponent`, `LayoutSideCtaComponent`, `LayoutPanelComponent`, `LayoutFullPanelComponent`, `LayoutFlexComponent`, `LayoutModalComponent`, `TemplateModalContainerComponent`, `LayoutWithBottomNavComponent`, `LayoutWithPanelComponent`
+**Container**: `LoaderComponent`, `EmptyComponent`, `ErrorComponent`, `SwiperLightComponent`, `ContainerValidationComponent`, `ValidationModal`
+**Card**: `CardComponent`, `CardHeaderComponent`, `CardTitleComponent`, `CardSubtitleComponent`, `CardContentComponent`, `CardCtaComponent`, `CardImageComponent`, `CardTagComponent`, `DashboardCardComponent`
 **List**: `ListContainerComponent`, `ListElementComponent`, `ListTitleComponent`, `ListSubTitleComponent`, `ListTagComponent`, `ListExtraInformationComponent`
-**Overlay**: `TaOverlayPanelComponent`, `DefaultPanelComponent`, `TaOverlayService`
+**Overlay**: `TaOverlayPanelComponent`, `TaDefaultPanelComponent`, `TaOverlayService`
 **Swiper**: `SwiperComponent`
-**Tree**: `TreeContainerComponent`, `TreeItemComponent`, `TreeChildrenComponent`
+**Tree**: `TaTreeContainerComponent`, `TaTreeItemComponent`, `TaTreeChildrenComponent`
 
 ### @ta/icons
 `FontIconComponent` (`ta-font-icon`), `LocalIconComponent` (`ta-local-icon`), `MaterialIconComponent` (`ta-material-icon`)
 `TaIconType` enum (100+ icons), `TaIconsService`, `isFontIcon()`, `isLocalIcon()`, `getFontIcon()`
 
 ### @ta/form-input - 24 Input Components
-`TextBoxComponent`, `TextareaComponent`, `DropdownComponent`, `InputChoicesComponent`, `CheckboxComponent`, `RadioComponent`, `DatePickerComponent`, `TimePickerComponent`, `SliderComponent`, `ToggleComponent`, `SwitchComponent`, `ColorPickerComponent`, `RatingComponent`, `PhoneComponent`, `SearchFieldComponent`, `WysiswygComponent`, `UploadComponent`, `InputImageComponent`, `InputImagesComponent`, `InputLogoComponent`, `InputSchemaComponent`, `CultureComponent`, `ComponentComponent`, `LabelComponent`
+`TextBoxComponent`, `TextareaComponent`, `DropdownComponent`, `InputChoicesComponent`, `CheckboxComponent`, `RadioComponent`, `DatePickerComponent`, `TimePickerComponent`, `SliderComponent`, `ToggleComponent`, `SwitchComponent`, `ColorPickerComponent`, `RatingComponent`, `InputPhoneComponent`, `SearchFieldComponent`, `WysiswygComponent`, `UploadComponent`, `InputImageComponent`, `InputImagesComponent`, `InputLogoComponent`, `InputSchemaComponent`, `CultureComponent`, `ComponentInputComponent`, `LabelComponent`
 
 ### @ta/form-model - 25+ Input Models
 `InputBase<T>`, `InputTextBox`, `InputTextarea`, `InputEmail`, `InputPassword`, `InputPhone`, `InputNumber`, `InputDropdown`, `InputChoices`, `InputCheckBox`, `InputRadio`, `InputDatePicker`, `InputTimePicker`, `InputSlider`, `InputSwitch`, `InputColorPicker`, `InputRating`, `InputUpload`, `InputImages`, `InputLogo`, `InputWysiswyg`, `InputSchema`, `InputAddress`, `InputCulture`, `InputComponent`, `InputPanel`, `InputLabel`, `InputDynamic`, `InputTranslation`
@@ -384,12 +356,12 @@ Validators: `phoneValidator()`, `slugValidator()`
 `provideForm({ googleMapsApiKey })` - Google Places key for the address autocomplete
 
 ### @ta/core
-`FiltersContainerComponent`, `FilterContainerComponent`, `FilterDisplayerComponent`, `FiltersTagComponent`, `SearchDisplayerComponent`, `SearchHistoryDisplayerComponent`, `DocumentsComponent`, `UploadDocumentModal`, `TextToClipboardComponent`, `MapComponent`
+`FiltersContainerComponent`, `FilterContainerComponent`, `FilterDisplayerComponent`, `FiltersTagComponent`, `SearchDisplayerComponent`, `SearchHistoryDisplayerComponent`, `TextToClipboardComponent`, `MapComponent`
 Providers: `provideGTM()`, `provideGoogleMaps({ apiKey, libraries? })` (token `TA_GOOGLE_MAPS_CONFIG`)
 
 ### @ta/server
-`TaGraphService`, `TaServerService`, `TaServerErrorService`, `BaseService`, `Logger`, `TaStrapiService`, `BaseStrapiService`, `CacheInterceptor`
-Helpers: `createQuery<T>()` (offset or cursor paging), `createMutation()`, `toPage()`, `appendPage()`, `handleRequest()`
+`TaGraphService`, `TaServerSevice` (sic), `TaServerErrorService`, `TaBaseService`, `Logger`, `TaStrapiService`, `TaBaseStrapiService`, `CacheInterceptor`
+Helpers: `createQuery<T>()` (offset or cursor paging), `createMutation()`, `toPage()`, `appendPage()`, `HandleSimpleRequest<T>`, `HandleComplexRequest<T>`
 Types: `GraphPayload`, `GraphMutationPayload`, `GraphMutationBuilderPayload`, `GraphQueryInput<T>`, `WhereType<T>`, `OrderType<T>`, `GraphReponsePaged<T>`, `GraphEndpoint`, `IGraphConfig`
 Providers: `provideServer()`, `provideStrapi()`
 
@@ -407,37 +379,37 @@ Providers: `provideServer()`, `provideStrapi()`
 `TaNotificationService`, `ENotificationCode` enum
 
 ### @ta/translation
-`TranslatePipe`, `TranslateDirective`, `TaTranslationService`, `TranslationRegistryService`, `LazyTranslationService`, `AbstractTranslationModule`
+`TranslatePipe`, `TranslateDirective`, `TaTranslationService`, `TaTranslationRegistryService`, `TaLazyTranslationService`, `TaAbstractTranslationModule`
 
 ### @ta/menu
-`MenuComponent`, `MenuItemComponent`, `MainMenuComponent`, `NavigationComponent`, `ContextMenuComponent`, `QuickActionsComponent`, `QuickActionsCustomComponent`, `ToggleNavigationComponent`, `BottomSheetTemplateBasicComponent`, `BottomSheetTemplateGenericComponent`
+`MenuComponent`, `MenuItemComponent`, `MainMenuComponent`, `NavigationComponent`, `ContextMenuComponent`, `BottomSheetTemplateBasicComponent`, `BottomSheetTemplateGenericComponent`
 Models: `Menu`, `MenuBase`, `MenuIcon`, `MenuAction`
 
 ### @ta/services
-`TaEnumerationService`, `TaDocumentsService`, `TaProjectsService`, `TaNetworkService`, `TaConfigurationService` (+ `TaSharedMenuService` re-exported from `@ta/utils`)
-DTOs: `TranslatedEnumeration`, `User`, `Picture`, `DocumentDto`, `FileType`, `Project`, `Status`
+`TaDocumentsService`, `TaProjectsService`, `TaNetworkService`, `TaConfigurationService` (+ `TaSharedMenuService` re-exported from `@ta/utils`)
+DTOs: `TranslatedEnumeration`, `User`, `Picture`, `DocumentDto`, `FileType`, `Project`, `ProjectStatus`
 
 ### @ta/features
 `TaGridComponent`, `TaGridContainerComponent`, `TaGridFormComponent`, `TaGridSearchComponent`, `TaGridTagsComponent`, `TaGridControlComponent`
 Types: `ParameterType` enum, `ColMetaData<T>`, `Preset`
 
 ### @ta/charts
-`BarChartComponent`, `LineChartComponent`, `DoughnutChartComponent`, `MixedChartComponent`, `PieChartComponent`
+`TaChartBarComponent`, `TaChartLineComponent`, `TaChartDoughnutComponent`, `TaChartMixedComponent`, `TaChartPieComponent`
 
 ### @ta/files-basic
-`FilesListComponent`, `FilesEditComponent`, `DocumentsListComponent`
+`FileListComponent`, `FileEditComponent`, `DocumentsListComponent`
 
 ### @ta/files-extended
-`FilesDisplayComponent`, `FilesUploadComponent`, `TaUploadDocumentFormService`
+`FilesDisplayComponent`, `UploadComponent`, `TaUploadDocumentFormService`
 
 ### @ta/user
-`LoginCardComponent`, `LoginComponent`, `SigninComponent`, `MyAccountComponent`, `GuardComponent`, `SwitchLanguageCtaComponent`
+`LoginCardComponent`, `LoginRedirectComponent`, `SignRedirectComponent`, `MyAccountComponent`, `GuardComponent`, `SwitchLanguageCtaComponent`
 
 ### @ta/cms
 `CmsComponent`, `SaleComponent`, `TaCmsService`
 
 ### @ta/capacitor
-`DeviceInfoService`, `DeviceNetworkService`, `DevicePositionService`, `PwaService`
+`TaDeviceInfoService`, `TaDeviceNetworkService`, `TaDevicePositionService`, `TaPwaService`
 
 ## Library File Paths
 
@@ -467,7 +439,7 @@ Types: `ParameterType` enum, `ColMetaData<T>`, `Preset`
 
 ### DO
 - Use `input()` signal API for all new component inputs
-- Extend `TaBaseComponent` for any new component
+- Extend `TaBaseComponent` for any new component, except purely presentational ones (see Component Rules, 3)
 - Use `common.get-var()` for all style values
 - Use `_registerSubscription()` for every subscription
 - Export from `public-api.ts` at every level
@@ -482,14 +454,14 @@ Types: `ParameterType` enum, `ColMetaData<T>`, `Preset`
 - Use constructor injection (use `inject()` function)
 - Import from dist/ or .build/ folders (always import from `@ta/<lib>`)
 - Hardcode API keys or secrets in a library (the host app provides them through a provider config)
-- Build or commit `projects/**/dist` by hand (only the CI writes them, see below)
+- Build or commit `projects/**/dist` by hand (only the CI writes them, see "Build Output" above)
 - Forget to clean up subscriptions (base class handles it via ngOnDestroy)
 
 ## Development Workflow
 
 ### Creating New Libraries
 
-Follow the documented process in README.md or use `/ta-library`:
+Follow the documented process in README.md:
 
 1. Generate library: `ng g lib [LibName]`
 2. Update `ng-package.json` dest to `'.build'`
@@ -505,13 +477,6 @@ Follow the documented process in README.md or use `/ta-library`:
 - Test individual libraries: `ng test @ta/[LibName]`
 - Use Storybook for component development and documentation
 
-### Code Organization
-
-- Each library follows Angular library structure with `src/lib/` containing main code
-- Public APIs are defined in `public-api.ts` files
-- Components, services, and models are organized in dedicated folders
-- Translation files and type definitions are co-located with their features
-
 ## Environment & Configuration
 
 ### Build Configurations
@@ -519,13 +484,6 @@ Follow the documented process in README.md or use `/ta-library`:
 - **Production**: Optimized builds with budgets (500kb warning, 1mb error)
 - **Development**: Unoptimized with source maps
 - **Local**: Development mode with environment file replacement
-
-### Style System
-
-- SCSS-based styling with shared style library (`@ta/styles`)
-- Angular Material integration
-- Custom component styling following BEM-like conventions
-- Style preprocessing with include paths for shared styles
 
 ## Testing Notes
 

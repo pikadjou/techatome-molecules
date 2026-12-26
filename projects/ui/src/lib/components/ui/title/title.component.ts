@@ -1,13 +1,12 @@
-import { NgClass, NgTemplateOutlet } from "@angular/common";
-import { Component, input } from "@angular/core";
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { Component, input } from '@angular/core';
 
-import { FontIconComponent } from "@ta/icons";
+import { FontIconComponent } from '@ta/icons';
 
 @Component({
-  selector: "ta-title",
-  templateUrl: "./title.component.html",
-  styleUrl: "./title.component.scss",
-  standalone: true,
+  selector: 'ta-title',
+  templateUrl: './title.component.html',
+  styleUrl: './title.component.scss',
   imports: [NgClass, NgTemplateOutlet, FontIconComponent],
 })
 export class TitleComponent {

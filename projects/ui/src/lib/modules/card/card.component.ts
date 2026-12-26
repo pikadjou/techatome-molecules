@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 
 import { NewComponent } from '../../components/ui/new/new.component';
 
@@ -7,7 +7,6 @@ import { NewComponent } from '../../components/ui/new/new.component';
   selector: 'ta-card',
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss',
-  standalone: true,
   imports: [NgClass, NewComponent],
   host: {
     '[class.full-height]': 'this.fullHeight()',
@@ -37,13 +36,13 @@ export class CardComponent {
 
   click = output<any>();
 
-  public hasHandler: boolean = false;
+  public readonly hasHandler = signal(false);
 
   ngOnInit() {
     // With output() signal API, subscriber detection is not available.
     // The hover class is applied when hasHandler is true.
     // Parent components binding (click) will trigger the output.
-    this.hasHandler = (this.click as any)['listeners']?.length > 0 || false;
+    this.hasHandler.set((this.click as any)['listeners']?.length > 0 || false);
   }
   constructor() {}
 

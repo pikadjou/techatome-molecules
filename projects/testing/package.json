@@ -8,9 +8,9 @@
     "postpublish": "rm -rf .build/"
   },
   "peerDependencies": {
-    "@angular/common": "^18.2.13",
-    "@angular/core": "^18.2.13",
-    "@angular/router": "^18.2.13",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/router": "^22.0.0",
     "@playwright/test": "^1.48.0"
   },
   "dependencies": {

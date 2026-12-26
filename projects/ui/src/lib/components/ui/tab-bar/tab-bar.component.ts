@@ -23,7 +23,6 @@ export type TabBarVariant = 'underline' | 'pill';
   selector: 'ta-tab-bar',
   templateUrl: './tab-bar.component.html',
   styleUrl: './tab-bar.component.scss',
-  standalone: true,
   imports: [FontIconComponent, NgClass, TranslateModule],
 })
 export class TabBarComponent {

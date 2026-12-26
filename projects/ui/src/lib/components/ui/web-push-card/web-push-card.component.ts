@@ -24,7 +24,6 @@ export type WebPushCardState = 'unsupported' | 'install' | 'denied' | 'active' |
   selector: 'ta-web-push-card',
   templateUrl: './web-push-card.component.html',
   styleUrl: './web-push-card.component.scss',
-  standalone: true,
   imports: [TranslateModule, BannerComponent, ButtonComponent, TextComponent, TitleComponent],
 })
 export class WebPushCardComponent extends TaBaseComponent {

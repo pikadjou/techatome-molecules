@@ -12,7 +12,7 @@ Question ou tâche : $ARGUMENTS
 
 ---
 
-## ⚠️ WORKFLOW OBLIGATOIRE
+## Workflow
 
 Avant de répondre à la question :
 
@@ -36,20 +36,20 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 
 ### Services communs
 
-- `TaEnumerationService` (`EnumerationService`) — service de gestion des énumérations avec traduction.
-- `translatedEnumerationHelpers` — helpers pour les énumérations traduites (toDropdownOptions…).
-- `TaSharedMenuService` (`MenuService`) — état du menu ; vit dans `@ta/utils`, réexporté ici.
-- `TaDocumentsService` (`DocumentsService`) — service de gestion des documents.
+- `TaSharedMenuService` — état du menu ; vit dans `@ta/utils`, réexporté ici.
+- `TaDocumentsService` — service de gestion des documents.
 - `TaProjectsService` — service de gestion des projets.
+- `TaNetworkService` — état du réseau.
+- `TaConfigurationService` — configuration de l'application.
 
 ### DTOs partagés
 
 - `TranslatedEnumeration` — énumération avec traduction.
 - `User` — modèle utilisateur partagé.
 - `Picture` — modèle image/photo.
-- `DocumentDto` / `Document` — document partagé.
+- `DocumentDto` — document partagé.
 - `FileType` — type de fichier.
-- `Project` / `Status` — projet et statut partagés.
+- `Project` / `ProjectStatus` — projet et statut partagés.
 - `UploadFilePayloadInput` — payload d'upload de fichier.
 
 ## Conventions
@@ -57,4 +57,3 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 - Services `@Injectable({ providedIn: 'root' })` par défaut.
 - Utiliser `inject()` plutôt que l'injection par constructeur.
 - DTOs suivent le pattern `XxxPayloadInput` pour les créations/modifications.
-- Les enums doivent passer par `TaEnumerationService` pour la traduction (jamais traduits manuellement).

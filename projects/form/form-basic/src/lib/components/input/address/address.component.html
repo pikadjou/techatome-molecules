@@ -1,7 +1,7 @@
-<ta-form-label [input]="this.input"></ta-form-label>
+<ta-form-label [input]="this.input()"></ta-form-label>
 
 <div class="address-form flex-column g-space-md">
-  @if (this.searchEnabled) {
+  @if (this.searchEnabled()) {
     <div class="address-search">
       <ta-font-icon class="address-search__icon" name="search" type="sm"></ta-font-icon>
       <input
@@ -16,21 +16,21 @@
   }
 
   <div class="grid g-space-sm">
-    <div class="one-half">
+    <div class="one-half mobile-full">
       <ta-input-textbox
         [input]="this.streetInput"
         [standalone]="true"
         (valueChanged)="this.onSubInputChanged()"
       ></ta-input-textbox>
     </div>
-    <div class="one-fourth">
+    <div class="one-fourth mobile-one-half">
       <ta-input-textbox
         [input]="this.numberInput"
         [standalone]="true"
         (valueChanged)="this.onSubInputChanged()"
       ></ta-input-textbox>
     </div>
-    <div class="one-fourth">
+    <div class="one-fourth mobile-one-half">
       <ta-input-textbox
         [input]="this.complementInput"
         [standalone]="true"

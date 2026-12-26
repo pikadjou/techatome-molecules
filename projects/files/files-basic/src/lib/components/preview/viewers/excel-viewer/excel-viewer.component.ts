@@ -11,7 +11,6 @@ import { PreviewDocumentDto } from '../../type';
   selector: 'ta-excel-viewer',
   templateUrl: './excel-viewer.component.html',
   styleUrl: './excel-viewer.component.scss',
-  standalone: true,
   imports: [NgxDocViewerModule, LoaderComponent],
 })
 export class ExcelViewerComponent extends TaAbstractComponent {

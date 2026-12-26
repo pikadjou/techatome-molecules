@@ -1,25 +1,17 @@
-import { NgTemplateOutlet } from "@angular/common";
-import { Component, input } from "@angular/core";
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, input } from '@angular/core';
 
-import { TitleComponent } from "@ta/ui";
-import {
-  RichText,
-  RichTextChildren,
-} from "../../../services/dto/types/rich-text";
-import { LinkComponent } from "../link/link.component";
-import { TextComponent } from "../text/text.component";
+import { TitleComponent } from '@ta/ui';
+
+import { RichText, RichTextChildren } from '../../../services/dto/types/rich-text';
+import { LinkComponent } from '../link/link.component';
+import { TextComponent } from '../text/text.component';
 
 @Component({
-  selector: "ta-rich-text",
-  templateUrl: "./rich-text.component.html",
-  styleUrl: "./rich-text.component.scss",
-  standalone: true,
-  imports: [
-    NgTemplateOutlet,
-    TitleComponent,
-    TextComponent,
-    LinkComponent,
-  ],
+  selector: 'ta-rich-text',
+  templateUrl: './rich-text.component.html',
+  styleUrl: './rich-text.component.scss',
+  imports: [NgTemplateOutlet, TitleComponent, TextComponent, LinkComponent],
 })
 export class RichTextComponent {
   richText = input.required<RichText>();

@@ -394,7 +394,7 @@ export const SEARCH_INDEX: Record<string, SearchIndexEntry> = {
   },
   "ta-input-time-picker": {
     "className": "TimePickerComponent",
-    "summary": "Sélecteur d'heure (`ngx-material-timepicker`) ; le champ natif est toujours en lecture seule, la saisie passe par le cadran."
+    "summary": "Sélecteur d'heure (`mat-timepicker`) : saisie au clavier au format HH:mm ou choix dans la liste des créneaux."
   },
   "ta-input-toggle": {
     "className": "ToggleComponent",

@@ -76,7 +76,7 @@ describe('InputsComponent', () => {
   });
 
   it('should set input model from alias', () => {
-    expect(component.inputModel()).toBe(textboxInput);
+    expect(component.input()).toBe(textboxInput);
   });
 
   it('should default standaloneMode to false', () => {

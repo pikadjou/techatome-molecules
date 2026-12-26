@@ -1,31 +1,30 @@
-import { NgComponentOutlet } from "@angular/common";
-import { ChangeDetectionStrategy, Component, input, signal, Type } from "@angular/core";
+import { NgComponentOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Type, input, signal } from '@angular/core';
 
-import { TitleComponent } from "@ta/ui";
-import { copyTextToClipboard } from "@ta/utils";
+import { TitleComponent } from '@ta/ui';
+import { copyTextToClipboard } from '@ta/utils';
 
-import { DemoSource } from "../generated/demo-sources";
+import { DemoSource } from '../generated/demo-sources';
 
 @Component({
-  standalone: true,
-  selector: "app-example-block",
+  selector: 'app-example-block',
   imports: [NgComponentOutlet, TitleComponent],
-  templateUrl: "./example-block.component.html",
-  styleUrl: "./example-block.component.scss",
+  templateUrl: './example-block.component.html',
+  styleUrl: './example-block.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExampleBlockComponent {
   heading = input.required<string>();
-  description = input<string>("");
+  description = input<string>('');
   example = input.required<Type<unknown>>();
   /** Template et corps de classe du composant d'exemple, produits par le générateur. */
-  source = input<DemoSource>({ template: "", members: "" });
+  source = input<DemoSource>({ template: '', members: '' });
   /**
    * Disposition des variantes. `row` les pose côte à côte pour qu'on les compare ;
    * `stack` les empile en pleine largeur, ce que veulent les mises en page, les
    * formulaires et les tableaux.
    */
-  layout = input<"row" | "stack">("row");
+  layout = input<'row' | 'stack'>('row');
 
   readonly showSource = signal(false);
 
@@ -34,13 +33,13 @@ export class ExampleBlockComponent {
    * sécurisé ou sans permission ; sans état distinct, l'utilisateur cliquerait
    * sans jamais savoir que rien ne s'est passé.
    */
-  readonly copyState = signal<"idle" | "copied" | "failed">("idle");
+  readonly copyState = signal<'idle' | 'copied' | 'failed'>('idle');
 
   /** Minuterie du retour au repos, annulée à chaque nouvelle tentative. */
   private _resetTimer?: ReturnType<typeof setTimeout>;
 
   toggleSource(): void {
-    this.showSource.update((value) => !value);
+    this.showSource.update(value => !value);
   }
 
   copySource(): void {
@@ -54,8 +53,8 @@ export class ExampleBlockComponent {
     // erreur, chacun recevant une clé de traduction dont on n'a pas l'usage ici.
     void copyTextToClipboard(
       text,
-      () => this._flash("copied", 1500),
-      () => this._flash("failed", 3000)
+      () => this._flash('copied', 1500),
+      () => this._flash('failed', 3000)
     );
   }
 
@@ -64,9 +63,9 @@ export class ExampleBlockComponent {
    * le retour au repos programmé par un succès tronquerait l'affichage d'un échec
    * survenu juste après, et le message le plus important serait le plus fugace.
    */
-  private _flash(state: "copied" | "failed", delay: number): void {
+  private _flash(state: 'copied' | 'failed', delay: number): void {
     clearTimeout(this._resetTimer);
     this.copyState.set(state);
-    this._resetTimer = setTimeout(() => this.copyState.set("idle"), delay);
+    this._resetTimer = setTimeout(() => this.copyState.set('idle'), delay);
   }
 }

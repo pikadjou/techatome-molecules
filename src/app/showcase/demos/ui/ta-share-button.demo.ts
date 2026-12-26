@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ShareButtonComponent } from "@ta/ui";
+import { ShareButtonComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-share-button-sizes",
+  selector: 'app-ex-ta-share-button-sizes',
   imports: [ShareButtonComponent],
   template: `
     <ta-share-button size="small" shareTitle="Techatome" url="https://techatome.be">Petit</ta-share-button>
@@ -18,8 +17,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaShareButtonSizesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-share-button-states",
+  selector: 'app-ex-ta-share-button-states',
   imports: [ShareButtonComponent],
   template: `
     <ta-share-button state="classic" (action)="this.clicks = this.clicks + 1">Classic</ta-share-button>
@@ -36,14 +34,19 @@ export class TaShareButtonStatesExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-share-button",
-  group: "Boutons",
-  summary: "Bouton de partage natif (`navigator.share`), en trois tailles et trois états.",
+  id: 'ta-share-button',
+  group: 'Boutons',
+  summary: 'Bouton de partage natif (`navigator.share`), en trois tailles et trois états.',
   examples: [
-    { title: "Tailles", description: "`size` mappe vers l'icône `sm`/`md`/`lg` via `getIconSize()`.", component: TaShareButtonSizesExample },
     {
-      title: "États",
-      description: "`disabled` et `inactive` bloquent le partage et l'émission de `action` à l'identique ; seule leur couleur diffère.",
+      title: 'Tailles',
+      description: "`size` mappe vers l'icône `sm`/`md`/`lg` via `getIconSize()`.",
+      component: TaShareButtonSizesExample,
+    },
+    {
+      title: 'États',
+      description:
+        "`disabled` et `inactive` bloquent le partage et l'émission de `action` à l'identique ; seule leur couleur diffère.",
       component: TaShareButtonStatesExample,
     },
   ],

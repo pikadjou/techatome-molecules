@@ -1,18 +1,18 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { StopPropagationDirective } from '@lib/utils/directive/stop-propagation.directive';
 
 @Component({
-  standalone: true,
   imports: [StopPropagationDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<button appStopPropagation>Click me</button>`,
 })
 class TestHostComponent {}
 
 @Component({
-  standalone: true,
   imports: [StopPropagationDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<button appStopPropagation [stopPropagationActivation]="false">Click me</button>`,
 })
 class TestHostDeactivatedComponent {}

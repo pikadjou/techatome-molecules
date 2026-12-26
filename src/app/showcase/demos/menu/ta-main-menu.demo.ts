@@ -1,27 +1,30 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { FontIconComponent } from "@ta/icons";
-import { MainMenuComponent, Menu, MenuIcon } from "@ta/menu";
+import { FontIconComponent } from '@ta/icons';
+import { MainMenuComponent, Menu, MenuIcon } from '@ta/menu';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-main-menu-desktop",
+  selector: 'app-ex-ta-main-menu-desktop',
   imports: [MainMenuComponent],
-  template: `<ta-main-menu [menuMain]="this.menuMain" [menuUser]="this.menuUser" direction="horizontal"></ta-main-menu>`,
+  template: `<ta-main-menu
+    [menuMain]="this.menuMain"
+    [menuUser]="this.menuUser"
+    direction="horizontal"
+  ></ta-main-menu>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaMainMenuDesktopExample {
   readonly menuMain = new Menu<MenuIcon>({
-    direction: "horizontal",
+    direction: 'horizontal',
     elements: [
-      new MenuIcon({ key: "home", label: "Tableau de bord", icon: "home" }),
-      new MenuIcon({ key: "contacts", label: "Contacts", icon: "person" }),
+      new MenuIcon({ key: 'home', label: 'Tableau de bord', icon: 'home' }),
+      new MenuIcon({ key: 'contacts', label: 'Contacts', icon: 'person' }),
       new MenuIcon({
-        key: "notifications",
-        label: "Notifications",
-        icon: "notifications",
+        key: 'notifications',
+        label: 'Notifications',
+        icon: 'notifications',
         options: { notificationBadge: { label: 2 } },
       }),
     ],
@@ -29,15 +32,14 @@ export class TaMainMenuDesktopExample {
 
   readonly menuUser = new Menu<MenuIcon>({
     elements: [
-      new MenuIcon({ key: "profil", label: "Profil", icon: "settings" }),
-      new MenuIcon({ key: "logout", label: "Se déconnecter", icon: "logout" }),
+      new MenuIcon({ key: 'profil', label: 'Profil', icon: 'settings' }),
+      new MenuIcon({ key: 'logout', label: 'Se déconnecter', icon: 'logout' }),
     ],
   });
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-main-menu-custom-user-zone",
+  selector: 'app-ex-ta-main-menu-custom-user-zone',
   imports: [MainMenuComponent, FontIconComponent],
   template: `
     <ng-template #utilisateur>
@@ -52,29 +54,29 @@ export class TaMainMenuDesktopExample {
 })
 export class TaMainMenuCustomUserZoneExample {
   readonly menuMain = new Menu<MenuIcon>({
-    direction: "horizontal",
+    direction: 'horizontal',
     elements: [
-      new MenuIcon({ key: "home", label: "Tableau de bord", icon: "home" }),
-      new MenuIcon({ key: "contacts", label: "Contacts", icon: "person" }),
+      new MenuIcon({ key: 'home', label: 'Tableau de bord', icon: 'home' }),
+      new MenuIcon({ key: 'contacts', label: 'Contacts', icon: 'person' }),
     ],
   });
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-main-menu",
-  group: "Menu",
+  id: 'ta-main-menu',
+  group: 'Menu',
   summary:
     "Barre de navigation principale de l'application : logo, `ta-menu` pour `menuMain`, et zone utilisateur optionnelle (`menuUser` ou `userMenuTemplate`).",
   examples: [
     {
-      title: "En-tête complet",
-      layout: "stack",
+      title: 'En-tête complet',
+      layout: 'stack',
       description: "`menuMain` et `menuUser` sont chacun rendus par un `ta-menu` interne (`container: 'main'`).",
       component: TaMainMenuDesktopExample,
     },
     {
-      title: "Zone utilisateur personnalisée",
-      layout: "stack",
+      title: 'Zone utilisateur personnalisée',
+      layout: 'stack',
       description:
         "`userMenuTemplate` ajoute n'importe quel gabarit dans la zone utilisateur ; il peut coexister avec `menuUser`, qui s'affiche alors en plus, pas à sa place.",
       component: TaMainMenuCustomUserZoneExample,

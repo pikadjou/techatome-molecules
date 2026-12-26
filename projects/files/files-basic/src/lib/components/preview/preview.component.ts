@@ -17,7 +17,6 @@ import { WordViewerComponent } from './viewers/word-viewer/word-viewer.component
   selector: 'ta-files-preview',
   templateUrl: './preview.component.html',
   styleUrl: './preview.component.scss',
-  standalone: true,
   imports: [
     CommonModule,
     TranslateModule,

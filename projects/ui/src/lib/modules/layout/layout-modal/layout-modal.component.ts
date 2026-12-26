@@ -16,14 +16,7 @@ export type ModalStyle = 'full' | 'big' | 'classic' | 'small';
   selector: 'ta-layout-modal',
   templateUrl: './layout-modal.component.html',
   styleUrl: './layout-modal.component.scss',
-  standalone: true,
-  imports: [
-    FontIconComponent,
-    TranslateModule,
-    LayoutHeaderComponent,
-    TitleComponent,
-    LayoutContentComponent,
-  ],
+  imports: [FontIconComponent, TranslateModule, LayoutHeaderComponent, TitleComponent, LayoutContentComponent],
 })
 export class LayoutModalComponent extends TaBaseComponent {
   style = input<ModalStyle>('classic');

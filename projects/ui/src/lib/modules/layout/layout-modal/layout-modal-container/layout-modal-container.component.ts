@@ -1,12 +1,12 @@
-import { NgTemplateOutlet } from "@angular/common";
-import { Component, TemplateRef, input, output } from "@angular/core";
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, TemplateRef, input, output } from '@angular/core';
 
-import { Observable } from "rxjs";
+import { Observable } from 'rxjs';
 
-import { TaBaseComponent } from "@ta/utils";
+import { TaBaseComponent } from '@ta/utils';
 
-import { TaModalComponent } from "../../modal/modal.component";
-import { ModalStyle } from "../layout-modal.component";
+import { TaModalComponent } from '../../modal/modal.component';
+import { ModalStyle } from '../layout-modal.component';
 
 export interface TemplateModalContainerData {
   template: TemplateRef<any>;
@@ -15,14 +15,9 @@ export interface TemplateModalContainerData {
 }
 
 @Component({
-  selector: "ta-template-modal-container",
+  selector: 'ta-template-modal-container',
   template: `
-    <ta-modal
-      [open]="this.open()"
-      [size]="this.modalSize()"
-      title=""
-      (closeEvent)="this.closeEvent.emit()"
-    >
+    <ta-modal [open]="this.open()" [size]="this.modalSize()" title="" (closeEvent)="this.closeEvent.emit()">
       <div modal-content>
         @if (this.template()) {
           <ng-template [ngTemplateOutlet]="this.template()!"></ng-template>
@@ -30,13 +25,12 @@ export interface TemplateModalContainerData {
       </div>
     </ta-modal>
   `,
-  standalone: true,
   imports: [TaModalComponent, NgTemplateOutlet],
 })
 export class TemplateModalContainerComponent extends TaBaseComponent {
   open = input.required<boolean>();
   template = input<TemplateRef<any> | null>(null);
-  style = input<ModalStyle>("full");
+  style = input<ModalStyle>('full');
   askClosing$ = input<Observable<null> | undefined>(undefined);
 
   closeEvent = output<void>();

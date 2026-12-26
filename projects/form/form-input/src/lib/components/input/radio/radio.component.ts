@@ -1,26 +1,20 @@
-import { AsyncPipe, NgClass } from "@angular/common";
-import { Component } from "@angular/core";
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component } from '@angular/core';
 
-import { InputRadio } from "@ta/form-model";
-import { LocalIconComponent } from "@ta/icons";
-import { TaSizes } from "@ta/styles";
-import { TranslatePipe } from "@ta/translation";
+import { InputRadio } from '@ta/form-model';
+import { LocalIconComponent } from '@ta/icons';
+import { TaSizes } from '@ta/styles';
+import { TranslatePipe } from '@ta/translation';
 
-import { TaAbstractInputComponent } from "../../abstract.component";
-import { FormLabelComponent } from "../../label/label.component";
+import { TaAbstractInputComponent } from '../../abstract.component';
+import { InputErrorComponent } from '../../input-layout/input-error/input-error.component';
+import { FormLabelComponent } from '../../label/label.component';
 
 @Component({
-  selector: "ta-input-radio",
-  templateUrl: "./radio.component.html",
-  styleUrl: "./radio.component.scss",
-  standalone: true,
-  imports: [
-    NgClass,
-    AsyncPipe,
-    LocalIconComponent,
-    FormLabelComponent,
-    TranslatePipe,
-  ],
+  selector: 'ta-input-radio',
+  templateUrl: './radio.component.html',
+  styleUrl: './radio.component.scss',
+  imports: [NgClass, AsyncPipe, LocalIconComponent, FormLabelComponent, InputErrorComponent, TranslatePipe],
 })
 export class RadioComponent extends TaAbstractInputComponent<InputRadio<any>> {
   constructor() {
@@ -28,7 +22,7 @@ export class RadioComponent extends TaAbstractInputComponent<InputRadio<any>> {
   }
 
   public iconSize(option: { name?: string }): TaSizes {
-    return this.hasLabel(option) ? "xs" : "sm";
+    return this.hasLabel(option) ? 'xs' : 'sm';
   }
 
   public hasLabel(option: { name?: string }): boolean {
@@ -36,12 +30,12 @@ export class RadioComponent extends TaAbstractInputComponent<InputRadio<any>> {
   }
 
   onOptionClicked(optionId: any) {
-    if (this.input.disabled) return;
+    if (this.input().disabled) return;
 
-    if (this.input.value === optionId) {
-      this.input.formControl?.setValue(null);
+    if (this.input().value === optionId) {
+      this.input().formControl?.setValue(null);
     } else {
-      this.input.formControl?.setValue(optionId);
+      this.input().formControl?.setValue(optionId);
     }
   }
 }

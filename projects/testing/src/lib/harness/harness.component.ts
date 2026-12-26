@@ -1,19 +1,11 @@
-import { NgComponentOutlet } from "@angular/common";
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  effect,
-  inject,
-  signal,
-  Type,
-} from "@angular/core";
-import { toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute } from "@angular/router";
+import { NgComponentOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Type, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 
-import { map } from "rxjs";
+import { map } from 'rxjs';
 
-import { TA_HARNESS_CASES } from "./harness-case";
+import { TA_HARNESS_CASES } from './harness-case';
 
 /**
  * Monte dynamiquement un composant @ta/* selon le paramètre de route `caseId`,
@@ -24,8 +16,7 @@ import { TA_HARNESS_CASES } from "./harness-case";
  * un cas portant `load` est chargé à la demande.
  */
 @Component({
-  selector: "ta-harness",
-  standalone: true,
+  selector: 'ta-harness',
   imports: [NgComponentOutlet],
   template: `
     @if (this.component(); as cmp) {
@@ -45,12 +36,11 @@ import { TA_HARNESS_CASES } from "./harness-case";
 export class TaHarnessComponent {
   private _cases = inject(TA_HARNESS_CASES);
 
-  private _caseId = toSignal(
-    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get("caseId") ?? "")),
-    { initialValue: "" }
-  );
+  private _caseId = toSignal(inject(ActivatedRoute).paramMap.pipe(map(params => params.get('caseId') ?? '')), {
+    initialValue: '',
+  });
 
-  private _case = computed(() => this._cases.find((c) => c.id === this._caseId()) ?? null);
+  private _case = computed(() => this._cases.find(c => c.id === this._caseId()) ?? null);
 
   /**
    * Résultat de la résolution paresseuse, mémorisé avec l'identifiant qui l'a
@@ -100,7 +90,7 @@ export class TaHarnessComponent {
 
         void found
           .load()
-          .then((component) => this._lazy.set({ id, component }))
+          .then(component => this._lazy.set({ id, component }))
           .catch((error: unknown) => {
             console.error(`[ta-harness] échec du chargement du cas "${id}"`, error);
             this._lazy.set({ id, component: null });

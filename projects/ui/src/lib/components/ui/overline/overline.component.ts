@@ -8,7 +8,6 @@ export type OverlineTone = 'muted' | 'accent' | 'brand' | 'invert' | 'highlight'
   selector: 'ta-overline',
   templateUrl: './overline.component.html',
   styleUrl: './overline.component.scss',
-  standalone: true,
   imports: [NgClass],
 })
 export class OverlineComponent {

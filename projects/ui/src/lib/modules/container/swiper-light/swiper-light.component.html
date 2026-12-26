@@ -1,4 +1,4 @@
-<div class="swiper-container" [ngClass]="this.classes">
+<div class="swiper-container" [ngClass]="this.classes()">
   @for (item of this.items(); track this.track($index, item)) { @if
   ((item.visible$ | async) !== false) {
   <ng-container

@@ -77,20 +77,20 @@ describe('RatingComponent', () => {
 
   it('should set hovered rating on star hover', () => {
     component.onStarHover(4);
-    expect(component.hoveredRating).toBe(4);
+    expect(component.hoveredRating()).toBe(4);
   });
 
   it('should not set hovered rating when readonly', () => {
     fixture.componentRef.setInput('readonly', true);
     fixture.detectChanges();
     component.onStarHover(4);
-    expect(component.hoveredRating).toBeNull();
+    expect(component.hoveredRating()).toBeNull();
   });
 
   it('should reset hovered rating on mouse leave', () => {
-    component.hoveredRating = 3;
+    component.hoveredRating.set(3);
     component.onMouseLeave();
-    expect(component.hoveredRating).toBeNull();
+    expect(component.hoveredRating()).toBeNull();
   });
 
   it('should return pointer cursor when not readonly', () => {
@@ -106,7 +106,7 @@ describe('RatingComponent', () => {
   it('should use hovered rating for fill percentage when hovering', () => {
     fixture.componentRef.setInput('value', 2);
     fixture.detectChanges();
-    component.hoveredRating = 4;
+    component.hoveredRating.set(4);
     expect(component.getStarFillPercentage(3)).toBe(100);
   });
 });

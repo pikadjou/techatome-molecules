@@ -1,16 +1,16 @@
-<ta-input-layout [input]="this.input">
+<ta-input-layout [input]="this.input()">
   <input
     type="hidden"
     #focusedElement
-    [formControl]="$any(this.input.formControl)"
-    [value]="this.input.value"
+    [formControl]="$any(this.input().formControl)"
+    [value]="this.input().value"
   />
 
   <ta-cms-editor-input
     class="form-control"
-    [initValue]="this.input.value"
-    [enabledTools]="this.input.enabledTools"
-    [placeholder]="this.input.placeholder | translate"
+    [initValue]="this.input().value"
+    [enabledTools]="this.input().enabledTools"
+    [placeholder]="this.input().placeholder | translate"
     (saved)="this.set($event)"
     [saveOnChange]="true"
   >

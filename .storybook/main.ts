@@ -5,16 +5,10 @@ const config: StorybookConfig = {
     "../src/**/*.@(mdx|stories.@(js|jsx|ts|tsx))",
     "../projects/**/*.@(mdx|stories.@(js|jsx|ts|tsx))",
   ],
-  addons: [
-    "@storybook/addon-links",
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions",
-    "@chromatic-com/storybook",
-  ],
+  addons: ["@storybook/addon-links", "@storybook/addon-docs"],
   framework: {
     name: "@storybook/angular",
     options: {},
   },
-  docs: {},
 };
 export default config;

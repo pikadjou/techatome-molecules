@@ -9,7 +9,6 @@ import { TaAbstractGridComponent } from '../abstract.component';
 
 @Component({
   selector: 'ta-grid-search',
-  standalone: true,
   imports: [SearchFieldComponent],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss',

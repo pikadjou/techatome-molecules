@@ -6,8 +6,8 @@
     "build": "ng build @ta/features"
   },
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "dependencies": {
     "@ta/form-basic": "^0.0.0",

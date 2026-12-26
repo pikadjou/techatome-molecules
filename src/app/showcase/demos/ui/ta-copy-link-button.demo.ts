@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { CopyLinkButtonComponent } from "@ta/ui";
+import { CopyLinkButtonComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-copy-link-button-sizes",
+  selector: 'app-ex-ta-copy-link-button-sizes',
   imports: [CopyLinkButtonComponent],
   template: `
     <ta-copy-link-button size="small" value="https://techatome.be">Copier</ta-copy-link-button>
@@ -18,8 +17,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCopyLinkButtonSizesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-copy-link-button-states",
+  selector: 'app-ex-ta-copy-link-button-states',
   imports: [CopyLinkButtonComponent],
   template: `
     <ta-copy-link-button state="classic" (action)="this.clicks = this.clicks + 1">Classic</ta-copy-link-button>
@@ -36,13 +34,17 @@ export class TaCopyLinkButtonStatesExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-copy-link-button",
-  group: "Boutons",
-  summary: "Bouton qui copie une valeur dans le presse-papier au clic, en trois tailles et trois états.",
+  id: 'ta-copy-link-button',
+  group: 'Boutons',
+  summary: 'Bouton qui copie une valeur dans le presse-papier au clic, en trois tailles et trois états.',
   examples: [
-    { title: "Tailles", description: "Les trois valeurs de `size`, chacune copiant `value` au clic.", component: TaCopyLinkButtonSizesExample },
     {
-      title: "États",
+      title: 'Tailles',
+      description: 'Les trois valeurs de `size`, chacune copiant `value` au clic.',
+      component: TaCopyLinkButtonSizesExample,
+    },
+    {
+      title: 'États',
       description: "`disabled` et `inactive` bloquent la copie et l'émission de `action` à l'identique.",
       component: TaCopyLinkButtonStatesExample,
     },

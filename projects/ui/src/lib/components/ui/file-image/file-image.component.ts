@@ -1,34 +1,33 @@
-import { Component, input } from "@angular/core";
+import { Component, input, computed } from '@angular/core';
 
-import { LocalIconComponent } from "@ta/icons";
-import { TaIconType } from "@ta/icons";
-import { TaSizes } from "@ta/styles";
-import { extractExtension } from "@ta/utils";
+import { LocalIconComponent } from '@ta/icons';
+import { TaIconType } from '@ta/icons';
+import { TaSizes } from '@ta/styles';
+import { extractExtension } from '@ta/utils';
 
 @Component({
-  selector: "ta-file-image",
-  templateUrl: "./file-image.component.html",
-  styleUrl: "./file-image.component.scss",
-  standalone: true,
+  selector: 'ta-file-image',
+  templateUrl: './file-image.component.html',
+  styleUrl: './file-image.component.scss',
   imports: [LocalIconComponent],
 })
 export class FileImageComponent {
   fileName = input.required<string>();
 
-  size = input<TaSizes>("sm");
+  size = input<TaSizes>('sm');
 
-  get extIcon(): TaIconType {
+  readonly extIcon = computed<TaIconType>(() => {
     const ext = extractExtension(this.fileName());
 
     switch (ext) {
-      case "docx":
+      case 'docx':
         return TaIconType.Doc;
-      case "pdf":
+      case 'pdf':
         return TaIconType.Pdf;
-      case "xlsx":
+      case 'xlsx':
         return TaIconType.Xls;
       default:
         return TaIconType.FileEmpty;
     }
-  }
+  });
 }

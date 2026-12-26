@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ListContainerComponent, ListElementComponent, ListTitleComponent } from "@ta/ui";
+import { ListContainerComponent, ListElementComponent, ListTitleComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-list-title-basic",
+  selector: 'app-ex-ta-list-title-basic',
   imports: [ListContainerComponent, ListElementComponent, ListTitleComponent],
   template: `
     <ta-list-container>
@@ -23,8 +22,8 @@ import { ComponentDemo } from "../../demo.types";
 export class TaListTitleBasicExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-list-title",
-  group: "Listes",
+  id: 'ta-list-title',
+  group: 'Listes',
   summary: "Titre principal d'une ligne de liste, projeté dans `ta-list-element` via le sélecteur `ta-list-title`.",
-  examples: [{ title: "Dans une liste", layout: "stack", component: TaListTitleBasicExample }],
+  examples: [{ title: 'Dans une liste', layout: 'stack', component: TaListTitleBasicExample }],
 };

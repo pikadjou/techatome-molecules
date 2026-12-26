@@ -10,7 +10,6 @@ import { FileStructure, TaBaseModal, newGuid } from '@ta/utils';
   selector: 'ta-input-schema-modal',
   styleUrl: './input-schema-modal.component.scss',
   templateUrl: './input-schema-modal.component.html',
-  standalone: true,
   imports: [FileEditComponent, TaModalComponent],
 })
 /** Éditeur de schéma plein écran ; rend le fichier dessiné. */

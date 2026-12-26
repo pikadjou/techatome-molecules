@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { SwiperLightComponent } from "@ta/ui";
+import { SwiperLightComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 interface Slide {
   id: string;
@@ -10,8 +10,7 @@ interface Slide {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-swiper-light-gallery",
+  selector: 'app-ex-ta-swiper-light-gallery',
   imports: [SwiperLightComponent],
   template: `
     <ta-swiper-light [items]="this.items" [template]="slideTpl" [forced]="true"></ta-swiper-light>
@@ -24,24 +23,24 @@ interface Slide {
 })
 export class TaSwiperLightGalleryExample {
   readonly items: Slide[] = [
-    { id: "1", label: "Séjour" },
-    { id: "2", label: "Cuisine" },
-    { id: "3", label: "Chambre" },
-    { id: "4", label: "Salle de bain" },
-    { id: "5", label: "Terrasse" },
+    { id: '1', label: 'Séjour' },
+    { id: '2', label: 'Cuisine' },
+    { id: '3', label: 'Chambre' },
+    { id: '4', label: 'Salle de bain' },
+    { id: '5', label: 'Terrasse' },
   ];
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-swiper-light",
-  group: "Conteneurs",
-  summary: "Liste projetée via un `TemplateRef`, mise en scène en défilement horizontal sur mobile ou selon `forced`.",
+  id: 'ta-swiper-light',
+  group: 'Conteneurs',
+  summary: 'Liste projetée via un `TemplateRef`, mise en scène en défilement horizontal sur mobile ou selon `forced`.',
   examples: [
     {
-      title: "Galerie",
-      layout: "stack",
+      title: 'Galerie',
+      layout: 'stack',
       description:
-        "`[forced]=\"true\"` applique toujours les classes de défilement (`.items`, `overflow-x: auto`) plutôt que de les réserver aux appareils mobiles détectés par `TaDeviceInfoService.os$` — nécessaire pour un rendu prévisible sur cette vitrine.",
+        '`[forced]="true"` applique toujours les classes de défilement (`.items`, `overflow-x: auto`) plutôt que de les réserver aux appareils mobiles détectés par `TaDeviceInfoService.os$` — nécessaire pour un rendu prévisible sur cette vitrine.',
       component: TaSwiperLightGalleryExample,
     },
   ],

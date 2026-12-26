@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { FontIconComponent } from "@ta/icons";
-import { TextComponent } from "@ta/ui";
+import { FontIconComponent } from '@ta/icons';
+import { TextComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-font-icon-sizes",
+  selector: 'app-ex-ta-font-icon-sizes',
   imports: [FontIconComponent, TextComponent],
   template: `
     <div class="flex-column align-center g-space-xs">
@@ -44,8 +43,7 @@ import { ComponentDemo } from "../../demo.types";
 export class TaFontIconSizesExample {}
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-font-icon-names",
+  selector: 'app-ex-ta-font-icon-names',
   imports: [FontIconComponent, TextComponent],
   template: `
     <div class="flex-column align-center g-space-xs">
@@ -86,17 +84,18 @@ export class TaFontIconSizesExample {}
 export class TaFontIconNamesExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-font-icon",
-  group: "Icônes",
+  id: 'ta-font-icon',
+  group: 'Icônes',
   summary: "Icône rendue par un `<mat-icon>` ligaturé, en sept tailles, à partir d'un nom de police d'icônes.",
   examples: [
     {
-      title: "Tailles",
-      description: "`type` accepte les sept valeurs de `TaSizes` ; chacune a sa propre classe et sa propre taille, déclarées dans `font-icon.component.scss`.",
+      title: 'Tailles',
+      description:
+        '`type` accepte les sept valeurs de `TaSizes` ; chacune a sa propre classe et sa propre taille, déclarées dans `font-icon.component.scss`.',
       component: TaFontIconSizesExample,
     },
     {
-      title: "Échantillon de noms",
+      title: 'Échantillon de noms',
       description:
         "`name` attend le nom exact d'une ligature de la police Google `Material Icons`, chargée globalement par `@ta/styles` (`@import url(\"https://fonts.googleapis.com/icon?family=Material+Icons\")` dans `ta/_index.scss`) : le composant se contente d'injecter ce texte dans un `<mat-icon>`. Ces huit noms ne sont qu'un échantillon — le jeu complet se cherche sur fonts.google.com/icons (style « Material Icons ») : chaque fiche y affiche le nom de ligature à copier tel quel dans `name`.",
       component: TaFontIconNamesExample,

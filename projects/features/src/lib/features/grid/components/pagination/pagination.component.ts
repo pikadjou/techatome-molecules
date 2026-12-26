@@ -15,7 +15,6 @@ type PageNumber = {
   selector: 'ta-grid-pagination',
   templateUrl: './pagination.component.html',
   styleUrl: './pagination.component.scss',
-  standalone: true,
   imports: [ButtonComponent, TextComponent, TranslatePipe],
 })
 export class PaginationComponent extends TaAbstractGridComponent<any> {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BaseChartComponent } from '@lib/charts/components/base-chart/base-chart.component';
@@ -6,6 +6,7 @@ import { BaseChartComponent } from '@lib/charts/components/base-chart/base-chart
 @Component({
   selector: 'ta-test-chart',
   template: '<div class="chart-container"><canvas #chartCanvas></canvas></div>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 class TestChartComponent extends BaseChartComponent<'bar'> {

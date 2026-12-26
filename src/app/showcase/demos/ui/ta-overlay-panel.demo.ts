@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ButtonComponent, TaOverlayPanelComponent } from "@ta/ui";
+import { ButtonComponent, TaOverlayPanelComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-overlay-panel-menu",
+  selector: 'app-ex-ta-overlay-panel-menu',
   imports: [ButtonComponent, TaOverlayPanelComponent],
   template: `
     <ta-overlay-panel [panelConfig]="{}" (closed)="this.closes = this.closes + 1">
@@ -37,13 +36,14 @@ export class TaOverlayPanelMenuExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-overlay-panel-position",
+  selector: 'app-ex-ta-overlay-panel-position',
   imports: [ButtonComponent, TaOverlayPanelComponent],
   template: `
     <ta-overlay-panel [panelConfig]="{}" position="right">
       <ng-template #panelTrigger>
-        <ta-button type="secondary" icon="chevron_right" [stopPropagationActivation]="false">Panneau à droite</ta-button>
+        <ta-button type="secondary" icon="chevron_right" [stopPropagationActivation]="false"
+          >Panneau à droite</ta-button
+        >
       </ng-template>
       <ng-template #panelContent>
         <div class="p-space-sm">Positionné à droite du déclencheur (repli à gauche si la place manque).</div>
@@ -55,19 +55,20 @@ export class TaOverlayPanelMenuExample {
 export class TaOverlayPanelPositionExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-overlay-panel",
-  group: "Overlays",
-  summary: "Panneau flottant (CDK Overlay) ancré à un déclencheur projeté, avec un contenu projeté séparé.",
+  id: 'ta-overlay-panel',
+  group: 'Overlays',
+  summary: 'Panneau flottant (CDK Overlay) ancré à un déclencheur projeté, avec un contenu projeté séparé.',
   examples: [
     {
-      title: "Menu au clic",
+      title: 'Menu au clic',
       description:
         "`#panelTrigger` fournit l'élément cliquable, `#panelContent` le contenu du panneau ouvert — deux `ng-template` obligatoires, lus par `@ContentChild` (`ngAfterViewInit` journalise et abandonne l'ouverture s'ils manquent).",
       component: TaOverlayPanelMenuExample,
     },
     {
-      title: "Position à droite",
-      description: "`position=\"right\"` remplace les quatre positions par défaut par deux : à droite du déclencheur, avec repli à gauche.",
+      title: 'Position à droite',
+      description:
+        '`position="right"` remplace les quatre positions par défaut par deux : à droite du déclencheur, avec repli à gauche.',
       component: TaOverlayPanelPositionExample,
     },
   ],

@@ -1,16 +1,15 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { Subject, of } from "rxjs";
+import { Subject, of } from 'rxjs';
 
-import { InputsComponent } from "@ta/form-basic";
-import { InputCheckBox, InputDropdown, InputTextBox } from "@ta/form-model";
-import { ButtonComponent } from "@ta/ui";
+import { InputsComponent } from '@ta/form-basic';
+import { InputCheckBox, InputDropdown, InputTextBox } from '@ta/form-model';
+import { ButtonComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-inputs-types",
+  selector: 'app-ex-ta-inputs-types',
   imports: [InputsComponent],
   template: `
     <ta-inputs [input]="this.textModel" [standalone]="true"></ta-inputs>
@@ -23,23 +22,22 @@ export class TaInputsTypesExample {
   // `ta-inputs` lit `input.controlType` pour choisir, parmi les composants
   // @ta/form-input, celui qui doit rendre le modèle reçu : c'est le
   // dispatcher central du système de formulaires, jamais un champ en soi.
-  textModel = new InputTextBox({ key: "name", label: "Nom", value: "Dupont" });
+  textModel = new InputTextBox({ key: 'name', label: 'Nom', value: 'Dupont' });
 
   dropdownModel = new InputDropdown({
-    key: "country",
-    label: "Pays",
+    key: 'country',
+    label: 'Pays',
     options$: of([
-      { id: "fr", name: "France" },
-      { id: "be", name: "Belgique" },
+      { id: 'fr', name: 'France' },
+      { id: 'be', name: 'Belgique' },
     ]),
   });
 
-  checkboxModel = new InputCheckBox({ key: "active", label: "Actif", value: true });
+  checkboxModel = new InputCheckBox({ key: 'active', label: 'Actif', value: true });
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-inputs-focus",
+  selector: 'app-ex-ta-inputs-focus',
   imports: [InputsComponent, ButtonComponent],
   template: `
     <div class="flex-column g-space-sm">
@@ -50,7 +48,7 @@ export class TaInputsTypesExample {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaInputsFocusExample {
-  model = new InputTextBox({ key: "search", label: "Recherche" });
+  model = new InputTextBox({ key: 'search', label: 'Recherche' });
 
   // Chaque émission de `onFocus` déclenche `nativeElement.focus()` sur le champ
   // rendu, après un court délai — un abonnement porté par `TaAbstractInputComponent`,
@@ -59,18 +57,19 @@ export class TaInputsFocusExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-inputs",
-  group: "Formulaire",
-  summary: "Dispatcher qui rend le composant @ta/form-input adapté à un modèle `InputBase`, seul ou dans un `ta-form`.",
+  id: 'ta-inputs',
+  group: 'Formulaire',
+  summary: 'Dispatcher qui rend le composant @ta/form-input adapté à un modèle `InputBase`, seul ou dans un `ta-form`.',
   examples: [
     {
-      title: "Types rendus",
-      description: "`controlType` détermine seul le composant instancié ; le même `<ta-inputs>` rend un champ texte, un menu déroulant ou une case à cocher selon le modèle reçu.",
+      title: 'Types rendus',
+      description:
+        '`controlType` détermine seul le composant instancié ; le même `<ta-inputs>` rend un champ texte, un menu déroulant ou une case à cocher selon le modèle reçu.',
       component: TaInputsTypesExample,
     },
     {
-      title: "Focus programmé",
-      description: "Chaque émission de `onFocus` focalise le champ rendu.",
+      title: 'Focus programmé',
+      description: 'Chaque émission de `onFocus` focalise le champ rendu.',
       component: TaInputsFocusExample,
     },
   ],

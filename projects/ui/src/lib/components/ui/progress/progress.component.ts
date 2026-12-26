@@ -7,7 +7,6 @@ import { ColorType, TaSizes } from '@ta/styles';
   selector: 'ta-progress',
   templateUrl: './progress.component.html',
   styleUrl: './progress.component.scss',
-  standalone: true,
   imports: [NgClass],
 })
 export class ProgressComponent {

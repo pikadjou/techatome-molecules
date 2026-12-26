@@ -1,5 +1,13 @@
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { Component, Signal, TemplateRef, ViewEncapsulation, computed, input, output } from '@angular/core';
+import {
+  Component,
+  Signal,
+  TemplateRef,
+  ViewEncapsulation,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -13,7 +21,6 @@ import { PaginationComponent } from '../pagination/pagination.component';
 
 @Component({
   selector: 'ta-grid',
-  standalone: true,
   imports: [
     PaginationComponent,
     NgTemplateOutlet,

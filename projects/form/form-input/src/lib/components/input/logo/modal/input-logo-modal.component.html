@@ -6,10 +6,10 @@
 >
   <div modal-content class="p-space-xl flex-column">
     <div class="flex-column align-center">
-      @if (this.selection) {
+      @if (this.selection()) {
         <div class="flex-column align-center mt-space-lg mb-space-lg">
           <img
-            [src]="this.selection"
+            [src]="this.selection()"
             alt="{{ 'input.logo.modal.current-alt' | translate }}"
             class="selected-logo bdr-radius-rounded"
           />
@@ -24,7 +24,7 @@
           {{ 'input.logo.modal.choose' | translate }}
         </ta-button>
 
-        @if (this.selection) {
+        @if (this.selection()) {
           <ta-button type="secondary" (action)="this.clearSelection()" [options]="{ class: 'full-width' }">
             {{ 'input.logo.modal.clear' | translate }}
           </ta-button>

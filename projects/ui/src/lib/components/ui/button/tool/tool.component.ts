@@ -1,23 +1,22 @@
-import { NgClass } from "@angular/common";
-import { Component, input, output } from "@angular/core";
+import { NgClass } from '@angular/common';
+import { Component, input, output } from '@angular/core';
 
-import { FontIconComponent } from "@ta/icons";
-import { TaSizes, TaState } from "@ta/styles";
-import { StopPropagationDirective } from "@ta/utils";
+import { FontIconComponent } from '@ta/icons';
+import { TaSizes, TaState } from '@ta/styles';
+import { StopPropagationDirective } from '@ta/utils';
 
 @Component({
-  selector: "ta-button-tool",
-  templateUrl: "./tool.component.html",
-  styleUrl: "./tool.component.scss",
-  standalone: true,
+  selector: 'ta-button-tool',
+  templateUrl: './tool.component.html',
+  styleUrl: './tool.component.scss',
   imports: [NgClass, FontIconComponent, StopPropagationDirective],
 })
 export class ButtonToolComponent {
-  state = input<TaState>("classic");
+  state = input<TaState>('classic');
 
-  type = input<"primary">("primary");
+  type = input<'primary'>('primary');
 
-  size = input<TaSizes>("md");
+  size = input<TaSizes>('md');
 
   icon = input<string | null>(null);
 
@@ -33,7 +32,7 @@ export class ButtonToolComponent {
   constructor() {}
 
   public handleClick() {
-    if (this.state() === "classic") {
+    if (this.state() === 'classic') {
       this.action.emit();
     }
   }

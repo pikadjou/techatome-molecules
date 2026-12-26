@@ -1,14 +1,14 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
-import { LinkComponent as UiLinkComponent } from "@ta/ui";
-import { RichParagraphLink } from "../../../services/dto/types/rich-text";
-import { TextComponent } from "../text/text.component";
+import { LinkComponent as UiLinkComponent } from '@ta/ui';
+
+import { RichParagraphLink } from '../../../services/dto/types/rich-text';
+import { TextComponent } from '../text/text.component';
 
 @Component({
-  selector: "ta-rich-paragraph-link",
-  templateUrl: "./link.component.html",
-  styleUrl: "./link.component.scss",
-  standalone: true,
+  selector: 'ta-rich-paragraph-link',
+  templateUrl: './link.component.html',
+  styleUrl: './link.component.scss',
   imports: [UiLinkComponent, TextComponent],
 })
 export class LinkComponent {

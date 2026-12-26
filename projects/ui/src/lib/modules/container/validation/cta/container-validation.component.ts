@@ -1,4 +1,4 @@
-import { Component, computed, input, signal, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -14,7 +14,6 @@ import { TaModalComponent } from '../../../layout/modal/modal.component';
   selector: 'ta-container-validation',
   templateUrl: './container-validation.component.html',
   styleUrl: './container-validation.component.scss',
-  standalone: true,
   imports: [ButtonComponent, TextComponent, TaModalComponent, TranslateModule],
 })
 export class ContainerValidationComponent extends TaBaseComponent {

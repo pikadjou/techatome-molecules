@@ -1,13 +1,13 @@
-import { Component, input } from "@angular/core";
+import { Component, input } from '@angular/core';
 
 @Component({
-  selector: "ta-card-image",
-  templateUrl: "./card-image.component.html",
-  styleUrl: "./card-image.component.scss",
+  selector: 'ta-card-image',
+  templateUrl: './card-image.component.html',
+  styleUrl: './card-image.component.scss',
   standalone: true,
 })
 export class CardImageComponent {
-  src = input<string>("");
+  src = input<string>('');
 
   constructor() {}
 }

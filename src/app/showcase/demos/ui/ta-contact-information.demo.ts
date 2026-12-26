@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { TaIconType } from "@ta/icons";
-import { ContactInformationComponent } from "@ta/ui";
+import { TaIconType } from '@ta/icons';
+import { ContactInformationComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-contact-information-icons",
+  selector: 'app-ex-ta-contact-information-icons',
   imports: [ContactInformationComponent],
   template: `
     <ta-contact-information value="+32 470 00 00 00" icon="call">
@@ -24,8 +23,7 @@ export class TaContactInformationIconsExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-contact-information-empty-value",
+  selector: 'app-ex-ta-contact-information-empty-value',
   imports: [ContactInformationComponent],
   template: `
     <ta-contact-information [value]="null" icon="call">
@@ -37,21 +35,22 @@ export class TaContactInformationIconsExample {
 export class TaContactInformationEmptyValueExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-contact-information",
-  group: "Affichage",
-  summary: "En-tête icône + valeur (passée dans `translate`), avec une zone de contenu projeté en dessous.",
+  id: 'ta-contact-information',
+  group: 'Affichage',
+  summary: 'En-tête icône + valeur (passée dans `translate`), avec une zone de contenu projeté en dessous.',
   examples: [
     {
-      title: "Icône Material ou icône locale",
-      layout: "stack",
+      title: 'Icône Material ou icône locale',
+      layout: 'stack',
       description:
         "`icon` prend un nom Material (rendu par `ta-font-icon`) ; `localIcon` prend un `TaIconType` (rendu par `ta-local-icon`) et passe devant si les deux sont renseignés (`@if (localIcon) ... @else if (icon)`). `value` passe par `translate` : une chaîne sans correspondance dans les catalogues i18n — un numéro, un e-mail — s'affiche telle quelle, ngx-translate retombant sur la clé manquante.",
       component: TaContactInformationIconsExample,
     },
     {
-      title: "Valeur absente",
-      layout: "stack",
-      description: "`@if (this.value())` masque tout l'en-tête quand `value` est `null` ; le contenu projeté (`<ng-content>`), lui, reste toujours affiché.",
+      title: 'Valeur absente',
+      layout: 'stack',
+      description:
+        "`@if (this.value())` masque tout l'en-tête quand `value` est `null` ; le contenu projeté (`<ng-content>`), lui, reste toujours affiché.",
       component: TaContactInformationEmptyValueExample,
     },
   ],

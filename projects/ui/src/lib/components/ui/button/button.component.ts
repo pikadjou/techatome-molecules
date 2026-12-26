@@ -9,7 +9,6 @@ import { StopPropagationDirective } from '@ta/utils';
   selector: 'ta-button',
   templateUrl: './button.component.html',
   styleUrl: './button.component.scss',
-  standalone: true,
   imports: [NgClass, FontIconComponent, StopPropagationDirective],
 })
 export class ButtonComponent {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import {
   ListContainerComponent,
@@ -7,16 +7,15 @@ import {
   ListSubTitleComponent,
   ListTagComponent,
   ListTitleComponent,
-} from "@ta/ui";
-import { TaTestIdDirective } from "@ta/utils";
+} from '@ta/ui';
+import { TaTestIdDirective } from '@ta/utils';
 
 /**
  * Galerie « list » @ta/ui — liste composée.
  * Route: /e2e-harness/ui-list
  */
 @Component({
-  standalone: true,
-  selector: "app-case-ui-list",
+  selector: 'app-case-ui-list',
   imports: [
     ListContainerComponent,
     ListElementComponent,

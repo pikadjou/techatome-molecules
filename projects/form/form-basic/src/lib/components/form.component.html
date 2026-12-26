@@ -1,5 +1,5 @@
 <div class="form-container flex-full">
-  <form (ngSubmit)="this.onSubmit()" [formGroup]="this.form" class="flex-column g-space-sm flex-full">
+  <form (ngSubmit)="this.onSubmit()" [formGroup]="this.form()" class="flex-column g-space-sm flex-full">
     @for (input of this.inputs(); track trackByKey($index, input)) {
       <div>
         @if (input.visible$ | async) {
@@ -24,6 +24,11 @@
                 {{ this.buttonTitle() | translate }}
               </ta-button>
             </div>
+            @if (this.invalidSubmitAsked() && !this.form().valid) {
+              <ta-text class="justify-end" size="sm" color="secondary">
+                {{ 'form.missing-fields' | translate }}
+              </ta-text>
+            }
           }
         </ta-loader>
       </ta-notification-inline>

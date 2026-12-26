@@ -1,13 +1,26 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ButtonComponent, CardComponent, CardContentComponent, CardCtaComponent, CardHeaderComponent, CardTitleComponent } from "@ta/ui";
+import {
+  ButtonComponent,
+  CardComponent,
+  CardContentComponent,
+  CardCtaComponent,
+  CardHeaderComponent,
+  CardTitleComponent,
+} from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-card-cta-actions",
-  imports: [ButtonComponent, CardComponent, CardContentComponent, CardCtaComponent, CardHeaderComponent, CardTitleComponent],
+  selector: 'app-ex-ta-card-cta-actions',
+  imports: [
+    ButtonComponent,
+    CardComponent,
+    CardContentComponent,
+    CardCtaComponent,
+    CardHeaderComponent,
+    CardTitleComponent,
+  ],
   template: `
     <ta-card>
       <ta-card-header>
@@ -25,8 +38,9 @@ import { ComponentDemo } from "../../demo.types";
 export class TaCardCtaActionsExample {}
 
 export const DEMO: ComponentDemo = {
-  id: "ta-card-cta",
-  group: "Cartes",
-  summary: "Zone d'action en pied de carte, projetée via le sélecteur `ta-card-cta` de `card.component.html` — typiquement un ou plusieurs boutons.",
+  id: 'ta-card-cta',
+  group: 'Cartes',
+  summary:
+    "Zone d'action en pied de carte, projetée via le sélecteur `ta-card-cta` de `card.component.html` — typiquement un ou plusieurs boutons.",
   examples: [{ title: "Boutons d'action", component: TaCardCtaActionsExample }],
 };

@@ -16,7 +16,7 @@
         class="circle-progress-bar-bg"
         cx="50"
         cy="50"
-        [attr.r]="this.radius"
+        [attr.r]="this.radius()"
         [attr.stroke-width]="this.thickness()"
       ></circle>
 
@@ -24,14 +24,14 @@
         class="circle-progress-bar-progress"
         cx="50"
         cy="50"
-        [attr.r]="this.radius"
+        [attr.r]="this.radius()"
         [attr.stroke-width]="this.thickness()"
         [attr.stroke-linecap]="this.linecap()"
-        [attr.stroke-dasharray]="this.circumference"
-        [attr.stroke-dashoffset]="this.circumference * (1 - this.progress() / 100)"
+        [attr.stroke-dasharray]="this.circumference()"
+        [attr.stroke-dashoffset]="this.circumference() * (1 - this.progress() / 100)"
       ></circle>
 
-      @if (this.canDisplayText) {
+      @if (this.canDisplayText()) {
         <text class="circle-progress-bar-text" x="50" y="50" dominant-baseline="middle" text-anchor="middle">
           {{ this.progress() | number: '1.0-0' }}%
         </text>

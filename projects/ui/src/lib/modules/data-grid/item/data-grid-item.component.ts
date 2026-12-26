@@ -7,7 +7,6 @@ import { FontIconComponent } from '@ta/icons';
   selector: 'ta-data-grid-item',
   templateUrl: './data-grid-item.component.html',
   styleUrl: './data-grid-item.component.scss',
-  standalone: true,
   imports: [FontIconComponent],
 })
 export class DataGridItemComponent {

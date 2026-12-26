@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ButtonComponent, ModalSize, TaModalComponent } from "@ta/ui";
+import { ButtonComponent, ModalSize, TaModalComponent } from '@ta/ui';
 
-import { ComponentDemo } from "../../demo.types";
+import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-modal-sizes",
+  selector: 'app-ex-ta-modal-sizes',
   imports: [ButtonComponent, TaModalComponent],
   template: `
     <div class="flex-row g-space-sm">
@@ -16,7 +15,10 @@ import { ComponentDemo } from "../../demo.types";
     </div>
 
     <ta-modal [open]="this.isOpen" [size]="this.size" title="Modale" (closeEvent)="this.isOpen = false">
-      <div modal-content>Taille actuelle : <strong>{{ this.size }}</strong>.</div>
+      <div modal-content>
+        Taille actuelle : <strong>{{ this.size }}</strong
+        >.
+      </div>
       <div modal-footer>
         <ta-button type="primary" (action)="this.isOpen = false">Fermer</ta-button>
       </div>
@@ -25,10 +27,10 @@ import { ComponentDemo } from "../../demo.types";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaModalSizesExample {
-  readonly sizes: ModalSize[] = ["small", "medium", "large", "fullscreen"];
+  readonly sizes: ModalSize[] = ['small', 'medium', 'large', 'fullscreen'];
 
   isOpen = false;
-  size: ModalSize = "small";
+  size: ModalSize = 'small';
 
   open(size: ModalSize): void {
     this.size = size;
@@ -37,14 +39,20 @@ export class TaModalSizesExample {
 }
 
 @Component({
-  standalone: true,
-  selector: "app-ex-ta-modal-backdrop",
+  selector: 'app-ex-ta-modal-backdrop',
   imports: [ButtonComponent, TaModalComponent],
   template: `
     <ta-button type="secondary" (action)="this.isOpen = true">Ouvrir (fond non cliquable)</ta-button>
 
-    <ta-modal [open]="this.isOpen" [closeOnBackdrop]="false" title="Fermeture bloquée" (closeEvent)="this.isOpen = false">
-      <div modal-content>Cliquer le fond assombri ne ferme pas cette modale : seuls la croix et le bouton ci-dessous le font.</div>
+    <ta-modal
+      [open]="this.isOpen"
+      [closeOnBackdrop]="false"
+      title="Fermeture bloquée"
+      (closeEvent)="this.isOpen = false"
+    >
+      <div modal-content>
+        Cliquer le fond assombri ne ferme pas cette modale : seuls la croix et le bouton ci-dessous le font.
+      </div>
       <div modal-footer>
         <ta-button type="primary" (action)="this.isOpen = false">Fermer</ta-button>
       </div>
@@ -59,18 +67,21 @@ export class TaModalBackdropExample {
 }
 
 export const DEMO: ComponentDemo = {
-  id: "ta-modal",
-  group: "Overlays",
-  summary: "Modale contrôlée par `[open]`, avec en-tête/titre, zone de contenu et pied projetés (`modal-content`, `modal-footer`).",
+  id: 'ta-modal',
+  group: 'Overlays',
+  summary:
+    'Modale contrôlée par `[open]`, avec en-tête/titre, zone de contenu et pied projetés (`modal-content`, `modal-footer`).',
   examples: [
     {
-      title: "Tailles",
-      description: "Chaque bouton rouvre la même modale avec un `size` différent (`small`/`medium`/`large`/`fullscreen`) ; `closeEvent` la referme.",
+      title: 'Tailles',
+      description:
+        'Chaque bouton rouvre la même modale avec un `size` différent (`small`/`medium`/`large`/`fullscreen`) ; `closeEvent` la referme.',
       component: TaModalSizesExample,
     },
     {
-      title: "Fermeture sur le fond désactivée",
-      description: "`closeOnBackdrop=\"false\"` empêche `onBackdropClick()` de fermer la modale au clic sur le fond assombri.",
+      title: 'Fermeture sur le fond désactivée',
+      description:
+        '`closeOnBackdrop="false"` empêche `onBackdropClick()` de fermer la modale au clic sur le fond assombri.',
       component: TaModalBackdropExample,
     },
   ],

@@ -8,7 +8,6 @@ export type TrigramTone = 'brand' | 'highlight' | 'surface' | 'invert';
   selector: 'ta-trigram',
   templateUrl: './trigram.component.html',
   styleUrl: './trigram.component.scss',
-  standalone: true,
   imports: [NgClass, NgStyle],
 })
 export class TrigramComponent {

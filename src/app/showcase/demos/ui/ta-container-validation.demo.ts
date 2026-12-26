@@ -5,7 +5,6 @@ import { ButtonComponent, ContainerValidationComponent } from '@ta/ui';
 import { ComponentDemo } from '../../demo.types';
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-container-validation-confirm',
   imports: [ButtonComponent, ContainerValidationComponent],
   template: `
@@ -31,7 +30,6 @@ export class TaContainerValidationConfirmExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-container-validation-disabled',
   imports: [ButtonComponent, ContainerValidationComponent],
   template: `
@@ -50,7 +48,6 @@ export class TaContainerValidationDisabledExample {
 }
 
 @Component({
-  standalone: true,
   selector: 'app-ex-ta-container-validation-inline',
   imports: [ButtonComponent, ContainerValidationComponent],
   template: `

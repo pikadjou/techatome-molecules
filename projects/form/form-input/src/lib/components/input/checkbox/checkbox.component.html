@@ -2,13 +2,13 @@
   <input
     type="checkbox"
     #focusedElement
-    (click)="this.input.value = !this.input.value"
-    [checked]="this.input.value"
-    [attr.aria-invalid]="this.input.formControl?.invalid"
-    [disabled]="this.input.disabled"
+    (click)="this.input().value = !this.input().value"
+    [checked]="this.input().value"
+    [attr.aria-invalid]="this.input().formControl?.invalid"
+    [disabled]="this.input().disabled"
   />
   <ta-form-label
-    [input]="this.input"
+    [input]="this.input()"
     [withMarginBottom]="false"
     variant="choice"
   ></ta-form-label>

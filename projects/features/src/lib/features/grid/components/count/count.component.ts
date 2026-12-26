@@ -11,7 +11,6 @@ import { TaAbstractGridComponent } from '../abstract.component';
   selector: 'ta-grid-count',
   templateUrl: './count.component.html',
   styleUrl: './count.component.scss',
-  standalone: true,
   imports: [AsyncPipe, PluralTranslatePipe, TranslatePipe],
 })
 export class TaGridCountComponent extends TaAbstractGridComponent<unknown> {
