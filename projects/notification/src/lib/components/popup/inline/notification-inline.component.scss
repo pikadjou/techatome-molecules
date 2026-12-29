@@ -70,6 +70,24 @@
     word-break: break-word;
   }
 
+  &_reference {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: common.get-var(space, xs);
+    padding-top: common.get-var(space, xs);
+
+    &-label {
+      @include fonts.fontSizeBody(xs);
+      color: common.get-var(text, secondary);
+    }
+
+    &-code {
+      font-weight: common.get-var(font, weight, bold);
+      user-select: all;
+    }
+  }
+
   &_footer {
     padding-left: calc(16px + #{common.get-var(space, xs)});
     padding-top: common.get-var(space, xs);

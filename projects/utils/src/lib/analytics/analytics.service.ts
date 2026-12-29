@@ -227,7 +227,11 @@ export class TaAnalyticsService {
   }
 
   private _registerApp(client: PostHog): void {
-    client.register({ app: this._config?.app ?? '', app_version: this._config?.appVersion ?? '' });
+    client.register({
+      app: this._config?.app ?? '',
+      app_version: this._config?.appVersion ?? '',
+      ...(this._config?.environment ? { environment: this._config.environment } : {}),
+    });
   }
 
   private _applyState(): void {

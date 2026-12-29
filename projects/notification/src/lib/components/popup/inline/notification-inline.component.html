@@ -19,6 +19,19 @@
         } @else {
           <span class="notification_message">{{ this.getDefaultMessageKey() | translate }}</span>
         }
+        @if (this.isError() && this.reference()) {
+          <div class="notification_reference">
+            <span class="notification_reference-label">
+              {{ 'notification.reference.label' | translate }}
+              <span class="notification_reference-code" [title]="this.reference()">{{ this.shortReference() }}</span>
+            </span>
+            <ta-link size="sm" (action)="this.copyReference()">
+              {{
+                (this.referenceCopied() ? 'notification.reference.copied' : 'notification.reference.copy') | translate
+              }}
+            </ta-link>
+          </div>
+        }
       </div>
       @if (this.isError()) {
         <div class="notification_footer">

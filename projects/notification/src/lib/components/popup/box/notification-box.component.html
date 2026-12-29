@@ -4,6 +4,7 @@
     [message]="item.message"
     [code]="item.code"
     [showClose]="item.persistent"
+    [reference]="item.reference ?? ''"
     (askClose)="this.dismiss(item.id)"
   ></ta-notification-inline>
   }

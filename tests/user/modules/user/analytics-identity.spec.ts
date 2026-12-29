@@ -33,13 +33,20 @@ const user = (overrides: Partial<AppProfile> = {}): AppProfile => ({
 describe('provideAnalyticsIdentity', () => {
   let profile$: BehaviorSubject<AppProfile | null>;
 
-  const setup = (key = 'phc_test', internalAccountHashes: string[] = []) => {
+  const setup = (
+    key = 'phc_test',
+    internalAccountHashes: string[] = [],
+    identity: Parameters<typeof provideAnalyticsIdentity<AppProfile>>[0] = {}
+  ) => {
     TestBed.configureTestingModule({
       providers: [
         provideAnalytics({ app: 'test', internalAccountHashes, key }),
         { provide: TA_ANALYTICS_LOADER, useValue: () => new Promise(() => {}) },
         { provide: TA_USER_SERVICE, useValue: { userProfile: { get$: () => profile$ } } },
-        provideAnalyticsIdentity<AppProfile>({ properties: profile => ({ role: profile.role ?? null }) }),
+        provideAnalyticsIdentity<AppProfile>({
+          properties: profile => ({ role: profile.role ?? null }),
+          ...identity,
+        }),
       ],
     });
     const analytics = TestBed.inject(TaAnalyticsService);
@@ -73,6 +80,13 @@ describe('provideAnalyticsIdentity', () => {
       name: 'Jean Dupont',
       role: 'owner',
     });
+  });
+
+  it('reprend l’identifiant de l’application et tait le nom et l’e-mail quand elle le demande', async () => {
+    const analytics = setup('phc_test', [], { contact: false, distinctId: profile => `api-${profile.id}` });
+    profile$.next(user({ role: 'owner' }));
+    await settled();
+    expect(analytics.identify).toHaveBeenCalledOnceWith('api-42', { role: 'owner' });
   });
 
   it('n’identifie pas deux fois le même compte quand le profil est relu', async () => {

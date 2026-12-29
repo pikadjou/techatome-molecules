@@ -89,6 +89,13 @@ describe('TaAnalyticsService', () => {
     expect(loader).not.toHaveBeenCalled();
   });
 
+  it('joint l’environnement à chaque événement quand il est configuré', async () => {
+    const analytics = setup({ environment: 'prod' });
+    analytics.setConsent('granted');
+    await loaded();
+    expect(client.register).toHaveBeenCalledWith({ app: 'test', app_version: '1.2.3', environment: 'prod' });
+  });
+
   it('charge PostHog dès l’accord, avec la clé et l’application', async () => {
     const analytics = setup();
     analytics.setConsent('granted');

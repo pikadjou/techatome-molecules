@@ -32,6 +32,11 @@ export interface ITaAnalyticsConfig {
   app: string;
   appVersion?: string;
   /**
+   * Environnement (`prod`, `dev`…), joint à chaque événement quand un même projet PostHog reçoit
+   * plusieurs environnements.
+   */
+  environment?: string;
+  /**
    * Adresses des API de l'application : leurs requêtes portent l'identifiant de session, une
    * erreur serveur se retrouve à côté de l'enregistrement qui l'a provoquée. Ces en-têtes
    * (`X-POSTHOG-SESSION-ID`…) doivent être autorisés par le CORS de l'API, sinon ses requêtes

@@ -45,6 +45,7 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 ### Services
 
 - `TaNotificationService` — service principal de dispatch des notifications (`addNotification`, `removeNotification`).
+- `taErrorReferenceInterceptor` — intercepteur HTTP (`withInterceptors`) : retient le `traceId` d'une requête échouée (extension GraphQL, sinon en-tête `X-Trace-Id`) ; la notification d'erreur qui suit affiche « Code à transmettre au support » avec un bouton de copie. Rien à faire aux points d'appel de `addNotification`.
 - `TaNotificationDataService` — service de données (fetch GraphQL des notifications backend).
 - `TaNotificationSharedService` — service de configuration partagée.
 - `LAZY_SERVICE_TOKEN` — `InjectionToken` pour injection lazy depuis modules lazy.
