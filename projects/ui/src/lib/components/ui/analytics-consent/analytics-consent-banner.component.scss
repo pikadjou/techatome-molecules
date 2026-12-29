@@ -1,0 +1,62 @@
+@use 'ta/utils/mixins/flex';
+@use 'ta/utils/mixins/fonts';
+@use 'ta/utils/mixins/common';
+@use 'ta/utils/mixins/mediaQueriesRanges' as mq;
+
+/// Demande de consentement : un toast épinglé en bas de l'écran, à la même place que
+/// l'invitation à installer l'application (`ta-pwa`) et un cran au-dessus d'elle : la
+/// réponse au consentement passe avant.
+.consent-layout {
+  position: fixed;
+  z-index: 5001;
+  right: common.get-var(space, md);
+  left: common.get-var(space, md);
+  bottom: calc(#{common.get-var(space, md)} + env(safe-area-inset-bottom));
+
+  @include mq.from-key(md) {
+    left: auto;
+    right: common.get-var(space, lg);
+    bottom: calc(#{common.get-var(space, lg)} + env(safe-area-inset-bottom));
+    width: 720px;
+    max-width: calc(100% - 2 * #{common.get-var(space, lg)});
+  }
+}
+
+// Le toast est sombre : la classe `invert` posée sur le conteneur fait passer le bouton
+// tertiaire et le lien en clair.
+.consent-container {
+  @include flex.flex-column();
+  gap: common.get-var(space, md);
+
+  @include mq.from-key(md) {
+    @include flex.flex-row();
+    @include flex.align-center();
+    gap: common.get-var(space, lg);
+  }
+}
+
+.consent-text {
+  @include flex.flex-column();
+  @include flex.flex-fill();
+  gap: common.get-var(space, xs);
+  min-width: 0;
+}
+
+.consent-description {
+  @include fonts.fontSizeBody(sm);
+}
+
+.consent-actions {
+  @include flex.flex-row();
+  gap: common.get-var(space, sm);
+  flex-shrink: 0;
+
+  // Sur mobile, les deux boutons se partagent la largeur.
+  ta-button {
+    flex: 1 1 0;
+
+    @include mq.from-key(md) {
+      flex: 0 0 auto;
+    }
+  }
+}

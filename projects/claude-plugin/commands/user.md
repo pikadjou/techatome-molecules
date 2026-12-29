@@ -74,6 +74,7 @@ Format : nom (`Class`) — description courte. Le fichier de référence est `re
 ### Provider
 
 - `provideAuth0()` / `provideUser()` — providers pour `app.config.ts`.
+- `provideAnalyticsIdentity()` — relie le compte connecté à la mesure d'usage : identité `user:<id>`, exclusion des comptes de l'équipe, oubli à la déconnexion (`references/utils/analytics.md`).
 
 ## Conventions
 

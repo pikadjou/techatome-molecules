@@ -1,4 +1,11 @@
 {
+  "analytics.accept": "Accepter",
+  "analytics.decline": "Refuser",
+  "analytics.learn-more": "En savoir plus",
+  "analytics.message": "Avec votre accord, nous mesurons l'utilisation de l'application et enregistrons vos sessions pour comprendre vos besoins et corriger les bugs plus vite. Votre nom et votre e-mail sont rattachés à ces données ; dans les enregistrements, les noms de famille, e-mails, téléphones, montants, écrans sensibles, saisies et images sont masqués. Outil utilisé : PostHog, hébergé dans l'Union européenne. Rien n'est activé si vous refusez, et l'application fonctionne de la même façon.",
+  "analytics.setting-help": "Nous aide à comprendre l'utilisation de l'application et à corriger les bugs. Les données sensibles, les saisies et les images sont masquées ; les données restent dans l'Union européenne.",
+  "analytics.setting-label": "Mesure d'usage et enregistrement des sessions",
+  "analytics.title": "Nous aider à améliorer l'application ?",
   "boolean-icon.not-communicated": "Non communiqué",
   "button.cancel": "Annuler",
   "button.close": "Fermer",

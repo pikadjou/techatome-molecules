@@ -11,5 +11,6 @@ export * from "./lib/modules/user/services/queries";
 
 export * from "./lib/modules/user/components/public-api";
 export * from "./lib/modules/user/provide";
+export * from "./lib/modules/user/analytics-identity";
 
 export * from "./lib/modules/auth0/provide";

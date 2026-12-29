@@ -1,0 +1,15 @@
+@if (this.analytics.available()) {
+  <div class="flex-column g-space-sm">
+    <ta-toggle-card
+      [title]="'ui.analytics.setting-label' | translate"
+      [description]="'ui.analytics.setting-help' | translate"
+      [isActive]="this.granted()"
+      (toggle)="this.onToggle($event)"
+    ></ta-toggle-card>
+    @if (this.privacyUrl()) {
+      <ta-link size="sm" (action)="this.openPrivacy()">
+        {{ 'ui.analytics.learn-more' | translate }}
+      </ta-link>
+    }
+  </div>
+}

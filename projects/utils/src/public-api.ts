@@ -15,3 +15,4 @@ export * from './lib/helpers/public-api';
 export * from './lib/service/public-api';
 export * from './lib/const/environment';
 export * from './lib/const/logout';
+export * from './lib/analytics/public-api';
