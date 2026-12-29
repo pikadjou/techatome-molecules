@@ -4,12 +4,12 @@
 import { ActivatedRouteSnapshot, RouterStateSnapshot } from "@angular/router";
 import { BehaviorSubject, Observable, Subject } from "rxjs";
 import * as i0 from "@angular/core";
-import { InjectionToken, OnInit, Provider } from "@angular/core";
+import { EnvironmentProviders, InjectionToken, OnInit, Provider } from "@angular/core";
 import { GraphQueryInput, GraphQueryPayload, GraphSchema, HandleSimpleRequest, MappingApiType, TaBaseService } from "@ta/server";
 import { Menu, MenuIcon } from "@ta/menu";
 import { TaSizes } from "@ta/styles";
 import { OverlayMenuConfig, UserLogoData } from "@ta/ui";
-import { TaAbstractComponent, TaBaseComponent } from "@ta/utils";
+import { TaAbstractComponent, TaAnalyticsProperties, TaBaseComponent } from "@ta/utils";
 import { TaIconType } from "@ta/icons";
 import { AuthConfig } from "@auth0/auth0-angular";
 export type Level = "authenticated" | "unauthenticated" | "authorize" | "administrator";
@@ -248,6 +248,22 @@ export declare class SwitchLanguageCtaComponent {
 export declare const provideUser: (data: {
   service: typeof TaUserService;
 }) => Provider;
+export interface ITaAnalyticsIdentityConfig<T extends UserProfile = UserProfile> {
+  /** Propriétés de personne propres à l'application (rôle, langue…), en plus du nom et de l'e-mail. */
+  properties?: (user: T) => TaAnalyticsProperties;
+}
+/**
+ * Relie le compte connecté à la mesure d'usage (`provideAnalytics`, @ta/utils) :
+ *  - compte identifié par `user:<id>`, avec son nom et son e-mail en propriétés de la personne
+ *    (savoir qui a rencontré un problème) ;
+ *  - compte de l'équipe (`internalAccountHashes`) : l'appareil sort de la mesure, l'identité
+ *    n'est jamais envoyée ;
+ *  - déconnexion (`TA_BEFORE_LOGOUT`) : l'identité est oubliée sur l'appareil.
+ *
+ * Inerte sans clé de projet ; sans consentement, l'identité est mémorisée mais rien ne part.
+ * À déclarer après `provideUser`.
+ */
+export declare function provideAnalyticsIdentity<T extends UserProfile = UserProfile>(config?: ITaAnalyticsIdentityConfig<T>): EnvironmentProviders;
 export interface TaAuth0Environment extends AuthConfig {}
 export declare const provideAuth0: (data: {
   config: TaAuth0Environment;

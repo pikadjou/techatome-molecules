@@ -1,4 +1,11 @@
 {
+  "analytics.accept": "Accept",
+  "analytics.decline": "Decline",
+  "analytics.learn-more": "Learn more",
+  "analytics.message": "With your consent, we measure how the app is used and record your sessions to understand your needs and fix bugs faster. Your name and e-mail are linked to this data; in recordings, last names, e-mails, phone numbers, amounts, sensitive screens, form fields and images are masked. Tool used: PostHog, hosted in the European Union. Nothing is enabled if you decline, and the app works the same way.",
+  "analytics.setting-help": "Helps us understand how the app is used and fix bugs. Sensitive data, form fields and images are masked; data stays in the European Union.",
+  "analytics.setting-label": "Usage analytics and session recording",
+  "analytics.title": "Help us improve the app?",
   "boolean-icon.not-communicated": "Not communicated",
   "button.cancel": "Cancel",
   "button.close": "Close",

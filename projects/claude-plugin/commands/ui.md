@@ -51,6 +51,7 @@ Format : `selector` (`Class`) — description courte. Le fichier de référence 
 ### Composants standalone
 
 - `ta-badge` (`BadgeComponent`) — Tag stylisé avec couleur sémantique et icône optionnelle.
+- `ta-analytics-consent-banner` (`AnalyticsConsentBannerComponent`) / `ta-analytics-consent-setting` (`AnalyticsConsentSettingComponent`) — Bandeau de consentement à la mesure d'usage et interrupteur des réglages (`references/utils/analytics.md`).
 - `ta-banner` (`BannerComponent`) — Bandeau d'information persistant.
 - `ta-button` (`ButtonComponent`) — Bouton principal pour toute action.
 - `ta-label` (`LabelComponent`) — Étiquette colorée fine.

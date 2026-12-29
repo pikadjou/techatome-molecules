@@ -68,6 +68,11 @@ Format : nom (`Class/Function`) — description courte. Le fichier de référenc
 
 - `TaReadOnlyContextService` — gestion du contexte lecture seule global.
 
+### Mesure d'usage (`references/utils/analytics.md`)
+
+- `provideAnalytics()` / `TaAnalyticsService` — PostHog (UE) après consentement : usage, enregistrements masqués, erreurs (`TaAnalyticsErrorHandler`).
+- `taAnalyticsRedactionInterceptor` — apprend les noms de famille des réponses de l'API pour les masquer ; `data-ph-mask` masque tout le texte d'une zone.
+
 ### Fonctions utilitaires (`references/utils/functions.md`)
 
 - `isNonNullable()`, `getUniqueArray()`, `toArray()`, `filterNonNullableItems()`

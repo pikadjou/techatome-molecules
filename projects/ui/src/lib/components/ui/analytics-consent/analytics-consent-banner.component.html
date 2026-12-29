@@ -1,0 +1,25 @@
+@if (this.analytics.consentPending()) {
+  <div class="consent-layout" role="dialog" aria-live="polite" [attr.aria-label]="'ui.analytics.title' | translate">
+    <ta-toast>
+      <div class="consent-container invert">
+        <div class="consent-text">
+          <ta-title [level]="4">{{ 'ui.analytics.title' | translate }}</ta-title>
+          <div class="consent-description">{{ this.message() | translate }}</div>
+          @if (this.privacyUrl()) {
+            <ta-link size="sm" (action)="this.openPrivacy()">
+              {{ 'ui.analytics.learn-more' | translate }}
+            </ta-link>
+          }
+        </div>
+        <div class="consent-actions">
+          <ta-button type="tertiary" (action)="this.choose('denied')">
+            {{ 'ui.analytics.decline' | translate }}
+          </ta-button>
+          <ta-button type="secondary" (action)="this.choose('granted')">
+            {{ 'ui.analytics.accept' | translate }}
+          </ta-button>
+        </div>
+      </div>
+    </ta-toast>
+  </div>
+}

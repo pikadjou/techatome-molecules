@@ -4,6 +4,8 @@
 
 export * from './tree/public-api';
 
+export * from './analytics-consent/analytics-consent-banner.component';
+export * from './analytics-consent/analytics-consent-setting.component';
 export * from './badge/badge.component';
 export * from './boolean-icon/boolean-icon.component';
 export * from './bullet/bullet.component';

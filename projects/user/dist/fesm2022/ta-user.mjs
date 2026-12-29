@@ -1,15 +1,16 @@
 import * as i0 from "@angular/core";
-import { Component, Injectable, InjectionToken, computed, inject, input, output, signal } from "@angular/core";
+import { Component, DestroyRef, Injectable, InjectionToken, computed, inject, input, makeEnvironmentProviders, output, provideEnvironmentInitializer, signal } from "@angular/core";
 import { Router } from "@angular/router";
 import { map } from "rxjs/operators";
 import { Menu, MenuComponent, MenuIcon, TaMainRoute, TaRoutes } from "@ta/menu";
-import { BehaviorSubject, Subject, distinct, filter, map as map$1, switchMap, take, tap } from "rxjs";
-import { StopPropagationDirective, TA_BEFORE_LOGOUT, TaAbstractComponent, TaBaseComponent, isNonNullable, runBeforeLogoutHooks } from "@ta/utils";
+import { BehaviorSubject, Subject, distinct, distinctUntilChanged, filter, map as map$1, switchMap, take, tap } from "rxjs";
+import { StopPropagationDirective, TA_BEFORE_LOGOUT, TaAbstractComponent, TaAnalyticsService, TaBaseComponent, isNonNullable, runBeforeLogoutHooks } from "@ta/utils";
 import { Apollo_gql, GraphSchema, HandleSimpleRequest, Logger, TaBaseService } from "@ta/server";
 import { TaLazyTranslationService, TaTranslationService, TranslatePipe } from "@ta/translation";
 import { ButtonComponent, CardComponent, CardContentComponent, EmptyComponent, ErrorComponent, InlineProfileDataComponent, ListContainerComponent, ListElementComponent, ListTagComponent, ListTitleComponent, LoaderComponent, TaOverlayPanelComponent } from "@ta/ui";
 import { AsyncPipe, NgClass } from "@angular/common";
 import { FlagIconComponent, FontIconComponent, TaIconType } from "@ta/icons";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { HTTP_INTERCEPTORS, HttpClient } from "@angular/common/http";
 import { AuthClientConfig, AuthHttpInterceptor, AuthService, provideAuth0 as provideAuth0$1 } from "@auth0/auth0-angular";
 var TaPermissionsService = class TaPermissionsService {
@@ -1219,6 +1220,30 @@ const provideUser = (data) => [{
 	provide: TA_USER_SERVICE,
 	useClass: data.service
 }];
+function provideAnalyticsIdentity(config = {}) {
+	return makeEnvironmentProviders([provideEnvironmentInitializer(() => {
+		const analytics = inject(TaAnalyticsService);
+		if (!analytics.available()) return;
+		inject(TA_USER_SERVICE).userProfile.get$().pipe(filter(isNonNullable), distinctUntilChanged((previous, current) => previous.id === current.id), takeUntilDestroyed(inject(DestroyRef))).subscribe((profile) => {
+			const user = profile;
+			analytics.excludeInternalAccount(user.email).then((internal) => {
+				if (internal) return;
+				analytics.identify(`user:${user.id}`, {
+					email: user.email ?? null,
+					name: [user.firstname, user.lastname].filter(Boolean).join(" ") || null,
+					...config.properties?.(user)
+				});
+			});
+		});
+	}), {
+		provide: TA_BEFORE_LOGOUT,
+		multi: true,
+		useFactory: () => {
+			const analytics = inject(TaAnalyticsService);
+			return () => analytics.reset();
+		}
+	}]);
+}
 var TaAuth0Service = class TaAuth0Service extends TaAuthService {
 	get userProfile$() {
 		return this._userService.userProfile.get$();
@@ -1320,6 +1345,6 @@ const provideAuth0 = (data) => [
 		multi: true
 	}
 ];
-export { AuthGuard, FeatureGuard, GuardComponent, LoginCardComponent, LoginRedirectComponent, MyAccountComponent, RoleGuard, SignRedirectComponent, SwitchLanguageComponent, SwitchLanguageCtaComponent, TA_AUTH_TOKEN, TA_LANGUAGES, TA_USER_SERVICE, TaAuthService, TaPermissionsService, TaUserService, provideAuth0, provideUser, userInfo, userProfileBrutProps, userProfileProps };
+export { AuthGuard, FeatureGuard, GuardComponent, LoginCardComponent, LoginRedirectComponent, MyAccountComponent, RoleGuard, SignRedirectComponent, SwitchLanguageComponent, SwitchLanguageCtaComponent, TA_AUTH_TOKEN, TA_LANGUAGES, TA_USER_SERVICE, TaAuthService, TaPermissionsService, TaUserService, provideAnalyticsIdentity, provideAuth0, provideUser, userInfo, userProfileBrutProps, userProfileProps };
 
 //# sourceMappingURL=ta-user.mjs.map

@@ -1,4 +1,11 @@
 {
+  "analytics.accept": "Akzeptieren",
+  "analytics.decline": "Ablehnen",
+  "analytics.learn-more": "Mehr erfahren",
+  "analytics.message": "Mit Ihrer Zustimmung messen wir die Nutzung der App und zeichnen Ihre Sitzungen auf, um Ihre Bedürfnisse zu verstehen und Fehler schneller zu beheben. Ihr Name und Ihre E-Mail-Adresse werden mit diesen Daten verknüpft; in den Aufzeichnungen sind Nachnamen, E-Mail-Adressen, Telefonnummern, Beträge, sensible Bildschirme, Eingabefelder und Bilder maskiert. Verwendetes Tool: PostHog, gehostet in der Europäischen Union. Wenn Sie ablehnen, wird nichts aktiviert und die App funktioniert genauso.",
+  "analytics.setting-help": "Hilft uns zu verstehen, wie die App genutzt wird, und Fehler zu beheben. Sensible Daten, Eingabefelder und Bilder werden maskiert; die Daten bleiben in der Europäischen Union.",
+  "analytics.setting-label": "Nutzungsmessung und Sitzungsaufzeichnung",
+  "analytics.title": "Helfen Sie uns, die App zu verbessern?",
   "boolean-icon.not-communicated": "Nicht mitgeteilt",
   "button.cancel": "Abbrechen",
   "button.close": "Schließen",

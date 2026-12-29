@@ -1,7 +1,7 @@
 import * as i0 from "@angular/core";
-import { Component, Directive, Injectable, InjectionToken, LOCALE_ID, Pipe, TemplateRef, ViewContainerRef, effect, inject, input, output, signal } from "@angular/core";
+import { Component, Directive, ErrorHandler, Injectable, InjectionToken, Pipe, TemplateRef, ViewContainerRef, computed, effect, inject, input, makeEnvironmentProviders, output, provideEnvironmentInitializer, signal } from "@angular/core";
 import { DomSanitizer } from "@angular/platform-browser";
-import { Location } from "@angular/common";
+import { DOCUMENT, Location } from "@angular/common";
 import { ActivatedRoute, Router, convertToParamMap } from "@angular/router";
 import { TaIconType } from "@ta/icons";
 import { BreakpointObserver } from "@angular/cdk/layout";
@@ -11,8 +11,8 @@ import { Capacitor } from "@capacitor/core";
 import { Camera, CameraResultType, CameraSource } from "@capacitor/camera";
 import Compressor from "compressorjs";
 import slugify from "slugify";
-import { HttpClient } from "@angular/common/http";
-import { BehaviorSubject, catchError, map as map$1, of, shareReplay } from "rxjs";
+import { HttpClient, HttpResponse } from "@angular/common/http";
+import { BehaviorSubject, catchError, map as map$1, of, shareReplay, tap } from "rxjs";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 var DndDirective = class DndDirective {
 	constructor() {
@@ -506,18 +506,8 @@ i0.ɵɵngDeclareClassMetadata({
 	}]
 });
 var PluralTranslatePipe = class PluralTranslatePipe {
-	constructor() {
-		this._rules = this._rulesOf(inject(LOCALE_ID));
-	}
 	transform(key, number) {
-		return `${key}.${this._rules.select(Number(number)) === "one" ? "one" : "plural"}`;
-	}
-	_rulesOf(locale) {
-		try {
-			return new Intl.PluralRules(locale);
-		} catch {
-			return new Intl.PluralRules("en");
-		}
+		return `${key}.${number == 0 || number == 1 ? "one" : "plural"}`;
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -2029,6 +2019,481 @@ function runBeforeLogoutHooks(hooks, timeoutMs = 3e3) {
 	const timeout = new Promise((resolve) => setTimeout(resolve, timeoutMs));
 	return Promise.race([all, timeout]).then(() => void 0);
 }
-export { APPLICATION_CONFIG, BreakpointDetection, Breakpoints, COUNTRY_CODES, Civility, Culture, DEFAULT_USER_LANGUAGE, DndDirective, EFileExtension, FileSizePipe, HorizontalScroll, JoinPipe, LOCAL, LetDirective, ModalState, ObjectKeys, ObjectKeysReOrder, OnRenderDirective, PluralTranslatePipe, TaReadOnlyContextService as ReadOnlyContextService, TaReadOnlyContextService, RequestState, SafePipe, StopPropagationDirective, SubscriberHandler, TA_BEFORE_LOGOUT, TaAbstractComponent, TaAddressLookupService, TaBaseComponent, TaBaseModal, TaBasePage, TaSharedMenuService, TaTestIdDirective, TemporaryFile, TypedTemplateDirective, WEEK_DAYS_FROM_MONDAY, WEEK_DAY_LABELS, addDays, call, canTakePhoto, capitalizeFirstLetter, centsToEuros, compare, compareHour, compareObjectsByKeys, compressImage, convertToNumber, copyTextToClipboard, createRange, determineNewHeight, determineNewSize, determineNewWidth, diffInHourAndMinutes, downloadFile, excludingVatCents, extractEnum, extractExtension, filterNonNullableItems, formatMinutesToTime, fullName, getBase64FromFile, getBlobImage, getCivility, getCivilityIcon, getCountryList, getCountryName, getFileExtension, getFullFileNameFromUrl, getModifiedValues, getPropertyTypes, getUniqueArray, getUniqueValues, hasUpcomingOffsetShift, isArray, isLight, isNonNullable, isNotEmptyObject, isObject, isPositive, isStrictISODateString, isURL, isValidEmail, keepUniqueObjectByProperty, loadStylesheet, localDayKey, merge, newGuid, newId, normalizeGuid, octetsToMo, openExternalUrl, openMap, parseNumber, parseTimeToMinutes, pathToFile, percentage, pickImages, removeElement, removeElementsWithSameProperty, removeObjectKeys, resolveCountryCode, roundToDecimal, runBeforeLogoutHooks, s4, sameGuid, search, sendMail, sort, startOfLocalWeek, takePhoto, toArray, toLocalDate, toLocalDateString, toUtcDate, trigram, vatIncludedCents, weeklySlotToLocal, weeklySlotToUtc };
+const TA_ANALYTICS_MASKED_ZONE_SELECTOR = "[data-ph-mask]";
+const asterisks = (value) => value.replace(/\S/g, "*");
+const EMAIL = /[^\s@<>()[\]"',;:]+@[^\s@<>()[\]"',;:]+\.[a-z]{2,}/gi;
+const IBAN = /\b[A-Z]{2}\d{2}(?:[ \u00a0]?[A-Z0-9]{4}){2,7}(?:[ \u00a0]?[A-Z0-9]{1,4})?\b/g;
+const STRUCTURED_COMMUNICATION = /\+{3}\s?\d{3}\/\d{4}\/\d{5}\s?\+{3}/g;
+const SPACE = "[\\s\\u00a0\\u202f.']";
+const AMOUNT_WITH_CURRENCY = new RegExp(`(?:[-−+]\\s?)?(?:€|EUR)\\s?[-−]?\\d(?:\\d|${SPACE}\\d|[,.]\\d)*|(?:[-−+]\\s?)?\\d(?:\\d|${SPACE}\\d|[,.]\\d)*\\s?(?:€|EUR)`, "gi");
+const DECIMAL_AMOUNT = new RegExp(`(?<![\\d/])[-−]?\\d{1,3}(?:${SPACE}?\\d{3})*[,.]\\d{2}(?![\\d/])`, "g");
+const PHONE_CANDIDATE = /(?:\+|\b0)[\d\s\u00a0()./-]{7,}\d/g;
+const DATE_LIKE = /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/;
+const NAME_TOKEN = /[\p{L}][\p{L}'’]*/gu;
+function maskPhones(text) {
+	return text.replace(PHONE_CANDIDATE, (match) => {
+		const digits = match.replace(/\D/g, "").length;
+		if (digits < 9 || digits > 15 || DATE_LIKE.test(match.trim())) return match;
+		return asterisks(match);
+	});
+}
+const PARTICLES = /* @__PURE__ */ new Set([
+	"de",
+	"du",
+	"des",
+	"la",
+	"le",
+	"les",
+	"van",
+	"von",
+	"der",
+	"den",
+	"het",
+	"ten",
+	"ter",
+	"el",
+	"al",
+	"di",
+	"da",
+	"dos",
+	"del",
+	"y",
+	"et",
+	"mc",
+	"st"
+]);
+const MAX_NAMES = 5e4;
+const names = /* @__PURE__ */ new Set();
+function registerSensitiveName(value, skipFirst = false) {
+	const tokens = value.match(NAME_TOKEN) ?? [];
+	for (const token of skipFirst ? tokens.slice(1) : tokens) {
+		if (names.size >= MAX_NAMES) return;
+		const key = token.toLocaleLowerCase();
+		if (key.length >= 2 && !PARTICLES.has(key)) names.add(key);
+	}
+}
+function clearSensitiveNames() {
+	names.clear();
+}
+const LAST_NAME_KEY = /^(last_?name|surname|family_?name|nom)$/i;
+const FULL_NAME_KEY = /(full_?name|display_?name|(?:tenant|owner|landlord|author|member|person|contact|user|sender|recipient|reviewer|visitor|applicant|guardian|beneficiary)_?name)$/i;
+const MAX_DEPTH = 12;
+const MAX_NODES = 1e5;
+function collectSensitiveNames(body) {
+	let visited = 0;
+	const walk = (value, depth) => {
+		if (depth > MAX_DEPTH || ++visited > MAX_NODES || !value || typeof value !== "object") return;
+		if (Array.isArray(value)) {
+			for (const item of value) walk(item, depth + 1);
+			return;
+		}
+		for (const [key, child] of Object.entries(value)) if (typeof child === "string") {
+			if (LAST_NAME_KEY.test(key)) registerSensitiveName(child);
+			else if (FULL_NAME_KEY.test(key)) registerSensitiveName(child, true);
+		} else if (child && typeof child === "object") walk(child, depth + 1);
+	};
+	walk(body, 0);
+}
+function maskNames(text) {
+	if (!names.size) return text;
+	return text.replace(NAME_TOKEN, (token) => {
+		const first = token[0];
+		if (first === first.toLocaleLowerCase()) return token;
+		return names.has(token.toLocaleLowerCase()) ? asterisks(token) : token;
+	});
+}
+function redactText(text) {
+	if (!text.trim()) return text;
+	let out = text.replace(EMAIL, asterisks);
+	out = out.replace(STRUCTURED_COMMUNICATION, asterisks);
+	out = out.replace(IBAN, asterisks);
+	out = out.replace(AMOUNT_WITH_CURRENCY, asterisks);
+	out = out.replace(DECIMAL_AMOUNT, asterisks);
+	out = maskPhones(out);
+	return maskNames(out);
+}
+const TA_ANALYTICS_DEFAULT_HOST = "https://eu.i.posthog.com";
+const TA_ANALYTICS_UNMASKED_TEXT_SELECTOR = "nav, label, th, legend, [data-ph-unmask]";
+const TA_ANALYTICS_BLOCKED_SELECTOR = "img, picture, video, object, embed, iframe, canvas";
+const TA_ANALYTICS_CONFIG = new InjectionToken("ta_analytics_config");
+const TOKEN_SEGMENT = /^[A-Za-z0-9_-]{32,}$/;
+function sanitizeAnalyticsUrl(value) {
+	const [withoutQuery] = value.split(/[?#]/);
+	const match = /^([a-z][a-z0-9+.-]*:\/\/[^/]+)?(.*)$/i.exec(withoutQuery);
+	return (match?.[1] ?? "") + (match?.[2] ?? "").split("/").map((segment) => TOKEN_SEGMENT.test(segment) ? ":token" : segment).join("/");
+}
+const URL_KEY = /(url|referrer|pathname|href)$/i;
+function sanitizeProperties(props) {
+	if (!props) return;
+	for (const key of Object.keys(props)) {
+		const value = props[key];
+		if (typeof value === "string" && URL_KEY.test(key)) props[key] = sanitizeAnalyticsUrl(value);
+	}
+}
+function sanitizeAnalyticsEvent(event) {
+	if (!event) return event;
+	sanitizeProperties(event.properties);
+	sanitizeProperties(event.$set);
+	sanitizeProperties(event.$set_once);
+	return event;
+}
+function maskAnalyticsText(text, element) {
+	if (element?.closest?.("nav, label, th, legend, [data-ph-unmask]")) return text;
+	if (element?.closest?.("[data-ph-mask]")) return text.replace(/\S/g, "*");
+	return redactText(text);
+}
+function hostnameOf(url) {
+	try {
+		return new URL(url).hostname;
+	} catch {
+		return null;
+	}
+}
+function analyticsInitConfig(config, isSuspended) {
+	const hostnames = (config.apiUrls ?? []).map(hostnameOf).filter((hostname) => !!hostname);
+	return {
+		api_host: config.host || "https://eu.i.posthog.com",
+		defaults: "2026-08-30",
+		capture_pageview: "history_change",
+		person_profiles: "identified_only",
+		persistence: "localStorage",
+		capture_exceptions: false,
+		mask_all_text: true,
+		mask_all_element_attributes: true,
+		enable_recording_console_log: false,
+		session_recording: {
+			maskAllInputs: true,
+			maskTextSelector: "*",
+			maskTextFn: maskAnalyticsText,
+			blockSelector: config.blockSelector || "img, picture, video, object, embed, iframe, canvas",
+			recordHeaders: false,
+			recordBody: false
+		},
+		tracing_headers: [...new Set(hostnames)],
+		before_send: (event) => isSuspended() ? null : sanitizeAnalyticsEvent(event)
+	};
+}
+const TA_ANALYTICS_CONSENT_KEY = "ta-analytics-consent";
+const TA_ANALYTICS_INTERNAL_KEY = "ta-analytics-internal";
+const TA_ANALYTICS_OPTOUT_PARAM = "ph_optout";
+function readStoredAnalyticsConsent(version) {
+	try {
+		const raw = localStorage.getItem(TA_ANALYTICS_CONSENT_KEY);
+		if (!raw) return null;
+		const parsed = JSON.parse(raw);
+		if (parsed.version !== version) return null;
+		return parsed.choice === "granted" || parsed.choice === "denied" ? parsed.choice : null;
+	} catch {
+		return null;
+	}
+}
+function storeAnalyticsConsent(choice, version) {
+	const stored = {
+		choice,
+		version,
+		at: (/* @__PURE__ */ new Date()).toISOString()
+	};
+	try {
+		localStorage.setItem(TA_ANALYTICS_CONSENT_KEY, JSON.stringify(stored));
+	} catch {}
+}
+function storeAnalyticsInternalDevice(value) {
+	try {
+		if (value) localStorage.setItem(TA_ANALYTICS_INTERNAL_KEY, "1");
+		else localStorage.removeItem(TA_ANALYTICS_INTERNAL_KEY);
+	} catch {}
+}
+function analyticsOptOutParam(search) {
+	const value = new URLSearchParams(search).get(TA_ANALYTICS_OPTOUT_PARAM);
+	if (value === "1") return true;
+	if (value === "0") return false;
+	return null;
+}
+function readAnalyticsInternalDevice(search) {
+	const param = analyticsOptOutParam(search);
+	if (isNonNullable(param)) {
+		storeAnalyticsInternalDevice(param);
+		return param;
+	}
+	try {
+		return localStorage.getItem(TA_ANALYTICS_INTERNAL_KEY) === "1";
+	} catch {
+		return false;
+	}
+}
+async function analyticsEmailHash(email) {
+	const bytes = new TextEncoder().encode(email.trim().toLowerCase());
+	const digest = await crypto.subtle.digest("SHA-256", bytes);
+	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+async function isInternalAnalyticsEmail(email, hashes) {
+	if (!email || !hashes.length || !globalThis.crypto?.subtle) return false;
+	try {
+		return hashes.includes(await analyticsEmailHash(email));
+	} catch {
+		return false;
+	}
+}
+const TA_ANALYTICS_LOADER = new InjectionToken("ta_analytics_loader", { factory: () => () => import("posthog-js").then((module) => module.default) });
+var TaAnalyticsService = class TaAnalyticsService {
+	constructor() {
+		this._config = inject(TA_ANALYTICS_CONFIG, { optional: true });
+		this._document = inject(DOCUMENT);
+		this._loader = inject(TA_ANALYTICS_LOADER);
+		this._consentVersion = this._config?.consentVersion ?? 1;
+		this._consent = signal(readStoredAnalyticsConsent(this._consentVersion), ...ngDevMode ? [{ debugName: "_consent" }] : /* istanbul ignore next */ []);
+		this._internalDevice = signal(readAnalyticsInternalDevice(this._document.defaultView?.location?.search ?? ""), ...ngDevMode ? [{ debugName: "_internalDevice" }] : /* istanbul ignore next */ []);
+		this._client = null;
+		this._loading = null;
+		this._identity = null;
+		this._context = {};
+		this._suspended = false;
+		this.consent = this._consent.asReadonly();
+		this.internalDevice = this._internalDevice.asReadonly();
+		this.available = computed(() => !!this._config?.key && !this._internalDevice(), ...ngDevMode ? [{ debugName: "available" }] : /* istanbul ignore next */ []);
+		this.consentPending = computed(() => this.available() && !isNonNullable(this._consent()), ...ngDevMode ? [{ debugName: "consentPending" }] : /* istanbul ignore next */ []);
+		this.collecting = computed(() => this.available() && this._consent() === "granted", ...ngDevMode ? [{ debugName: "collecting" }] : /* istanbul ignore next */ []);
+	}
+	start() {
+		this._sync();
+	}
+	setConsent(choice) {
+		storeAnalyticsConsent(choice, this._consentVersion);
+		this._consent.set(choice);
+		this._sync();
+	}
+	setInternalDevice(value) {
+		storeAnalyticsInternalDevice(value);
+		this._internalDevice.set(value);
+		this._sync();
+	}
+	async excludeInternalAccount(email) {
+		if (!await isInternalAnalyticsEmail(email, this._config?.internalAccountHashes ?? [])) return false;
+		this.setInternalDevice(true);
+		return true;
+	}
+	identify(id, props) {
+		if (this._identity?.id === id) return;
+		this._identity = {
+			id,
+			props
+		};
+		this._active()?.identify(id, props);
+	}
+	setContext(props) {
+		this._context = {
+			...this._context,
+			...props
+		};
+		this._client?.register(props);
+	}
+	capture(event, props) {
+		this._active()?.capture(event, props);
+	}
+	reset() {
+		this._identity = null;
+		this._context = {};
+		clearSensitiveNames();
+		if (this._client) {
+			this._client.reset();
+			this._registerApp(this._client);
+		}
+	}
+	suspend(value) {
+		if (this._suspended === value) return;
+		this._suspended = value;
+		if (!this._client || !this.collecting()) return;
+		if (value) this._client.stopSessionRecording();
+		else this._applyState();
+	}
+	captureException(error, props) {
+		try {
+			this._active()?.captureException(error instanceof Error ? error : new Error(String(error)), props);
+		} catch {}
+	}
+	replayUrl() {
+		try {
+			return this._active()?.get_session_replay_url({
+				withTimestamp: true,
+				timestampLookBack: 60
+			});
+		} catch {
+			return;
+		}
+	}
+	_active() {
+		return this._client && !this._suspended && this.collecting() ? this._client : null;
+	}
+	_sync() {
+		if (!this._config?.key) return;
+		if (this._internalDevice() || this._consent() === "denied") this._stop();
+		else if (this._consent() === "granted") this._resume();
+	}
+	_resume() {
+		if (this._client) {
+			this._client.opt_in_capturing();
+			this._applyState();
+			return;
+		}
+		this._load();
+	}
+	_stop() {
+		if (!this._client) return;
+		this._client.stopSessionRecording();
+		this._client.opt_out_capturing();
+		this._client.reset();
+	}
+	_load() {
+		const config = this._config;
+		if (!config) return Promise.resolve(null);
+		this._loading ??= this._loader().then((posthog) => {
+			posthog.init(config.key, analyticsInitConfig(config, () => this._suspended));
+			this._registerApp(posthog);
+			this._client = posthog;
+			if (this.collecting()) this._applyState();
+			else this._stop();
+			return posthog;
+		}).catch(() => {
+			this._loading = null;
+			return null;
+		});
+		return this._loading;
+	}
+	_registerApp(client) {
+		client.register({
+			app: this._config?.app ?? "",
+			app_version: this._config?.appVersion ?? ""
+		});
+	}
+	_applyState() {
+		const client = this._client;
+		if (!client) return;
+		if (Object.keys(this._context).length) client.register(this._context);
+		if (this._suspended) {
+			client.stopSessionRecording();
+			return;
+		}
+		if (this._identity) client.identify(this._identity.id, this._identity.props);
+		client.startSessionRecording();
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaAnalyticsService,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaAnalyticsService,
+			providedIn: "root"
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: TaAnalyticsService,
+	decorators: [{
+		type: Injectable,
+		args: [{ providedIn: "root" }]
+	}]
+});
+const DEDUP_WINDOW_MS = 1e4;
+const MAX_REPORTS_PER_MINUTE = 20;
+const MINUTE_MS = 6e4;
+function unwrap(error) {
+	return error && typeof error === "object" && "rejection" in error ? error.rejection : error;
+}
+function signatureOf(error) {
+	if (error instanceof Error) return `${error.name}:${error.message}`;
+	return String(error);
+}
+var TaAnalyticsErrorHandler = class TaAnalyticsErrorHandler extends ErrorHandler {
+	constructor() {
+		super(...arguments);
+		this._analytics = inject(TaAnalyticsService);
+		this._lastSeen = /* @__PURE__ */ new Map();
+		this._windowStart = 0;
+		this._windowCount = 0;
+	}
+	handleError(error) {
+		super.handleError(error);
+		try {
+			this._report(unwrap(error));
+		} catch {}
+	}
+	_report(error) {
+		const now = Date.now();
+		const signature = signatureOf(error);
+		const last = this._lastSeen.get(signature);
+		this._lastSeen.set(signature, now);
+		if (isNonNullable(last) && now - last < DEDUP_WINDOW_MS) return;
+		if (now - this._windowStart > MINUTE_MS) {
+			this._windowStart = now;
+			this._windowCount = 0;
+			this._lastSeen.clear();
+			this._lastSeen.set(signature, now);
+		}
+		if (++this._windowCount > MAX_REPORTS_PER_MINUTE) return;
+		this._analytics.captureException(error);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaAnalyticsErrorHandler,
+			deps: null,
+			target: i0.ɵɵFactoryTarget.Injectable
+		});
+	}
+	static {
+		this.ɵprov = i0.ɵɵngDeclareInjectable({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TaAnalyticsErrorHandler
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: TaAnalyticsErrorHandler,
+	decorators: [{ type: Injectable }]
+});
+function provideAnalytics(config) {
+	return makeEnvironmentProviders([
+		{
+			provide: TA_ANALYTICS_CONFIG,
+			useValue: config
+		},
+		{
+			provide: ErrorHandler,
+			useClass: TaAnalyticsErrorHandler
+		},
+		provideEnvironmentInitializer(() => inject(TaAnalyticsService).start())
+	]);
+}
+const taAnalyticsRedactionInterceptor = (req, next) => {
+	const analytics = inject(TaAnalyticsService);
+	return next(req).pipe(tap((event) => {
+		if (!(event instanceof HttpResponse) || !event.body || typeof event.body !== "object") return;
+		if (!analytics.collecting()) return;
+		try {
+			collectSensitiveNames(event.body);
+		} catch {}
+	}));
+};
+export { APPLICATION_CONFIG, BreakpointDetection, Breakpoints, COUNTRY_CODES, Civility, Culture, DEFAULT_USER_LANGUAGE, DndDirective, EFileExtension, FileSizePipe, HorizontalScroll, JoinPipe, LOCAL, LetDirective, ModalState, ObjectKeys, ObjectKeysReOrder, OnRenderDirective, PluralTranslatePipe, TaReadOnlyContextService as ReadOnlyContextService, TaReadOnlyContextService, RequestState, SafePipe, StopPropagationDirective, SubscriberHandler, TA_ANALYTICS_BLOCKED_SELECTOR, TA_ANALYTICS_CONFIG, TA_ANALYTICS_CONSENT_KEY, TA_ANALYTICS_DEFAULT_HOST, TA_ANALYTICS_INTERNAL_KEY, TA_ANALYTICS_LOADER, TA_ANALYTICS_MASKED_ZONE_SELECTOR, TA_ANALYTICS_OPTOUT_PARAM, TA_ANALYTICS_UNMASKED_TEXT_SELECTOR, TA_BEFORE_LOGOUT, TaAbstractComponent, TaAddressLookupService, TaAnalyticsErrorHandler, TaAnalyticsService, TaBaseComponent, TaBaseModal, TaBasePage, TaSharedMenuService, TaTestIdDirective, TemporaryFile, TypedTemplateDirective, WEEK_DAYS_FROM_MONDAY, WEEK_DAY_LABELS, addDays, analyticsEmailHash, analyticsInitConfig, analyticsOptOutParam, call, canTakePhoto, capitalizeFirstLetter, centsToEuros, clearSensitiveNames, collectSensitiveNames, compare, compareHour, compareObjectsByKeys, compressImage, convertToNumber, copyTextToClipboard, createRange, determineNewHeight, determineNewSize, determineNewWidth, diffInHourAndMinutes, downloadFile, excludingVatCents, extractEnum, extractExtension, filterNonNullableItems, formatMinutesToTime, fullName, getBase64FromFile, getBlobImage, getCivility, getCivilityIcon, getCountryList, getCountryName, getFileExtension, getFullFileNameFromUrl, getModifiedValues, getPropertyTypes, getUniqueArray, getUniqueValues, hasUpcomingOffsetShift, isArray, isInternalAnalyticsEmail, isLight, isNonNullable, isNotEmptyObject, isObject, isPositive, isStrictISODateString, isURL, isValidEmail, keepUniqueObjectByProperty, loadStylesheet, localDayKey, maskAnalyticsText, merge, newGuid, newId, normalizeGuid, octetsToMo, openExternalUrl, openMap, parseNumber, parseTimeToMinutes, pathToFile, percentage, pickImages, provideAnalytics, readAnalyticsInternalDevice, readStoredAnalyticsConsent, redactText, registerSensitiveName, removeElement, removeElementsWithSameProperty, removeObjectKeys, resolveCountryCode, roundToDecimal, runBeforeLogoutHooks, s4, sameGuid, sanitizeAnalyticsEvent, sanitizeAnalyticsUrl, search, sendMail, sort, startOfLocalWeek, storeAnalyticsConsent, storeAnalyticsInternalDevice, taAnalyticsRedactionInterceptor, takePhoto, toArray, toLocalDate, toLocalDateString, toUtcDate, trigram, vatIncludedCents, weeklySlotToLocal, weeklySlotToUtc };
 
 //# sourceMappingURL=ta-utils.mjs.map
