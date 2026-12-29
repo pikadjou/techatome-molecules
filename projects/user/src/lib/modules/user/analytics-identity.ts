@@ -23,12 +23,19 @@ import { TA_USER_SERVICE } from './services/user.service';
 export interface ITaAnalyticsIdentityConfig<T extends UserProfile = UserProfile> {
   /** Propriétés de personne propres à l'application (rôle, langue…), en plus du nom et de l'e-mail. */
   properties?: (user: T) => TaAnalyticsProperties;
+  /**
+   * Identifiant de la personne ; défaut : `user:<id>`. À fournir quand un autre émetteur (l'API)
+   * écrit dans le même projet : les deux doivent envoyer exactement la même valeur.
+   */
+  distinctId?: (user: T) => string;
+  /** `false` : ni nom ni e-mail en propriétés de la personne. Défaut : `true`. */
+  contact?: boolean;
 }
 
 /**
  * Relie le compte connecté à la mesure d'usage (`provideAnalytics`, @ta/utils) :
- *  - compte identifié par `user:<id>`, avec son nom et son e-mail en propriétés de la personne
- *    (savoir qui a rencontré un problème) ;
+ *  - compte identifié par `user:<id>` (ou `distinctId`), avec son nom et son e-mail en propriétés
+ *    de la personne (savoir qui a rencontré un problème), sauf `contact: false` ;
  *  - compte de l'équipe (`internalAccountHashes`) : l'appareil sort de la mesure, l'identité
  *    n'est jamais envoyée ;
  *  - déconnexion (`TA_BEFORE_LOGOUT`) : l'identité est oubliée sur l'appareil.
@@ -58,9 +65,15 @@ export function provideAnalyticsIdentity<T extends UserProfile = UserProfile>(
             if (internal) {
               return;
             }
-            analytics.identify(`user:${user.id}`, {
-              email: user.email ?? null,
-              name: [user.firstname, user.lastname].filter(Boolean).join(' ') || null,
+            const contact =
+              config.contact === false
+                ? {}
+                : {
+                    email: user.email ?? null,
+                    name: [user.firstname, user.lastname].filter(Boolean).join(' ') || null,
+                  };
+            analytics.identify(config.distinctId?.(user) ?? `user:${user.id}`, {
+              ...contact,
               ...config.properties?.(user),
             });
           });

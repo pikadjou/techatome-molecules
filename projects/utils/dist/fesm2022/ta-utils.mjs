@@ -1,5 +1,5 @@
 import * as i0 from "@angular/core";
-import { Component, Directive, ErrorHandler, Injectable, InjectionToken, LOCALE_ID, Pipe, TemplateRef, ViewContainerRef, computed, effect, inject, input, makeEnvironmentProviders, output, provideEnvironmentInitializer, signal } from "@angular/core";
+import { Component, Directive, ErrorHandler, Injectable, InjectionToken, Pipe, TemplateRef, ViewContainerRef, computed, effect, inject, input, makeEnvironmentProviders, output, provideEnvironmentInitializer, signal } from "@angular/core";
 import { DomSanitizer } from "@angular/platform-browser";
 import { DOCUMENT, Location } from "@angular/common";
 import { ActivatedRoute, Router, convertToParamMap } from "@angular/router";
@@ -506,18 +506,8 @@ i0.ɵɵngDeclareClassMetadata({
 	}]
 });
 var PluralTranslatePipe = class PluralTranslatePipe {
-	constructor() {
-		this._rules = this._rulesOf(inject(LOCALE_ID));
-	}
 	transform(key, number) {
-		return `${key}.${this._rules.select(Number(number)) === "one" ? "one" : "plural"}`;
-	}
-	_rulesOf(locale) {
-		try {
-			return new Intl.PluralRules(locale);
-		} catch {
-			return new Intl.PluralRules("en");
-		}
+		return `${key}.${number == 0 || number == 1 ? "one" : "plural"}`;
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -2372,7 +2362,8 @@ var TaAnalyticsService = class TaAnalyticsService {
 	_registerApp(client) {
 		client.register({
 			app: this._config?.app ?? "",
-			app_version: this._config?.appVersion ?? ""
+			app_version: this._config?.appVersion ?? "",
+			...this._config?.environment ? { environment: this._config.environment } : {}
 		});
 	}
 	_applyState() {

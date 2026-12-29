@@ -125,13 +125,7 @@ export declare class JoinPipe implements PipeTransform {
   static ɵpipe: i0.ɵɵPipeDeclaration<JoinPipe, "join", true>;
 }
 export declare class PluralTranslatePipe implements PipeTransform {
-  /**
-   * Le pluriel suit la langue affichée : zéro est un singulier en français (« 0 résultat »),
-   * un pluriel en anglais, néerlandais et allemand (« 0 results »).
-   */
-  private readonly _rules;
   transform(key: string, number: number): string;
-  private _rulesOf;
   static ɵfac: i0.ɵɵFactoryDeclaration<PluralTranslatePipe, never>;
   static ɵpipe: i0.ɵɵPipeDeclaration<PluralTranslatePipe, "pluralTranslate", true>;
 }
@@ -673,6 +667,11 @@ export interface ITaAnalyticsConfig {
   /** Nom de l'application, joint à chaque événement (un projet PostHog peut en recevoir plusieurs). */
   app: string;
   appVersion?: string;
+  /**
+   * Environnement (`prod`, `dev`…), joint à chaque événement quand un même projet PostHog reçoit
+   * plusieurs environnements.
+   */
+  environment?: string;
   /**
    * Adresses des API de l'application : leurs requêtes portent l'identifiant de session, une
    * erreur serveur se retrouve à côté de l'enregistrement qui l'a provoquée. Ces en-têtes

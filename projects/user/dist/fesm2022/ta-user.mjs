@@ -1228,9 +1228,12 @@ function provideAnalyticsIdentity(config = {}) {
 			const user = profile;
 			analytics.excludeInternalAccount(user.email).then((internal) => {
 				if (internal) return;
-				analytics.identify(`user:${user.id}`, {
+				const contact = config.contact === false ? {} : {
 					email: user.email ?? null,
-					name: [user.firstname, user.lastname].filter(Boolean).join(" ") || null,
+					name: [user.firstname, user.lastname].filter(Boolean).join(" ") || null
+				};
+				analytics.identify(config.distinctId?.(user) ?? `user:${user.id}`, {
+					...contact,
 					...config.properties?.(user)
 				});
 			});
