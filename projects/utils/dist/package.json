@@ -12,6 +12,7 @@
     "@capacitor/core": "^5.0.5",
     "compressorjs": "^1.2.1",
     "date-fns": "^2.29.3",
+    "posthog-js": "^1.467.14",
     "slugify": "^1.6.5",
     "tslib": "^2.3.0"
   },

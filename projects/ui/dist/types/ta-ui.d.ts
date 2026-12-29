@@ -3,9 +3,9 @@
  */
 import * as i0 from "@angular/core";
 import { AfterViewChecked, AfterViewInit, ElementRef, InjectionToken, OnChanges, OnInit, SimpleChanges, TemplateRef, Type } from "@angular/core";
+import { Civility, Culture, MessageLevel, TaAnalyticsConsentChoice, TaAnalyticsService, TaBaseComponent, TaBaseModal } from "@ta/utils";
 import { ColorType, TaSizes, TaState } from "@ta/styles";
 import { TaIconType } from "@ta/icons";
-import { Civility, Culture, MessageLevel, TaBaseComponent, TaBaseModal } from "@ta/utils";
 import { Observable } from "rxjs";
 import { TaWebPushService, WebPushPermission } from "@ta/capacitor";
 import { MatDrawer } from "@angular/material/sidenav";
@@ -23,6 +23,59 @@ export declare class TaTreeContainerComponent {
 export declare class TaTreeItemComponent {
   static ɵfac: i0.ɵɵFactoryDeclaration<TaTreeItemComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<TaTreeItemComponent, "ta-tree-item", never, {}, {}, never, ["*"], true, never>;
+}
+/**
+ * Bandeau de consentement à la mesure d'usage (`provideAnalytics`, @ta/utils). Affiché tant que
+ * la personne n'a pas répondu, et seulement si une clé de projet est configurée. Accepter et
+ * refuser ont le même poids ; l'application fonctionne pareil dans les deux cas. Le choix se
+ * change ensuite dans les réglages (`ta-analytics-consent-setting`).
+ */
+export declare class AnalyticsConsentBannerComponent extends TaBaseComponent {
+  /** Clé de traduction du texte : à remplacer si l'application collecte autre chose que le socle. */
+  message: import("@angular/core").InputSignal<string>;
+  /** Politique de confidentialité ; sans elle, pas de lien « En savoir plus ». */
+  privacyUrl: import("@angular/core").InputSignal<string | null>;
+  readonly analytics: TaAnalyticsService;
+  private readonly _document;
+  constructor();
+  choose(choice: TaAnalyticsConsentChoice): void;
+  openPrivacy(): void;
+  static ɵfac: i0.ɵɵFactoryDeclaration<AnalyticsConsentBannerComponent, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<AnalyticsConsentBannerComponent, "ta-analytics-consent-banner", never, {
+    "message": {
+      "alias": "message";
+      "required": false;
+      "isSignal": true;
+    };
+    "privacyUrl": {
+      "alias": "privacyUrl";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {}, never, never, true, never>;
+}
+/**
+ * Interrupteur « mesure d'usage » des réglages : permet de revenir sur le choix du bandeau
+ * (`ta-analytics-consent-banner`). Ne rend rien quand la mesure n'est pas configurée ou que
+ * l'appareil en est exclu.
+ */
+export declare class AnalyticsConsentSettingComponent extends TaBaseComponent {
+  /** Politique de confidentialité ; sans elle, pas de lien « En savoir plus ». */
+  privacyUrl: import("@angular/core").InputSignal<string | null>;
+  readonly analytics: TaAnalyticsService;
+  readonly granted: import("@angular/core").Signal<boolean>;
+  private readonly _document;
+  constructor();
+  onToggle(value: boolean): void;
+  openPrivacy(): void;
+  static ɵfac: i0.ɵɵFactoryDeclaration<AnalyticsConsentSettingComponent, never>;
+  static ɵcmp: i0.ɵɵComponentDeclaration<AnalyticsConsentSettingComponent, "ta-analytics-consent-setting", never, {
+    "privacyUrl": {
+      "alias": "privacyUrl";
+      "required": false;
+      "isSignal": true;
+    };
+  }, {}, never, never, true, never>;
 }
 export type BadgeType = 'danger' | 'warning' | 'success' | 'primary' | 'secondary' | 'info' | 'purple' | 'orange';
 export declare class BadgeComponent {
@@ -148,7 +201,7 @@ export declare class ButtonComponent {
   /**
    * Indicate the button type
    */
-  type: import("@angular/core").InputSignal<"danger" | "primary" | "secondary" | "tertiary" | "invert">;
+  type: import("@angular/core").InputSignal<"primary" | "secondary" | "tertiary" | "danger" | "invert">;
   size: import("@angular/core").InputSignal<"small" | "medium" | "large">;
   icon: import("@angular/core").InputSignal<string | null>;
   /**
@@ -716,7 +769,7 @@ export declare class CriticityComponent {
   criticity: import("@angular/core").InputSignal<number>;
   constructor();
   label(): string;
-  type(): "danger" | "warning" | "success" | "primary";
+  type(): "primary" | "danger" | "warning" | "success";
   static ɵfac: i0.ɵɵFactoryDeclaration<CriticityComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<CriticityComponent, "ta-criticity", never, {
     "criticity": {
@@ -1691,7 +1744,7 @@ export declare class TitleComponent {
    * Title level
    * Higher value means lower title size
    */
-  level: import("@angular/core").InputSignal<2 | 1 | 3 | 4 | 5 | 6>;
+  level: import("@angular/core").InputSignal<1 | 2 | 3 | 4 | 5 | 6>;
   /**
    * Title theme
    * If set to true, title will be themed with CSS
@@ -1733,7 +1786,7 @@ declare enum ENotificationCode {
 }
 export declare class ToastComponent {
   code: import("@angular/core").InputSignal<ENotificationCode>;
-  readonly getTypeClass: (code: ENotificationCode) => "danger" | "warning" | "success" | "info" | "";
+  readonly getTypeClass: (code: ENotificationCode) => "danger" | "warning" | "info" | "success" | "";
   static ɵfac: i0.ɵɵFactoryDeclaration<ToastComponent, never>;
   static ɵcmp: i0.ɵɵComponentDeclaration<ToastComponent, "ta-toast", never, {
     "code": {
@@ -2749,7 +2802,7 @@ export type DataGridOrientation = 'row' | 'stack' | 'fact';
 /** Grille libellé / valeur ; les items lisent l'orientation via `:host-context()`. */
 export declare class DataGridComponent {
   /** Colonnes en desktop (1 à 4). */
-  columns: import("@angular/core").InputSignal<2 | 1 | 3 | 4>;
+  columns: import("@angular/core").InputSignal<1 | 2 | 3 | 4>;
   orientation: import("@angular/core").InputSignal<DataGridOrientation>;
   getClass(): string;
   static ɵfac: i0.ɵɵFactoryDeclaration<DataGridComponent, never>;

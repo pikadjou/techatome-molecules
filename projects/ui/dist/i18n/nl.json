@@ -1,4 +1,11 @@
 {
+  "analytics.accept": "Accepteren",
+  "analytics.decline": "Weigeren",
+  "analytics.learn-more": "Meer weten",
+  "analytics.message": "Met je toestemming meten we het gebruik van de app en nemen we je sessies op om je noden te begrijpen en bugs sneller op te lossen. Je naam en e-mailadres worden aan deze gegevens gekoppeld; in de opnames zijn familienamen, e-mailadressen, telefoonnummers, bedragen, gevoelige schermen, invoervelden en afbeeldingen gemaskeerd. Gebruikte tool: PostHog, gehost in de Europese Unie. Als je weigert, wordt niets ingeschakeld en werkt de app op dezelfde manier.",
+  "analytics.setting-help": "Helpt ons te begrijpen hoe de app gebruikt wordt en bugs op te lossen. Gevoelige gegevens, invoervelden en afbeeldingen worden gemaskeerd; de gegevens blijven in de Europese Unie.",
+  "analytics.setting-label": "Gebruiksmeting en sessie-opname",
+  "analytics.title": "Help je ons de app te verbeteren?",
   "boolean-icon.not-communicated": "Niet meegedeeld",
   "button.cancel": "Annuleren",
   "button.close": "Sluiten",

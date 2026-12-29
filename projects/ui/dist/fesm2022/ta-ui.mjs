@@ -1,12 +1,12 @@
 import * as i0 from "@angular/core";
 import { CUSTOM_ELEMENTS_SCHEMA, Component, Inject, Injectable, InjectionToken, Injector, LOCALE_ID, Optional, ViewEncapsulation, computed, contentChild, inject, input, output, signal, viewChild } from "@angular/core";
 import * as i1 from "@angular/common";
-import { AsyncPipe, CommonModule, DatePipe, DecimalPipe, NgClass, NgStyle, NgTemplateOutlet } from "@angular/common";
+import { AsyncPipe, CommonModule, DOCUMENT, DatePipe, DecimalPipe, NgClass, NgStyle, NgTemplateOutlet } from "@angular/common";
 import * as i1$3 from "@ngx-translate/core";
 import { TranslateModule } from "@ngx-translate/core";
-import { FontIconComponent, LocalIconComponent, MaterialIconComponent, TaIconType, getFontIcon, isFontIcon, isLocalIcon } from "@ta/icons";
+import { Civility, PluralTranslatePipe, StopPropagationDirective, TaAnalyticsService, TaBaseComponent, TaBaseModal, TaSharedMenuService, createRange, extractExtension, getCountryName, isNonNullable, octetsToMo, resolveCountryCode, roundToDecimal } from "@ta/utils";
 import { TaLazyTranslationService, TranslatePipe } from "@ta/translation";
-import { Civility, PluralTranslatePipe, StopPropagationDirective, TaBaseComponent, TaBaseModal, TaSharedMenuService, createRange, extractExtension, getCountryName, isNonNullable, octetsToMo, resolveCountryCode, roundToDecimal } from "@ta/utils";
+import { FontIconComponent, LocalIconComponent, MaterialIconComponent, TaIconType, getFontIcon, isFontIcon, isLocalIcon } from "@ta/icons";
 import { differenceInCalendarDays, intervalToDuration } from "date-fns";
 import { Logger, TaBaseService } from "@ta/server";
 import * as i1$2 from "@angular/material/expansion";
@@ -170,6 +170,966 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{ providedIn: "root" }]
 	}],
 	ctorParameters: () => []
+});
+var ButtonComponent = class ButtonComponent {
+	constructor() {
+		this.state = input("classic", ...ngDevMode ? [{ debugName: "state" }] : /* istanbul ignore next */ []);
+		this.type = input("primary", ...ngDevMode ? [{ debugName: "type" }] : /* istanbul ignore next */ []);
+		this.size = input("medium", ...ngDevMode ? [{ debugName: "size" }] : /* istanbul ignore next */ []);
+		this.icon = input(null, ...ngDevMode ? [{ debugName: "icon" }] : /* istanbul ignore next */ []);
+		this.options = input(null, ...ngDevMode ? [{ debugName: "options" }] : /* istanbul ignore next */ []);
+		this.stopPropagationActivation = input(true, ...ngDevMode ? [{ debugName: "stopPropagationActivation" }] : /* istanbul ignore next */ []);
+		this.action = output();
+	}
+	handleClick() {
+		if (this.state() === "classic") this.action.emit();
+	}
+	getClass() {
+		const css = {};
+		css[this.state()] = true;
+		css[this.size()] = true;
+		css[this.type()] = true;
+		if (this.options()?.circular === true) css["circular"] = true;
+		if (this.options()?.circular === "big") css["circular big"] = true;
+		if (this.options()?.circular === "small") css["circular small"] = true;
+		if (this.options()?.square === true) css["square"] = true;
+		if (this.options()?.square === "big") css["square big"] = true;
+		if (this.options()?.square === "small") css["square small"] = true;
+		if (this.options()?.class) css[this.options().class] = true;
+		if (this.options()?.border === false) css["no-border"] = true;
+		return css;
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: ButtonComponent,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Component
+		});
+	}
+	static {
+		this.ɵcmp = i0.ɵɵngDeclareComponent({
+			minVersion: "17.0.0",
+			version: "22.2.6",
+			type: ButtonComponent,
+			isStandalone: true,
+			selector: "ta-button",
+			inputs: {
+				state: {
+					classPropertyName: "state",
+					publicName: "state",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				type: {
+					classPropertyName: "type",
+					publicName: "type",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				size: {
+					classPropertyName: "size",
+					publicName: "size",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				icon: {
+					classPropertyName: "icon",
+					publicName: "icon",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				options: {
+					classPropertyName: "options",
+					publicName: "options",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				stopPropagationActivation: {
+					classPropertyName: "stopPropagationActivation",
+					publicName: "stopPropagationActivation",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				}
+			},
+			outputs: { action: "action" },
+			ngImport: i0,
+			template: "<button\n  appStopPropagation\n  [stopPropagationActivation]=\"this.stopPropagationActivation()\"\n  type=\"button\"\n  class=\"button pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n>\n  <div class=\"flex-row g-space-sm align-center\">\n    @if (this.icon()) {\n    <ta-font-icon [name]=\"this.icon()!\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</button>\n",
+			styles: [".button{width:100%;border:var(--ta-components-button-border-width) solid transparent;border-radius:var(--ta-components-button-radius);padding:var(--ta-components-button-padding-vertical) var(--ta-components-button-padding-horizontal);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-components-button-font-weight);letter-spacing:var(--ta-components-button-letter-spacing);align-items:center;display:flex;justify-content:center;margin:auto;gap:var(--ta-components-button-gap);cursor:pointer;transition:all var(--ta-transition-base)}.button:focus-visible{outline:none}.button ta-font-icon{height:1lh;align-items:center}.button.small{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);padding:var(--ta-components-button-small-padding-vertical) var(--ta-components-button-small-padding-horizontal)}.button.large{font-size:var(--ta-components-button-large-font-size);padding:var(--ta-components-button-large-padding-vertical) var(--ta-components-button-large-padding-horizontal)}.button.no-border{border-color:transparent}.button.disabled,.button.inactive{cursor:not-allowed}.button.primary{color:var(--ta-components-button-primary-color);background-color:var(--ta-components-button-primary-background);border-color:var(--ta-components-button-primary-border)}.button.primary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-primary-hover-color);background-color:var(--ta-components-button-primary-hover-background);border-color:var(--ta-components-button-primary-hover-border)}.button.primary:focus-visible{box-shadow:var(--ta-components-button-primary-focus-shadow)}.button.primary.disabled{color:var(--ta-components-button-primary-disabled-color);background-color:var(--ta-components-button-primary-disabled-background);border-color:var(--ta-components-button-primary-disabled-border);box-shadow:none}.button.primary ta-font-icon{color:var(--ta-components-button-primary-icon-color)}.button.secondary{color:var(--ta-components-button-secondary-color);background-color:var(--ta-components-button-secondary-background);border-color:var(--ta-components-button-secondary-border)}.button.secondary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-secondary-hover-color);background-color:var(--ta-components-button-secondary-hover-background);border-color:var(--ta-components-button-secondary-hover-border)}.button.secondary:focus-visible{box-shadow:var(--ta-components-button-secondary-focus-shadow)}.button.secondary.disabled{color:var(--ta-components-button-secondary-disabled-color);background-color:var(--ta-components-button-secondary-disabled-background);border-color:var(--ta-components-button-secondary-disabled-border);box-shadow:none}.button.secondary:hover:not(.disabled):not(.inactive){box-shadow:var(--ta-shadow-brand-md)}.button.secondary ta-font-icon{color:var(--ta-components-button-secondary-icon-color)}.button.tertiary{color:var(--ta-components-button-tertiary-color);background-color:var(--ta-components-button-tertiary-background);border-color:var(--ta-components-button-tertiary-border)}.button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-tertiary-hover-color);background-color:var(--ta-components-button-tertiary-hover-background);border-color:var(--ta-components-button-tertiary-hover-border)}.button.tertiary:focus-visible{box-shadow:var(--ta-components-button-tertiary-focus-shadow)}.button.tertiary.disabled{color:var(--ta-components-button-tertiary-disabled-color);background-color:var(--ta-components-button-tertiary-disabled-background);border-color:var(--ta-components-button-tertiary-disabled-border);box-shadow:none}.button.tertiary.inactive{color:var(--ta-components-button-tertiary-inactive-color);background-color:var(--ta-components-button-tertiary-inactive-background)}.button.invert{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}.button.invert:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}.button.invert:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}.button.invert.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}.button.invert ta-font-icon{color:var(--ta-components-button-invert-icon-color)}.button.danger{color:var(--ta-components-button-danger-color);background-color:var(--ta-components-button-danger-background);border-color:var(--ta-components-button-danger-border)}.button.danger:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-danger-hover-color);background-color:var(--ta-components-button-danger-hover-background);border-color:var(--ta-components-button-danger-hover-border)}.button.danger:focus-visible{box-shadow:var(--ta-components-button-danger-focus-shadow)}.button.danger.disabled{color:var(--ta-components-button-danger-disabled-color);background-color:var(--ta-components-button-danger-disabled-background);border-color:var(--ta-components-button-danger-disabled-border);box-shadow:none}.button.danger ta-font-icon{color:inherit}.button.danger.inactive{color:var(--ta-components-button-danger-inactive-color);background-color:var(--ta-components-button-danger-inactive-background)}.circular{height:var(--ta-components-button-circular-height);width:var(--ta-components-button-circular-width);border-radius:var(--ta-components-button-circular-radius);padding:var(--ta-components-button-circular-padding)}.circular.big{height:var(--ta-components-button-circular-big-height);width:var(--ta-components-button-circular-big-width)}.circular.small{height:var(--ta-components-button-circular-small-height);width:var(--ta-components-button-circular-small-width)}.square{height:var(--ta-components-button-square-height);width:var(--ta-components-button-square-width);border-radius:var(--ta-components-button-square-radius);padding:var(--ta-components-button-square-padding);flex:none}.square.big{height:var(--ta-components-button-square-big-height);width:var(--ta-components-button-square-big-width)}.square.small{height:var(--ta-components-button-square-small-height);width:var(--ta-components-button-square-small-width);padding:var(--ta-components-button-square-padding)}:host-context(.invert) .button.tertiary{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}:host-context(.invert) .button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}:host-context(.invert) .button.tertiary:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}:host-context(.invert) .button.tertiary.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}\n"],
+			dependencies: [
+				{
+					kind: "directive",
+					type: NgClass,
+					selector: "[ngClass]",
+					inputs: ["class", "ngClass"]
+				},
+				{
+					kind: "component",
+					type: FontIconComponent,
+					selector: "ta-font-icon",
+					inputs: ["name", "type"]
+				},
+				{
+					kind: "directive",
+					type: StopPropagationDirective,
+					selector: "[appStopPropagation]",
+					inputs: ["stopPropagationActivation"]
+				}
+			]
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: ButtonComponent,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ta-button",
+			imports: [
+				NgClass,
+				FontIconComponent,
+				StopPropagationDirective
+			],
+			template: "<button\n  appStopPropagation\n  [stopPropagationActivation]=\"this.stopPropagationActivation()\"\n  type=\"button\"\n  class=\"button pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n>\n  <div class=\"flex-row g-space-sm align-center\">\n    @if (this.icon()) {\n    <ta-font-icon [name]=\"this.icon()!\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</button>\n",
+			styles: [".button{width:100%;border:var(--ta-components-button-border-width) solid transparent;border-radius:var(--ta-components-button-radius);padding:var(--ta-components-button-padding-vertical) var(--ta-components-button-padding-horizontal);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-components-button-font-weight);letter-spacing:var(--ta-components-button-letter-spacing);align-items:center;display:flex;justify-content:center;margin:auto;gap:var(--ta-components-button-gap);cursor:pointer;transition:all var(--ta-transition-base)}.button:focus-visible{outline:none}.button ta-font-icon{height:1lh;align-items:center}.button.small{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);padding:var(--ta-components-button-small-padding-vertical) var(--ta-components-button-small-padding-horizontal)}.button.large{font-size:var(--ta-components-button-large-font-size);padding:var(--ta-components-button-large-padding-vertical) var(--ta-components-button-large-padding-horizontal)}.button.no-border{border-color:transparent}.button.disabled,.button.inactive{cursor:not-allowed}.button.primary{color:var(--ta-components-button-primary-color);background-color:var(--ta-components-button-primary-background);border-color:var(--ta-components-button-primary-border)}.button.primary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-primary-hover-color);background-color:var(--ta-components-button-primary-hover-background);border-color:var(--ta-components-button-primary-hover-border)}.button.primary:focus-visible{box-shadow:var(--ta-components-button-primary-focus-shadow)}.button.primary.disabled{color:var(--ta-components-button-primary-disabled-color);background-color:var(--ta-components-button-primary-disabled-background);border-color:var(--ta-components-button-primary-disabled-border);box-shadow:none}.button.primary ta-font-icon{color:var(--ta-components-button-primary-icon-color)}.button.secondary{color:var(--ta-components-button-secondary-color);background-color:var(--ta-components-button-secondary-background);border-color:var(--ta-components-button-secondary-border)}.button.secondary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-secondary-hover-color);background-color:var(--ta-components-button-secondary-hover-background);border-color:var(--ta-components-button-secondary-hover-border)}.button.secondary:focus-visible{box-shadow:var(--ta-components-button-secondary-focus-shadow)}.button.secondary.disabled{color:var(--ta-components-button-secondary-disabled-color);background-color:var(--ta-components-button-secondary-disabled-background);border-color:var(--ta-components-button-secondary-disabled-border);box-shadow:none}.button.secondary:hover:not(.disabled):not(.inactive){box-shadow:var(--ta-shadow-brand-md)}.button.secondary ta-font-icon{color:var(--ta-components-button-secondary-icon-color)}.button.tertiary{color:var(--ta-components-button-tertiary-color);background-color:var(--ta-components-button-tertiary-background);border-color:var(--ta-components-button-tertiary-border)}.button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-tertiary-hover-color);background-color:var(--ta-components-button-tertiary-hover-background);border-color:var(--ta-components-button-tertiary-hover-border)}.button.tertiary:focus-visible{box-shadow:var(--ta-components-button-tertiary-focus-shadow)}.button.tertiary.disabled{color:var(--ta-components-button-tertiary-disabled-color);background-color:var(--ta-components-button-tertiary-disabled-background);border-color:var(--ta-components-button-tertiary-disabled-border);box-shadow:none}.button.tertiary.inactive{color:var(--ta-components-button-tertiary-inactive-color);background-color:var(--ta-components-button-tertiary-inactive-background)}.button.invert{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}.button.invert:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}.button.invert:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}.button.invert.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}.button.invert ta-font-icon{color:var(--ta-components-button-invert-icon-color)}.button.danger{color:var(--ta-components-button-danger-color);background-color:var(--ta-components-button-danger-background);border-color:var(--ta-components-button-danger-border)}.button.danger:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-danger-hover-color);background-color:var(--ta-components-button-danger-hover-background);border-color:var(--ta-components-button-danger-hover-border)}.button.danger:focus-visible{box-shadow:var(--ta-components-button-danger-focus-shadow)}.button.danger.disabled{color:var(--ta-components-button-danger-disabled-color);background-color:var(--ta-components-button-danger-disabled-background);border-color:var(--ta-components-button-danger-disabled-border);box-shadow:none}.button.danger ta-font-icon{color:inherit}.button.danger.inactive{color:var(--ta-components-button-danger-inactive-color);background-color:var(--ta-components-button-danger-inactive-background)}.circular{height:var(--ta-components-button-circular-height);width:var(--ta-components-button-circular-width);border-radius:var(--ta-components-button-circular-radius);padding:var(--ta-components-button-circular-padding)}.circular.big{height:var(--ta-components-button-circular-big-height);width:var(--ta-components-button-circular-big-width)}.circular.small{height:var(--ta-components-button-circular-small-height);width:var(--ta-components-button-circular-small-width)}.square{height:var(--ta-components-button-square-height);width:var(--ta-components-button-square-width);border-radius:var(--ta-components-button-square-radius);padding:var(--ta-components-button-square-padding);flex:none}.square.big{height:var(--ta-components-button-square-big-height);width:var(--ta-components-button-square-big-width)}.square.small{height:var(--ta-components-button-square-small-height);width:var(--ta-components-button-square-small-width);padding:var(--ta-components-button-square-padding)}:host-context(.invert) .button.tertiary{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}:host-context(.invert) .button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}:host-context(.invert) .button.tertiary:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}:host-context(.invert) .button.tertiary.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}\n"]
+		}]
+	}],
+	ctorParameters: () => [],
+	propDecorators: {
+		state: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "state",
+				required: false
+			}]
+		}],
+		type: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "type",
+				required: false
+			}]
+		}],
+		size: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "size",
+				required: false
+			}]
+		}],
+		icon: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "icon",
+				required: false
+			}]
+		}],
+		options: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "options",
+				required: false
+			}]
+		}],
+		stopPropagationActivation: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "stopPropagationActivation",
+				required: false
+			}]
+		}],
+		action: [{
+			type: i0.Output,
+			args: ["action"]
+		}]
+	}
+});
+var LinkComponent = class LinkComponent {
+	constructor() {
+		this.state = input("classic", ...ngDevMode ? [{ debugName: "state" }] : /* istanbul ignore next */ []);
+		this.underline = input(true, ...ngDevMode ? [{ debugName: "underline" }] : /* istanbul ignore next */ []);
+		this.bold = input(false, ...ngDevMode ? [{ debugName: "bold" }] : /* istanbul ignore next */ []);
+		this.size = input("md", ...ngDevMode ? [{ debugName: "size" }] : /* istanbul ignore next */ []);
+		this.icon = input(null, ...ngDevMode ? [{ debugName: "icon" }] : /* istanbul ignore next */ []);
+		this.action = output();
+	}
+	handleClick() {
+		if (this.state() === "classic") this.action.emit();
+	}
+	getClass() {
+		const css = {};
+		css[this.state()] = true;
+		css[this.size()] = true;
+		return css;
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: LinkComponent,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Component
+		});
+	}
+	static {
+		this.ɵcmp = i0.ɵɵngDeclareComponent({
+			minVersion: "17.0.0",
+			version: "22.2.6",
+			type: LinkComponent,
+			isStandalone: true,
+			selector: "ta-link",
+			inputs: {
+				state: {
+					classPropertyName: "state",
+					publicName: "state",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				underline: {
+					classPropertyName: "underline",
+					publicName: "underline",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				bold: {
+					classPropertyName: "bold",
+					publicName: "bold",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				size: {
+					classPropertyName: "size",
+					publicName: "size",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				icon: {
+					classPropertyName: "icon",
+					publicName: "icon",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				}
+			},
+			outputs: { action: "action" },
+			ngImport: i0,
+			template: "<a\n  class=\"link pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n  [class.align-center]=\"this.icon()\"\n  [class.bold]=\"this.bold()\"\n>\n  <div class=\"flex-row g-space-sm\">\n    @if (this.icon(); as iconValue) {\n    <ta-font-icon [name]=\"iconValue\"></ta-font-icon>\n    }\n    <div class=\"content\" [class.underline]=\"this.underline()\">\n      <ng-content></ng-content>\n    </div>\n  </div>\n</a>\n",
+			styles: [".link{justify-content:center;color:var(--ta-text-primary)}.link:hover{color:var(--ta-text-brand-primary)}.link.disabled,.link.inactive{cursor:not-allowed;color:var(--ta-neutral-400)}.link .content.underline{text-decoration:underline}.xs{font-size:var(--ta-font-body-xs-default-size);font-weight:var(--ta-font-body-xs-default-weight)}.sm{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight)}.md{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.bold{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight)}:host-context(.invert) .link{color:var(--ta-text-invert-primary)}:host-context(.invert) .link:hover{color:var(--ta-surface-brand-secondary)}\n"],
+			dependencies: [{
+				kind: "directive",
+				type: NgClass,
+				selector: "[ngClass]",
+				inputs: ["class", "ngClass"]
+			}, {
+				kind: "component",
+				type: FontIconComponent,
+				selector: "ta-font-icon",
+				inputs: ["name", "type"]
+			}]
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: LinkComponent,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ta-link",
+			imports: [NgClass, FontIconComponent],
+			template: "<a\n  class=\"link pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n  [class.align-center]=\"this.icon()\"\n  [class.bold]=\"this.bold()\"\n>\n  <div class=\"flex-row g-space-sm\">\n    @if (this.icon(); as iconValue) {\n    <ta-font-icon [name]=\"iconValue\"></ta-font-icon>\n    }\n    <div class=\"content\" [class.underline]=\"this.underline()\">\n      <ng-content></ng-content>\n    </div>\n  </div>\n</a>\n",
+			styles: [".link{justify-content:center;color:var(--ta-text-primary)}.link:hover{color:var(--ta-text-brand-primary)}.link.disabled,.link.inactive{cursor:not-allowed;color:var(--ta-neutral-400)}.link .content.underline{text-decoration:underline}.xs{font-size:var(--ta-font-body-xs-default-size);font-weight:var(--ta-font-body-xs-default-weight)}.sm{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight)}.md{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.bold{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight)}:host-context(.invert) .link{color:var(--ta-text-invert-primary)}:host-context(.invert) .link:hover{color:var(--ta-surface-brand-secondary)}\n"]
+		}]
+	}],
+	ctorParameters: () => [],
+	propDecorators: {
+		state: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "state",
+				required: false
+			}]
+		}],
+		underline: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "underline",
+				required: false
+			}]
+		}],
+		bold: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "bold",
+				required: false
+			}]
+		}],
+		size: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "size",
+				required: false
+			}]
+		}],
+		icon: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "icon",
+				required: false
+			}]
+		}],
+		action: [{
+			type: i0.Output,
+			args: ["action"]
+		}]
+	}
+});
+var TitleComponent = class TitleComponent {
+	constructor() {
+		this.level = input(1, ...ngDevMode ? [{ debugName: "level" }] : /* istanbul ignore next */ []);
+		this.isTheme = input(false, ...ngDevMode ? [{ debugName: "isTheme" }] : /* istanbul ignore next */ []);
+		this.isBold = input(false, ...ngDevMode ? [{ debugName: "isBold" }] : /* istanbul ignore next */ []);
+		this.icon = input(...ngDevMode ? [void 0, { debugName: "icon" }] : /* istanbul ignore next */ []);
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: TitleComponent,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Component
+		});
+	}
+	static {
+		this.ɵcmp = i0.ɵɵngDeclareComponent({
+			minVersion: "17.0.0",
+			version: "22.2.6",
+			type: TitleComponent,
+			isStandalone: true,
+			selector: "ta-title",
+			inputs: {
+				level: {
+					classPropertyName: "level",
+					publicName: "level",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				isTheme: {
+					classPropertyName: "isTheme",
+					publicName: "isTheme",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				isBold: {
+					classPropertyName: "isBold",
+					publicName: "isBold",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				icon: {
+					classPropertyName: "icon",
+					publicName: "icon",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				}
+			},
+			ngImport: i0,
+			template: "@switch (this.level()) {\n  @case (1) {\n    <h1 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h1>\n  }\n  @case (2) {\n    <h2 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h2>\n  }\n  @case (3) {\n    <h3 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h3>\n  }\n  @case (4) {\n    <h4 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h4>\n  }\n  @case (5) {\n    <h5 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h5>\n  }\n  @case (6) {\n    <h6 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h6>\n  }\n}\n\n<!-- Rangée flex seulement avec une icône, pour qu'un titre composé se replie ligne à ligne. -->\n<ng-template #contentTemplate>\n  <div class=\"title-content\" [class.with-icon]=\"!!this.icon()\">\n    @if (this.icon(); as i) {\n      <ta-font-icon [name]=\"i\" size=\"md\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</ng-template>\n",
+			styles: ["h1,h2,h3,h4,h5,h6{font-family:var(--ta-font-display-family);letter-spacing:var(--ta-font-display-tracking)}h1{font-size:var(--ta-font-h1-default-size);font-weight:var(--ta-font-h1-default-weight);margin:0}h2{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-default-weight);margin:0}h2.bold{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-bold-weight)}h3{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-default-weight);margin:0}h3.bold{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-bold-weight)}h4{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-default-weight);margin:0}h4.bold{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-bold-weight)}.title-content{display:block}.title-content.with-icon{display:flex;align-items:center;gap:var(--ta-space-sm)}.theme-title{color:var(--ta-surface-brand-primary)}\n"],
+			dependencies: [
+				{
+					kind: "directive",
+					type: NgClass,
+					selector: "[ngClass]",
+					inputs: ["class", "ngClass"]
+				},
+				{
+					kind: "directive",
+					type: NgTemplateOutlet,
+					selector: "[ngTemplateOutlet]",
+					inputs: [
+						"ngTemplateOutletContext",
+						"ngTemplateOutlet",
+						"ngTemplateOutletInjector"
+					]
+				},
+				{
+					kind: "component",
+					type: FontIconComponent,
+					selector: "ta-font-icon",
+					inputs: ["name", "type"]
+				}
+			]
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: TitleComponent,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ta-title",
+			imports: [
+				NgClass,
+				NgTemplateOutlet,
+				FontIconComponent
+			],
+			template: "@switch (this.level()) {\n  @case (1) {\n    <h1 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h1>\n  }\n  @case (2) {\n    <h2 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h2>\n  }\n  @case (3) {\n    <h3 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h3>\n  }\n  @case (4) {\n    <h4 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h4>\n  }\n  @case (5) {\n    <h5 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h5>\n  }\n  @case (6) {\n    <h6 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h6>\n  }\n}\n\n<!-- Rangée flex seulement avec une icône, pour qu'un titre composé se replie ligne à ligne. -->\n<ng-template #contentTemplate>\n  <div class=\"title-content\" [class.with-icon]=\"!!this.icon()\">\n    @if (this.icon(); as i) {\n      <ta-font-icon [name]=\"i\" size=\"md\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</ng-template>\n",
+			styles: ["h1,h2,h3,h4,h5,h6{font-family:var(--ta-font-display-family);letter-spacing:var(--ta-font-display-tracking)}h1{font-size:var(--ta-font-h1-default-size);font-weight:var(--ta-font-h1-default-weight);margin:0}h2{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-default-weight);margin:0}h2.bold{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-bold-weight)}h3{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-default-weight);margin:0}h3.bold{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-bold-weight)}h4{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-default-weight);margin:0}h4.bold{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-bold-weight)}.title-content{display:block}.title-content.with-icon{display:flex;align-items:center;gap:var(--ta-space-sm)}.theme-title{color:var(--ta-surface-brand-primary)}\n"]
+		}]
+	}],
+	ctorParameters: () => [],
+	propDecorators: {
+		level: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "level",
+				required: false
+			}]
+		}],
+		isTheme: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "isTheme",
+				required: false
+			}]
+		}],
+		isBold: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "isBold",
+				required: false
+			}]
+		}],
+		icon: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "icon",
+				required: false
+			}]
+		}]
+	}
+});
+var ENotificationCode;
+(function(ENotificationCode) {
+	ENotificationCode[ENotificationCode["none"] = 0] = "none";
+	ENotificationCode[ENotificationCode["error"] = 1] = "error";
+	ENotificationCode[ENotificationCode["warning"] = 2] = "warning";
+	ENotificationCode[ENotificationCode["information"] = 3] = "information";
+	ENotificationCode[ENotificationCode["success"] = 4] = "success";
+})(ENotificationCode || (ENotificationCode = {}));
+const getTypeClass = (code) => {
+	if (code === ENotificationCode.error) return "danger";
+	else if (code === ENotificationCode.warning) return "warning";
+	else if (code === ENotificationCode.information) return "info";
+	else if (code === ENotificationCode.success) return "success";
+	else return "";
+};
+var ToastComponent = class ToastComponent {
+	constructor() {
+		this.code = input(ENotificationCode.information, ...ngDevMode ? [{ debugName: "code" }] : /* istanbul ignore next */ []);
+		this.getTypeClass = getTypeClass;
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: ToastComponent,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Component
+		});
+	}
+	static {
+		this.ɵcmp = i0.ɵɵngDeclareComponent({
+			minVersion: "17.1.0",
+			version: "22.2.6",
+			type: ToastComponent,
+			isStandalone: true,
+			selector: "ta-toast",
+			inputs: { code: {
+				classPropertyName: "code",
+				publicName: "code",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			} },
+			ngImport: i0,
+			template: "<div class=\"card\" [ngClass]=\"this.getTypeClass(this.code())\">\n  <ng-content></ng-content>\n</div>\n",
+			styles: [".card{box-shadow:var(--ta-components-feedback-shadow);border-radius:var(--ta-components-feedback-radius);overflow:hidden;padding:var(--ta-components-feedback-padding-vertical) var(--ta-components-feedback-padding-horizontal);background-color:var(--ta-components-feedback-background);color:var(--ta-components-feedback-color);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.card.success{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-success)}.card.danger{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-alert)}.card.warning{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-warning)}.card.info{background-color:var(--ta-components-feedback-invert-background);color:var(--ta-components-feedback-invert-color);border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-invert-accent-color)}\n"],
+			dependencies: [{
+				kind: "directive",
+				type: NgClass,
+				selector: "[ngClass]",
+				inputs: ["class", "ngClass"]
+			}]
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: ToastComponent,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ta-toast",
+			imports: [NgClass],
+			template: "<div class=\"card\" [ngClass]=\"this.getTypeClass(this.code())\">\n  <ng-content></ng-content>\n</div>\n",
+			styles: [".card{box-shadow:var(--ta-components-feedback-shadow);border-radius:var(--ta-components-feedback-radius);overflow:hidden;padding:var(--ta-components-feedback-padding-vertical) var(--ta-components-feedback-padding-horizontal);background-color:var(--ta-components-feedback-background);color:var(--ta-components-feedback-color);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.card.success{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-success)}.card.danger{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-alert)}.card.warning{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-warning)}.card.info{background-color:var(--ta-components-feedback-invert-background);color:var(--ta-components-feedback-invert-color);border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-invert-accent-color)}\n"]
+		}]
+	}],
+	propDecorators: { code: [{
+		type: i0.Input,
+		args: [{
+			isSignal: true,
+			alias: "code",
+			required: false
+		}]
+	}] }
+});
+var AnalyticsConsentBannerComponent = class AnalyticsConsentBannerComponent extends TaBaseComponent {
+	constructor() {
+		super();
+		this.message = input("ui.analytics.message", ...ngDevMode ? [{ debugName: "message" }] : /* istanbul ignore next */ []);
+		this.privacyUrl = input(null, ...ngDevMode ? [{ debugName: "privacyUrl" }] : /* istanbul ignore next */ []);
+		this.analytics = inject(TaAnalyticsService);
+		this._document = inject(DOCUMENT);
+		TaTranslationUI.getInstance();
+	}
+	choose(choice) {
+		this.analytics.setConsent(choice);
+	}
+	openPrivacy() {
+		const url = this.privacyUrl();
+		if (url) this._document.defaultView?.open(url, "_blank", "noopener,noreferrer");
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: AnalyticsConsentBannerComponent,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Component
+		});
+	}
+	static {
+		this.ɵcmp = i0.ɵɵngDeclareComponent({
+			minVersion: "17.0.0",
+			version: "22.2.6",
+			type: AnalyticsConsentBannerComponent,
+			isStandalone: true,
+			selector: "ta-analytics-consent-banner",
+			inputs: {
+				message: {
+					classPropertyName: "message",
+					publicName: "message",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				privacyUrl: {
+					classPropertyName: "privacyUrl",
+					publicName: "privacyUrl",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				}
+			},
+			usesInheritance: true,
+			ngImport: i0,
+			template: "@if (this.analytics.consentPending()) {\n  <div class=\"consent-layout\" role=\"dialog\" aria-live=\"polite\" [attr.aria-label]=\"'ui.analytics.title' | translate\">\n    <ta-toast>\n      <div class=\"consent-container invert\">\n        <div class=\"consent-text\">\n          <ta-title [level]=\"4\">{{ 'ui.analytics.title' | translate }}</ta-title>\n          <div class=\"consent-description\">{{ this.message() | translate }}</div>\n          @if (this.privacyUrl()) {\n            <ta-link size=\"sm\" (action)=\"this.openPrivacy()\">\n              {{ 'ui.analytics.learn-more' | translate }}\n            </ta-link>\n          }\n        </div>\n        <div class=\"consent-actions\">\n          <ta-button type=\"tertiary\" (action)=\"this.choose('denied')\">\n            {{ 'ui.analytics.decline' | translate }}\n          </ta-button>\n          <ta-button type=\"secondary\" (action)=\"this.choose('granted')\">\n            {{ 'ui.analytics.accept' | translate }}\n          </ta-button>\n        </div>\n      </div>\n    </ta-toast>\n  </div>\n}\n",
+			styles: [".consent-layout{position:fixed;z-index:5001;right:var(--ta-space-md);left:var(--ta-space-md);bottom:calc(var(--ta-space-md) + env(safe-area-inset-bottom))}@media screen and (min-width:768px){.consent-layout{left:auto;right:var(--ta-space-lg);bottom:calc(var(--ta-space-lg) + env(safe-area-inset-bottom));width:720px;max-width:calc(100% - 2 * var(--ta-space-lg))}}.consent-container{display:flex;flex-direction:column;gap:var(--ta-space-md)}@media screen and (min-width:768px){.consent-container{flex-direction:row;display:flex;align-items:center;gap:var(--ta-space-lg)}}.consent-text{flex-direction:column;display:flex;flex:1 1 auto;gap:var(--ta-space-xs);min-width:0}.consent-description{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight)}.consent-actions{display:flex;flex-direction:row;gap:var(--ta-space-sm);flex-shrink:0}.consent-actions ta-button{flex:1 1 0}@media screen and (min-width:768px){.consent-actions ta-button{flex:0 0 auto}}\n"],
+			dependencies: [
+				{
+					kind: "ngmodule",
+					type: TranslateModule
+				},
+				{
+					kind: "component",
+					type: ButtonComponent,
+					selector: "ta-button",
+					inputs: [
+						"state",
+						"type",
+						"size",
+						"icon",
+						"options",
+						"stopPropagationActivation"
+					],
+					outputs: ["action"]
+				},
+				{
+					kind: "component",
+					type: LinkComponent,
+					selector: "ta-link",
+					inputs: [
+						"state",
+						"underline",
+						"bold",
+						"size",
+						"icon"
+					],
+					outputs: ["action"]
+				},
+				{
+					kind: "component",
+					type: TitleComponent,
+					selector: "ta-title",
+					inputs: [
+						"level",
+						"isTheme",
+						"isBold",
+						"icon"
+					]
+				},
+				{
+					kind: "component",
+					type: ToastComponent,
+					selector: "ta-toast",
+					inputs: ["code"]
+				},
+				{
+					kind: "pipe",
+					type: i1$3.TranslatePipe,
+					name: "translate"
+				}
+			]
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: AnalyticsConsentBannerComponent,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ta-analytics-consent-banner",
+			imports: [
+				TranslateModule,
+				ButtonComponent,
+				LinkComponent,
+				TitleComponent,
+				ToastComponent
+			],
+			template: "@if (this.analytics.consentPending()) {\n  <div class=\"consent-layout\" role=\"dialog\" aria-live=\"polite\" [attr.aria-label]=\"'ui.analytics.title' | translate\">\n    <ta-toast>\n      <div class=\"consent-container invert\">\n        <div class=\"consent-text\">\n          <ta-title [level]=\"4\">{{ 'ui.analytics.title' | translate }}</ta-title>\n          <div class=\"consent-description\">{{ this.message() | translate }}</div>\n          @if (this.privacyUrl()) {\n            <ta-link size=\"sm\" (action)=\"this.openPrivacy()\">\n              {{ 'ui.analytics.learn-more' | translate }}\n            </ta-link>\n          }\n        </div>\n        <div class=\"consent-actions\">\n          <ta-button type=\"tertiary\" (action)=\"this.choose('denied')\">\n            {{ 'ui.analytics.decline' | translate }}\n          </ta-button>\n          <ta-button type=\"secondary\" (action)=\"this.choose('granted')\">\n            {{ 'ui.analytics.accept' | translate }}\n          </ta-button>\n        </div>\n      </div>\n    </ta-toast>\n  </div>\n}\n",
+			styles: [".consent-layout{position:fixed;z-index:5001;right:var(--ta-space-md);left:var(--ta-space-md);bottom:calc(var(--ta-space-md) + env(safe-area-inset-bottom))}@media screen and (min-width:768px){.consent-layout{left:auto;right:var(--ta-space-lg);bottom:calc(var(--ta-space-lg) + env(safe-area-inset-bottom));width:720px;max-width:calc(100% - 2 * var(--ta-space-lg))}}.consent-container{display:flex;flex-direction:column;gap:var(--ta-space-md)}@media screen and (min-width:768px){.consent-container{flex-direction:row;display:flex;align-items:center;gap:var(--ta-space-lg)}}.consent-text{flex-direction:column;display:flex;flex:1 1 auto;gap:var(--ta-space-xs);min-width:0}.consent-description{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight)}.consent-actions{display:flex;flex-direction:row;gap:var(--ta-space-sm);flex-shrink:0}.consent-actions ta-button{flex:1 1 0}@media screen and (min-width:768px){.consent-actions ta-button{flex:0 0 auto}}\n"]
+		}]
+	}],
+	ctorParameters: () => [],
+	propDecorators: {
+		message: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "message",
+				required: false
+			}]
+		}],
+		privacyUrl: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "privacyUrl",
+				required: false
+			}]
+		}]
+	}
+});
+var ToggleCardComponent = class ToggleCardComponent {
+	constructor() {
+		this.title = input("", ...ngDevMode ? [{ debugName: "title" }] : /* istanbul ignore next */ []);
+		this.description = input(void 0, ...ngDevMode ? [{ debugName: "description" }] : /* istanbul ignore next */ []);
+		this.icon = input(void 0, ...ngDevMode ? [{ debugName: "icon" }] : /* istanbul ignore next */ []);
+		this.isActive = input(false, ...ngDevMode ? [{ debugName: "isActive" }] : /* istanbul ignore next */ []);
+		this.disabled = input(false, ...ngDevMode ? [{ debugName: "disabled" }] : /* istanbul ignore next */ []);
+		this.toggle = output();
+	}
+	onToggle() {
+		if (!this.disabled()) this.toggle.emit(!this.isActive());
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: ToggleCardComponent,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Component
+		});
+	}
+	static {
+		this.ɵcmp = i0.ɵɵngDeclareComponent({
+			minVersion: "17.0.0",
+			version: "22.2.6",
+			type: ToggleCardComponent,
+			isStandalone: true,
+			selector: "ta-toggle-card",
+			inputs: {
+				title: {
+					classPropertyName: "title",
+					publicName: "title",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				description: {
+					classPropertyName: "description",
+					publicName: "description",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				icon: {
+					classPropertyName: "icon",
+					publicName: "icon",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				isActive: {
+					classPropertyName: "isActive",
+					publicName: "isActive",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				},
+				disabled: {
+					classPropertyName: "disabled",
+					publicName: "disabled",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
+				}
+			},
+			outputs: { toggle: "toggle" },
+			ngImport: i0,
+			template: "<div\n  class=\"toggle-card\"\n  [ngClass]=\"{\n    'toggle-card--active': isActive(),\n    'toggle-card--disabled': disabled()\n  }\"\n  (click)=\"this.onToggle()\"\n>\n  <div class=\"toggle-card__content\">\n    @if (icon()) {\n    <div class=\"toggle-card__icon\">\n      <i [class]=\"'icon-' + icon()\"></i>\n    </div>\n    }\n    <div class=\"toggle-card__text\">\n      <div class=\"toggle-card__title\">{{ this.title() }}</div>\n      @if (description()) {\n      <div class=\"toggle-card__description\">{{ this.description() }}</div>\n      }\n    </div>\n  </div>\n  <div class=\"toggle-card__indicator\">\n    <div\n      class=\"toggle-card__check\"\n      [ngClass]=\"{ 'toggle-card__check--active': isActive() }\"\n    >\n      @if (isActive()) {\n      <span>✓</span>\n      }\n    </div>\n  </div>\n</div>\n",
+			styles: [".toggle-card{display:flex;align-items:center;justify-content:space-between;padding:var(--ta-components-toggle-card-padding);cursor:pointer;transition:all var(--ta-transition-base);border:1.5px solid var(--ta-border-tertiary);border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:var(--ta-shadow-black-sm)}.toggle-card:hover:not(.toggle-card--disabled){border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-black-md);transform:translateY(-1px)}.toggle-card--active{border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-brand-sm)}.toggle-card--active:hover{border-color:var(--ta-border-hover-primary);background-color:var(--ta-surface-tertiary);box-shadow:var(--ta-shadow-brand-md)}.toggle-card--disabled{background-color:var(--ta-surface-tertiary);border-color:var(--ta-border-tertiary);cursor:not-allowed;opacity:.6}.toggle-card--disabled .toggle-card__title,.toggle-card--disabled .toggle-card__description{color:var(--ta-text-secondary)}.toggle-card__content{display:flex;align-items:center;flex:1}.toggle-card__icon{margin-right:var(--ta-space-md);color:var(--ta-icon-secondary);transition:color var(--ta-transition-fast)}.toggle-card--active .toggle-card__icon{color:var(--ta-icon-brand-primary)}.toggle-card__text{flex:1}.toggle-card__title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight);color:var(--ta-text-primary);margin:0 0 var(--ta-space-xs) 0}.toggle-card__description{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);margin:0}.toggle-card__indicator{margin-left:var(--ta-space-md)}.toggle-card__check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ta-border-tertiary);background-color:var(--ta-surface-primary);display:flex;align-items:center;justify-content:center;transition:all var(--ta-transition-base)}.toggle-card__check--active{background-color:var(--ta-surface-brand-primary);border-color:var(--ta-border-brand-primary);color:var(--ta-text-invert-primary)}\n"],
+			dependencies: [{
+				kind: "directive",
+				type: NgClass,
+				selector: "[ngClass]",
+				inputs: ["class", "ngClass"]
+			}]
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: ToggleCardComponent,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ta-toggle-card",
+			imports: [NgClass],
+			template: "<div\n  class=\"toggle-card\"\n  [ngClass]=\"{\n    'toggle-card--active': isActive(),\n    'toggle-card--disabled': disabled()\n  }\"\n  (click)=\"this.onToggle()\"\n>\n  <div class=\"toggle-card__content\">\n    @if (icon()) {\n    <div class=\"toggle-card__icon\">\n      <i [class]=\"'icon-' + icon()\"></i>\n    </div>\n    }\n    <div class=\"toggle-card__text\">\n      <div class=\"toggle-card__title\">{{ this.title() }}</div>\n      @if (description()) {\n      <div class=\"toggle-card__description\">{{ this.description() }}</div>\n      }\n    </div>\n  </div>\n  <div class=\"toggle-card__indicator\">\n    <div\n      class=\"toggle-card__check\"\n      [ngClass]=\"{ 'toggle-card__check--active': isActive() }\"\n    >\n      @if (isActive()) {\n      <span>✓</span>\n      }\n    </div>\n  </div>\n</div>\n",
+			styles: [".toggle-card{display:flex;align-items:center;justify-content:space-between;padding:var(--ta-components-toggle-card-padding);cursor:pointer;transition:all var(--ta-transition-base);border:1.5px solid var(--ta-border-tertiary);border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:var(--ta-shadow-black-sm)}.toggle-card:hover:not(.toggle-card--disabled){border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-black-md);transform:translateY(-1px)}.toggle-card--active{border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-brand-sm)}.toggle-card--active:hover{border-color:var(--ta-border-hover-primary);background-color:var(--ta-surface-tertiary);box-shadow:var(--ta-shadow-brand-md)}.toggle-card--disabled{background-color:var(--ta-surface-tertiary);border-color:var(--ta-border-tertiary);cursor:not-allowed;opacity:.6}.toggle-card--disabled .toggle-card__title,.toggle-card--disabled .toggle-card__description{color:var(--ta-text-secondary)}.toggle-card__content{display:flex;align-items:center;flex:1}.toggle-card__icon{margin-right:var(--ta-space-md);color:var(--ta-icon-secondary);transition:color var(--ta-transition-fast)}.toggle-card--active .toggle-card__icon{color:var(--ta-icon-brand-primary)}.toggle-card__text{flex:1}.toggle-card__title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight);color:var(--ta-text-primary);margin:0 0 var(--ta-space-xs) 0}.toggle-card__description{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);margin:0}.toggle-card__indicator{margin-left:var(--ta-space-md)}.toggle-card__check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ta-border-tertiary);background-color:var(--ta-surface-primary);display:flex;align-items:center;justify-content:center;transition:all var(--ta-transition-base)}.toggle-card__check--active{background-color:var(--ta-surface-brand-primary);border-color:var(--ta-border-brand-primary);color:var(--ta-text-invert-primary)}\n"]
+		}]
+	}],
+	propDecorators: {
+		title: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "title",
+				required: false
+			}]
+		}],
+		description: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "description",
+				required: false
+			}]
+		}],
+		icon: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "icon",
+				required: false
+			}]
+		}],
+		isActive: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "isActive",
+				required: false
+			}]
+		}],
+		disabled: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "disabled",
+				required: false
+			}]
+		}],
+		toggle: [{
+			type: i0.Output,
+			args: ["toggle"]
+		}]
+	}
+});
+var AnalyticsConsentSettingComponent = class AnalyticsConsentSettingComponent extends TaBaseComponent {
+	constructor() {
+		super();
+		this.privacyUrl = input(null, ...ngDevMode ? [{ debugName: "privacyUrl" }] : /* istanbul ignore next */ []);
+		this.analytics = inject(TaAnalyticsService);
+		this.granted = computed(() => this.analytics.consent() === "granted", ...ngDevMode ? [{ debugName: "granted" }] : /* istanbul ignore next */ []);
+		this._document = inject(DOCUMENT);
+		TaTranslationUI.getInstance();
+	}
+	onToggle(value) {
+		this.analytics.setConsent(value ? "granted" : "denied");
+	}
+	openPrivacy() {
+		const url = this.privacyUrl();
+		if (url) this._document.defaultView?.open(url, "_blank", "noopener,noreferrer");
+	}
+	static {
+		this.ɵfac = i0.ɵɵngDeclareFactory({
+			minVersion: "12.0.0",
+			version: "22.2.6",
+			ngImport: i0,
+			type: AnalyticsConsentSettingComponent,
+			deps: [],
+			target: i0.ɵɵFactoryTarget.Component
+		});
+	}
+	static {
+		this.ɵcmp = i0.ɵɵngDeclareComponent({
+			minVersion: "17.0.0",
+			version: "22.2.6",
+			type: AnalyticsConsentSettingComponent,
+			isStandalone: true,
+			selector: "ta-analytics-consent-setting",
+			inputs: { privacyUrl: {
+				classPropertyName: "privacyUrl",
+				publicName: "privacyUrl",
+				isSignal: true,
+				isRequired: false,
+				transformFunction: null
+			} },
+			usesInheritance: true,
+			ngImport: i0,
+			template: "@if (this.analytics.available()) {\n  <div class=\"flex-column g-space-sm\">\n    <ta-toggle-card\n      [title]=\"'ui.analytics.setting-label' | translate\"\n      [description]=\"'ui.analytics.setting-help' | translate\"\n      [isActive]=\"this.granted()\"\n      (toggle)=\"this.onToggle($event)\"\n    ></ta-toggle-card>\n    @if (this.privacyUrl()) {\n      <ta-link size=\"sm\" (action)=\"this.openPrivacy()\">\n        {{ 'ui.analytics.learn-more' | translate }}\n      </ta-link>\n    }\n  </div>\n}\n",
+			dependencies: [
+				{
+					kind: "ngmodule",
+					type: TranslateModule
+				},
+				{
+					kind: "component",
+					type: LinkComponent,
+					selector: "ta-link",
+					inputs: [
+						"state",
+						"underline",
+						"bold",
+						"size",
+						"icon"
+					],
+					outputs: ["action"]
+				},
+				{
+					kind: "component",
+					type: ToggleCardComponent,
+					selector: "ta-toggle-card",
+					inputs: [
+						"title",
+						"description",
+						"icon",
+						"isActive",
+						"disabled"
+					],
+					outputs: ["toggle"]
+				},
+				{
+					kind: "pipe",
+					type: i1$3.TranslatePipe,
+					name: "translate"
+				}
+			]
+		});
+	}
+};
+i0.ɵɵngDeclareClassMetadata({
+	minVersion: "12.0.0",
+	version: "22.2.6",
+	ngImport: i0,
+	type: AnalyticsConsentSettingComponent,
+	decorators: [{
+		type: Component,
+		args: [{
+			selector: "ta-analytics-consent-setting",
+			imports: [
+				TranslateModule,
+				LinkComponent,
+				ToggleCardComponent
+			],
+			template: "@if (this.analytics.available()) {\n  <div class=\"flex-column g-space-sm\">\n    <ta-toggle-card\n      [title]=\"'ui.analytics.setting-label' | translate\"\n      [description]=\"'ui.analytics.setting-help' | translate\"\n      [isActive]=\"this.granted()\"\n      (toggle)=\"this.onToggle($event)\"\n    ></ta-toggle-card>\n    @if (this.privacyUrl()) {\n      <ta-link size=\"sm\" (action)=\"this.openPrivacy()\">\n        {{ 'ui.analytics.learn-more' | translate }}\n      </ta-link>\n    }\n  </div>\n}\n"
+		}]
+	}],
+	ctorParameters: () => [],
+	propDecorators: { privacyUrl: [{
+		type: i0.Input,
+		args: [{
+			isSignal: true,
+			alias: "privacyUrl",
+			required: false
+		}]
+	}] }
 });
 var BadgeComponent = class BadgeComponent {
 	constructor() {
@@ -624,196 +1584,6 @@ i0.ɵɵngDeclareClassMetadata({
 			required: true
 		}]
 	}] }
-});
-var ButtonComponent = class ButtonComponent {
-	constructor() {
-		this.state = input("classic", ...ngDevMode ? [{ debugName: "state" }] : /* istanbul ignore next */ []);
-		this.type = input("primary", ...ngDevMode ? [{ debugName: "type" }] : /* istanbul ignore next */ []);
-		this.size = input("medium", ...ngDevMode ? [{ debugName: "size" }] : /* istanbul ignore next */ []);
-		this.icon = input(null, ...ngDevMode ? [{ debugName: "icon" }] : /* istanbul ignore next */ []);
-		this.options = input(null, ...ngDevMode ? [{ debugName: "options" }] : /* istanbul ignore next */ []);
-		this.stopPropagationActivation = input(true, ...ngDevMode ? [{ debugName: "stopPropagationActivation" }] : /* istanbul ignore next */ []);
-		this.action = output();
-	}
-	handleClick() {
-		if (this.state() === "classic") this.action.emit();
-	}
-	getClass() {
-		const css = {};
-		css[this.state()] = true;
-		css[this.size()] = true;
-		css[this.type()] = true;
-		if (this.options()?.circular === true) css["circular"] = true;
-		if (this.options()?.circular === "big") css["circular big"] = true;
-		if (this.options()?.circular === "small") css["circular small"] = true;
-		if (this.options()?.square === true) css["square"] = true;
-		if (this.options()?.square === "big") css["square big"] = true;
-		if (this.options()?.square === "small") css["square small"] = true;
-		if (this.options()?.class) css[this.options().class] = true;
-		if (this.options()?.border === false) css["no-border"] = true;
-		return css;
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.2.6",
-			ngImport: i0,
-			type: ButtonComponent,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Component
-		});
-	}
-	static {
-		this.ɵcmp = i0.ɵɵngDeclareComponent({
-			minVersion: "17.0.0",
-			version: "22.2.6",
-			type: ButtonComponent,
-			isStandalone: true,
-			selector: "ta-button",
-			inputs: {
-				state: {
-					classPropertyName: "state",
-					publicName: "state",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				type: {
-					classPropertyName: "type",
-					publicName: "type",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				size: {
-					classPropertyName: "size",
-					publicName: "size",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				icon: {
-					classPropertyName: "icon",
-					publicName: "icon",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				options: {
-					classPropertyName: "options",
-					publicName: "options",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				stopPropagationActivation: {
-					classPropertyName: "stopPropagationActivation",
-					publicName: "stopPropagationActivation",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				}
-			},
-			outputs: { action: "action" },
-			ngImport: i0,
-			template: "<button\n  appStopPropagation\n  [stopPropagationActivation]=\"this.stopPropagationActivation()\"\n  type=\"button\"\n  class=\"button pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n>\n  <div class=\"flex-row g-space-sm align-center\">\n    @if (this.icon()) {\n    <ta-font-icon [name]=\"this.icon()!\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</button>\n",
-			styles: [".button{width:100%;border:var(--ta-components-button-border-width) solid transparent;border-radius:var(--ta-components-button-radius);padding:var(--ta-components-button-padding-vertical) var(--ta-components-button-padding-horizontal);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-components-button-font-weight);letter-spacing:var(--ta-components-button-letter-spacing);align-items:center;display:flex;justify-content:center;margin:auto;gap:var(--ta-components-button-gap);cursor:pointer;transition:all var(--ta-transition-base)}.button:focus-visible{outline:none}.button ta-font-icon{height:1lh;align-items:center}.button.small{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);padding:var(--ta-components-button-small-padding-vertical) var(--ta-components-button-small-padding-horizontal)}.button.large{font-size:var(--ta-components-button-large-font-size);padding:var(--ta-components-button-large-padding-vertical) var(--ta-components-button-large-padding-horizontal)}.button.no-border{border-color:transparent}.button.disabled,.button.inactive{cursor:not-allowed}.button.primary{color:var(--ta-components-button-primary-color);background-color:var(--ta-components-button-primary-background);border-color:var(--ta-components-button-primary-border)}.button.primary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-primary-hover-color);background-color:var(--ta-components-button-primary-hover-background);border-color:var(--ta-components-button-primary-hover-border)}.button.primary:focus-visible{box-shadow:var(--ta-components-button-primary-focus-shadow)}.button.primary.disabled{color:var(--ta-components-button-primary-disabled-color);background-color:var(--ta-components-button-primary-disabled-background);border-color:var(--ta-components-button-primary-disabled-border);box-shadow:none}.button.primary ta-font-icon{color:var(--ta-components-button-primary-icon-color)}.button.secondary{color:var(--ta-components-button-secondary-color);background-color:var(--ta-components-button-secondary-background);border-color:var(--ta-components-button-secondary-border)}.button.secondary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-secondary-hover-color);background-color:var(--ta-components-button-secondary-hover-background);border-color:var(--ta-components-button-secondary-hover-border)}.button.secondary:focus-visible{box-shadow:var(--ta-components-button-secondary-focus-shadow)}.button.secondary.disabled{color:var(--ta-components-button-secondary-disabled-color);background-color:var(--ta-components-button-secondary-disabled-background);border-color:var(--ta-components-button-secondary-disabled-border);box-shadow:none}.button.secondary:hover:not(.disabled):not(.inactive){box-shadow:var(--ta-shadow-brand-md)}.button.secondary ta-font-icon{color:var(--ta-components-button-secondary-icon-color)}.button.tertiary{color:var(--ta-components-button-tertiary-color);background-color:var(--ta-components-button-tertiary-background);border-color:var(--ta-components-button-tertiary-border)}.button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-tertiary-hover-color);background-color:var(--ta-components-button-tertiary-hover-background);border-color:var(--ta-components-button-tertiary-hover-border)}.button.tertiary:focus-visible{box-shadow:var(--ta-components-button-tertiary-focus-shadow)}.button.tertiary.disabled{color:var(--ta-components-button-tertiary-disabled-color);background-color:var(--ta-components-button-tertiary-disabled-background);border-color:var(--ta-components-button-tertiary-disabled-border);box-shadow:none}.button.tertiary.inactive{color:var(--ta-components-button-tertiary-inactive-color);background-color:var(--ta-components-button-tertiary-inactive-background)}.button.invert{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}.button.invert:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}.button.invert:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}.button.invert.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}.button.invert ta-font-icon{color:var(--ta-components-button-invert-icon-color)}.button.danger{color:var(--ta-components-button-danger-color);background-color:var(--ta-components-button-danger-background);border-color:var(--ta-components-button-danger-border)}.button.danger:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-danger-hover-color);background-color:var(--ta-components-button-danger-hover-background);border-color:var(--ta-components-button-danger-hover-border)}.button.danger:focus-visible{box-shadow:var(--ta-components-button-danger-focus-shadow)}.button.danger.disabled{color:var(--ta-components-button-danger-disabled-color);background-color:var(--ta-components-button-danger-disabled-background);border-color:var(--ta-components-button-danger-disabled-border);box-shadow:none}.button.danger ta-font-icon{color:inherit}.button.danger.inactive{color:var(--ta-components-button-danger-inactive-color);background-color:var(--ta-components-button-danger-inactive-background)}.circular{height:var(--ta-components-button-circular-height);width:var(--ta-components-button-circular-width);border-radius:var(--ta-components-button-circular-radius);padding:var(--ta-components-button-circular-padding)}.circular.big{height:var(--ta-components-button-circular-big-height);width:var(--ta-components-button-circular-big-width)}.circular.small{height:var(--ta-components-button-circular-small-height);width:var(--ta-components-button-circular-small-width)}.square{height:var(--ta-components-button-square-height);width:var(--ta-components-button-square-width);border-radius:var(--ta-components-button-square-radius);padding:var(--ta-components-button-square-padding);flex:none}.square.big{height:var(--ta-components-button-square-big-height);width:var(--ta-components-button-square-big-width)}.square.small{height:var(--ta-components-button-square-small-height);width:var(--ta-components-button-square-small-width);padding:var(--ta-components-button-square-padding)}:host-context(.invert) .button.tertiary{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}:host-context(.invert) .button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}:host-context(.invert) .button.tertiary:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}:host-context(.invert) .button.tertiary.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}\n"],
-			dependencies: [
-				{
-					kind: "directive",
-					type: NgClass,
-					selector: "[ngClass]",
-					inputs: ["class", "ngClass"]
-				},
-				{
-					kind: "component",
-					type: FontIconComponent,
-					selector: "ta-font-icon",
-					inputs: ["name", "type"]
-				},
-				{
-					kind: "directive",
-					type: StopPropagationDirective,
-					selector: "[appStopPropagation]",
-					inputs: ["stopPropagationActivation"]
-				}
-			]
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.2.6",
-	ngImport: i0,
-	type: ButtonComponent,
-	decorators: [{
-		type: Component,
-		args: [{
-			selector: "ta-button",
-			imports: [
-				NgClass,
-				FontIconComponent,
-				StopPropagationDirective
-			],
-			template: "<button\n  appStopPropagation\n  [stopPropagationActivation]=\"this.stopPropagationActivation()\"\n  type=\"button\"\n  class=\"button pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n>\n  <div class=\"flex-row g-space-sm align-center\">\n    @if (this.icon()) {\n    <ta-font-icon [name]=\"this.icon()!\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</button>\n",
-			styles: [".button{width:100%;border:var(--ta-components-button-border-width) solid transparent;border-radius:var(--ta-components-button-radius);padding:var(--ta-components-button-padding-vertical) var(--ta-components-button-padding-horizontal);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-components-button-font-weight);letter-spacing:var(--ta-components-button-letter-spacing);align-items:center;display:flex;justify-content:center;margin:auto;gap:var(--ta-components-button-gap);cursor:pointer;transition:all var(--ta-transition-base)}.button:focus-visible{outline:none}.button ta-font-icon{height:1lh;align-items:center}.button.small{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);padding:var(--ta-components-button-small-padding-vertical) var(--ta-components-button-small-padding-horizontal)}.button.large{font-size:var(--ta-components-button-large-font-size);padding:var(--ta-components-button-large-padding-vertical) var(--ta-components-button-large-padding-horizontal)}.button.no-border{border-color:transparent}.button.disabled,.button.inactive{cursor:not-allowed}.button.primary{color:var(--ta-components-button-primary-color);background-color:var(--ta-components-button-primary-background);border-color:var(--ta-components-button-primary-border)}.button.primary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-primary-hover-color);background-color:var(--ta-components-button-primary-hover-background);border-color:var(--ta-components-button-primary-hover-border)}.button.primary:focus-visible{box-shadow:var(--ta-components-button-primary-focus-shadow)}.button.primary.disabled{color:var(--ta-components-button-primary-disabled-color);background-color:var(--ta-components-button-primary-disabled-background);border-color:var(--ta-components-button-primary-disabled-border);box-shadow:none}.button.primary ta-font-icon{color:var(--ta-components-button-primary-icon-color)}.button.secondary{color:var(--ta-components-button-secondary-color);background-color:var(--ta-components-button-secondary-background);border-color:var(--ta-components-button-secondary-border)}.button.secondary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-secondary-hover-color);background-color:var(--ta-components-button-secondary-hover-background);border-color:var(--ta-components-button-secondary-hover-border)}.button.secondary:focus-visible{box-shadow:var(--ta-components-button-secondary-focus-shadow)}.button.secondary.disabled{color:var(--ta-components-button-secondary-disabled-color);background-color:var(--ta-components-button-secondary-disabled-background);border-color:var(--ta-components-button-secondary-disabled-border);box-shadow:none}.button.secondary:hover:not(.disabled):not(.inactive){box-shadow:var(--ta-shadow-brand-md)}.button.secondary ta-font-icon{color:var(--ta-components-button-secondary-icon-color)}.button.tertiary{color:var(--ta-components-button-tertiary-color);background-color:var(--ta-components-button-tertiary-background);border-color:var(--ta-components-button-tertiary-border)}.button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-tertiary-hover-color);background-color:var(--ta-components-button-tertiary-hover-background);border-color:var(--ta-components-button-tertiary-hover-border)}.button.tertiary:focus-visible{box-shadow:var(--ta-components-button-tertiary-focus-shadow)}.button.tertiary.disabled{color:var(--ta-components-button-tertiary-disabled-color);background-color:var(--ta-components-button-tertiary-disabled-background);border-color:var(--ta-components-button-tertiary-disabled-border);box-shadow:none}.button.tertiary.inactive{color:var(--ta-components-button-tertiary-inactive-color);background-color:var(--ta-components-button-tertiary-inactive-background)}.button.invert{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}.button.invert:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}.button.invert:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}.button.invert.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}.button.invert ta-font-icon{color:var(--ta-components-button-invert-icon-color)}.button.danger{color:var(--ta-components-button-danger-color);background-color:var(--ta-components-button-danger-background);border-color:var(--ta-components-button-danger-border)}.button.danger:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-danger-hover-color);background-color:var(--ta-components-button-danger-hover-background);border-color:var(--ta-components-button-danger-hover-border)}.button.danger:focus-visible{box-shadow:var(--ta-components-button-danger-focus-shadow)}.button.danger.disabled{color:var(--ta-components-button-danger-disabled-color);background-color:var(--ta-components-button-danger-disabled-background);border-color:var(--ta-components-button-danger-disabled-border);box-shadow:none}.button.danger ta-font-icon{color:inherit}.button.danger.inactive{color:var(--ta-components-button-danger-inactive-color);background-color:var(--ta-components-button-danger-inactive-background)}.circular{height:var(--ta-components-button-circular-height);width:var(--ta-components-button-circular-width);border-radius:var(--ta-components-button-circular-radius);padding:var(--ta-components-button-circular-padding)}.circular.big{height:var(--ta-components-button-circular-big-height);width:var(--ta-components-button-circular-big-width)}.circular.small{height:var(--ta-components-button-circular-small-height);width:var(--ta-components-button-circular-small-width)}.square{height:var(--ta-components-button-square-height);width:var(--ta-components-button-square-width);border-radius:var(--ta-components-button-square-radius);padding:var(--ta-components-button-square-padding);flex:none}.square.big{height:var(--ta-components-button-square-big-height);width:var(--ta-components-button-square-big-width)}.square.small{height:var(--ta-components-button-square-small-height);width:var(--ta-components-button-square-small-width);padding:var(--ta-components-button-square-padding)}:host-context(.invert) .button.tertiary{color:var(--ta-components-button-invert-color);background-color:var(--ta-components-button-invert-background);border-color:var(--ta-components-button-invert-border)}:host-context(.invert) .button.tertiary:hover:not(.disabled):not(.inactive){color:var(--ta-components-button-invert-hover-color);background-color:var(--ta-components-button-invert-hover-background);border-color:var(--ta-components-button-invert-hover-border)}:host-context(.invert) .button.tertiary:focus-visible{box-shadow:var(--ta-components-button-invert-focus-shadow)}:host-context(.invert) .button.tertiary.disabled{color:var(--ta-components-button-invert-disabled-color);background-color:var(--ta-components-button-invert-disabled-background);border-color:var(--ta-components-button-invert-disabled-border);box-shadow:none}\n"]
-		}]
-	}],
-	ctorParameters: () => [],
-	propDecorators: {
-		state: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "state",
-				required: false
-			}]
-		}],
-		type: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "type",
-				required: false
-			}]
-		}],
-		size: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "size",
-				required: false
-			}]
-		}],
-		icon: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "icon",
-				required: false
-			}]
-		}],
-		options: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "options",
-				required: false
-			}]
-		}],
-		stopPropagationActivation: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "stopPropagationActivation",
-				required: false
-			}]
-		}],
-		action: [{
-			type: i0.Output,
-			args: ["action"]
-		}]
-	}
 });
 var CopyLinkButtonComponent = class CopyLinkButtonComponent {
 	constructor() {
@@ -3444,158 +4214,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-var LinkComponent = class LinkComponent {
-	constructor() {
-		this.state = input("classic", ...ngDevMode ? [{ debugName: "state" }] : /* istanbul ignore next */ []);
-		this.underline = input(true, ...ngDevMode ? [{ debugName: "underline" }] : /* istanbul ignore next */ []);
-		this.bold = input(false, ...ngDevMode ? [{ debugName: "bold" }] : /* istanbul ignore next */ []);
-		this.size = input("md", ...ngDevMode ? [{ debugName: "size" }] : /* istanbul ignore next */ []);
-		this.icon = input(null, ...ngDevMode ? [{ debugName: "icon" }] : /* istanbul ignore next */ []);
-		this.action = output();
-	}
-	handleClick() {
-		if (this.state() === "classic") this.action.emit();
-	}
-	getClass() {
-		const css = {};
-		css[this.state()] = true;
-		css[this.size()] = true;
-		return css;
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.2.6",
-			ngImport: i0,
-			type: LinkComponent,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Component
-		});
-	}
-	static {
-		this.ɵcmp = i0.ɵɵngDeclareComponent({
-			minVersion: "17.0.0",
-			version: "22.2.6",
-			type: LinkComponent,
-			isStandalone: true,
-			selector: "ta-link",
-			inputs: {
-				state: {
-					classPropertyName: "state",
-					publicName: "state",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				underline: {
-					classPropertyName: "underline",
-					publicName: "underline",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				bold: {
-					classPropertyName: "bold",
-					publicName: "bold",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				size: {
-					classPropertyName: "size",
-					publicName: "size",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				icon: {
-					classPropertyName: "icon",
-					publicName: "icon",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				}
-			},
-			outputs: { action: "action" },
-			ngImport: i0,
-			template: "<a\n  class=\"link pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n  [class.align-center]=\"this.icon()\"\n  [class.bold]=\"this.bold()\"\n>\n  <div class=\"flex-row g-space-sm\">\n    @if (this.icon(); as iconValue) {\n    <ta-font-icon [name]=\"iconValue\"></ta-font-icon>\n    }\n    <div class=\"content\" [class.underline]=\"this.underline()\">\n      <ng-content></ng-content>\n    </div>\n  </div>\n</a>\n",
-			styles: [".link{justify-content:center;color:var(--ta-text-primary)}.link:hover{color:var(--ta-text-brand-primary)}.link.disabled,.link.inactive{cursor:not-allowed;color:var(--ta-neutral-400)}.link .content.underline{text-decoration:underline}.xs{font-size:var(--ta-font-body-xs-default-size);font-weight:var(--ta-font-body-xs-default-weight)}.sm{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight)}.md{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.bold{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight)}:host-context(.invert) .link{color:var(--ta-text-invert-primary)}:host-context(.invert) .link:hover{color:var(--ta-surface-brand-secondary)}\n"],
-			dependencies: [{
-				kind: "directive",
-				type: NgClass,
-				selector: "[ngClass]",
-				inputs: ["class", "ngClass"]
-			}, {
-				kind: "component",
-				type: FontIconComponent,
-				selector: "ta-font-icon",
-				inputs: ["name", "type"]
-			}]
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.2.6",
-	ngImport: i0,
-	type: LinkComponent,
-	decorators: [{
-		type: Component,
-		args: [{
-			selector: "ta-link",
-			imports: [NgClass, FontIconComponent],
-			template: "<a\n  class=\"link pointer\"\n  [ngClass]=\"this.getClass()\"\n  (click)=\"this.handleClick()\"\n  [class.align-center]=\"this.icon()\"\n  [class.bold]=\"this.bold()\"\n>\n  <div class=\"flex-row g-space-sm\">\n    @if (this.icon(); as iconValue) {\n    <ta-font-icon [name]=\"iconValue\"></ta-font-icon>\n    }\n    <div class=\"content\" [class.underline]=\"this.underline()\">\n      <ng-content></ng-content>\n    </div>\n  </div>\n</a>\n",
-			styles: [".link{justify-content:center;color:var(--ta-text-primary)}.link:hover{color:var(--ta-text-brand-primary)}.link.disabled,.link.inactive{cursor:not-allowed;color:var(--ta-neutral-400)}.link .content.underline{text-decoration:underline}.xs{font-size:var(--ta-font-body-xs-default-size);font-weight:var(--ta-font-body-xs-default-weight)}.sm{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight)}.md{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.bold{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight)}:host-context(.invert) .link{color:var(--ta-text-invert-primary)}:host-context(.invert) .link:hover{color:var(--ta-surface-brand-secondary)}\n"]
-		}]
-	}],
-	ctorParameters: () => [],
-	propDecorators: {
-		state: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "state",
-				required: false
-			}]
-		}],
-		underline: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "underline",
-				required: false
-			}]
-		}],
-		bold: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "bold",
-				required: false
-			}]
-		}],
-		size: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "size",
-				required: false
-			}]
-		}],
-		icon: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "icon",
-				required: false
-			}]
-		}],
-		action: [{
-			type: i0.Output,
-			args: ["action"]
-		}]
-	}
-});
 var WrappedIconComponent = class WrappedIconComponent {
 	constructor() {
 		this.size = input("md", ...ngDevMode ? [{ debugName: "size" }] : /* istanbul ignore next */ []);
@@ -4942,144 +5560,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-var TitleComponent = class TitleComponent {
-	constructor() {
-		this.level = input(1, ...ngDevMode ? [{ debugName: "level" }] : /* istanbul ignore next */ []);
-		this.isTheme = input(false, ...ngDevMode ? [{ debugName: "isTheme" }] : /* istanbul ignore next */ []);
-		this.isBold = input(false, ...ngDevMode ? [{ debugName: "isBold" }] : /* istanbul ignore next */ []);
-		this.icon = input(...ngDevMode ? [void 0, { debugName: "icon" }] : /* istanbul ignore next */ []);
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.2.6",
-			ngImport: i0,
-			type: TitleComponent,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Component
-		});
-	}
-	static {
-		this.ɵcmp = i0.ɵɵngDeclareComponent({
-			minVersion: "17.0.0",
-			version: "22.2.6",
-			type: TitleComponent,
-			isStandalone: true,
-			selector: "ta-title",
-			inputs: {
-				level: {
-					classPropertyName: "level",
-					publicName: "level",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				isTheme: {
-					classPropertyName: "isTheme",
-					publicName: "isTheme",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				isBold: {
-					classPropertyName: "isBold",
-					publicName: "isBold",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				icon: {
-					classPropertyName: "icon",
-					publicName: "icon",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				}
-			},
-			ngImport: i0,
-			template: "@switch (this.level()) {\n  @case (1) {\n    <h1 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h1>\n  }\n  @case (2) {\n    <h2 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h2>\n  }\n  @case (3) {\n    <h3 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h3>\n  }\n  @case (4) {\n    <h4 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h4>\n  }\n  @case (5) {\n    <h5 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h5>\n  }\n  @case (6) {\n    <h6 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h6>\n  }\n}\n\n<!-- Rangée flex seulement avec une icône, pour qu'un titre composé se replie ligne à ligne. -->\n<ng-template #contentTemplate>\n  <div class=\"title-content\" [class.with-icon]=\"!!this.icon()\">\n    @if (this.icon(); as i) {\n      <ta-font-icon [name]=\"i\" size=\"md\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</ng-template>\n",
-			styles: ["h1,h2,h3,h4,h5,h6{font-family:var(--ta-font-display-family);letter-spacing:var(--ta-font-display-tracking)}h1{font-size:var(--ta-font-h1-default-size);font-weight:var(--ta-font-h1-default-weight);margin:0}h2{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-default-weight);margin:0}h2.bold{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-bold-weight)}h3{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-default-weight);margin:0}h3.bold{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-bold-weight)}h4{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-default-weight);margin:0}h4.bold{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-bold-weight)}.title-content{display:block}.title-content.with-icon{display:flex;align-items:center;gap:var(--ta-space-sm)}.theme-title{color:var(--ta-surface-brand-primary)}\n"],
-			dependencies: [
-				{
-					kind: "directive",
-					type: NgClass,
-					selector: "[ngClass]",
-					inputs: ["class", "ngClass"]
-				},
-				{
-					kind: "directive",
-					type: NgTemplateOutlet,
-					selector: "[ngTemplateOutlet]",
-					inputs: [
-						"ngTemplateOutletContext",
-						"ngTemplateOutlet",
-						"ngTemplateOutletInjector"
-					]
-				},
-				{
-					kind: "component",
-					type: FontIconComponent,
-					selector: "ta-font-icon",
-					inputs: ["name", "type"]
-				}
-			]
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.2.6",
-	ngImport: i0,
-	type: TitleComponent,
-	decorators: [{
-		type: Component,
-		args: [{
-			selector: "ta-title",
-			imports: [
-				NgClass,
-				NgTemplateOutlet,
-				FontIconComponent
-			],
-			template: "@switch (this.level()) {\n  @case (1) {\n    <h1 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h1>\n  }\n  @case (2) {\n    <h2 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h2>\n  }\n  @case (3) {\n    <h3 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h3>\n  }\n  @case (4) {\n    <h4 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h4>\n  }\n  @case (5) {\n    <h5 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h5>\n  }\n  @case (6) {\n    <h6 [ngClass]=\"{ 'theme-title': this.isTheme(), 'bold': this.isBold() }\">\n      <ng-container [ngTemplateOutlet]=\"contentTemplate\"></ng-container>\n    </h6>\n  }\n}\n\n<!-- Rangée flex seulement avec une icône, pour qu'un titre composé se replie ligne à ligne. -->\n<ng-template #contentTemplate>\n  <div class=\"title-content\" [class.with-icon]=\"!!this.icon()\">\n    @if (this.icon(); as i) {\n      <ta-font-icon [name]=\"i\" size=\"md\"></ta-font-icon>\n    }\n    <ng-content></ng-content>\n  </div>\n</ng-template>\n",
-			styles: ["h1,h2,h3,h4,h5,h6{font-family:var(--ta-font-display-family);letter-spacing:var(--ta-font-display-tracking)}h1{font-size:var(--ta-font-h1-default-size);font-weight:var(--ta-font-h1-default-weight);margin:0}h2{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-default-weight);margin:0}h2.bold{font-size:var(--ta-font-h2-default-size);font-weight:var(--ta-font-h2-bold-weight)}h3{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-default-weight);margin:0}h3.bold{font-size:var(--ta-font-h3-default-size);font-weight:var(--ta-font-h3-bold-weight)}h4{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-default-weight);margin:0}h4.bold{font-size:var(--ta-font-h4-default-size);font-weight:var(--ta-font-h4-bold-weight)}.title-content{display:block}.title-content.with-icon{display:flex;align-items:center;gap:var(--ta-space-sm)}.theme-title{color:var(--ta-surface-brand-primary)}\n"]
-		}]
-	}],
-	ctorParameters: () => [],
-	propDecorators: {
-		level: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "level",
-				required: false
-			}]
-		}],
-		isTheme: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "isTheme",
-				required: false
-			}]
-		}],
-		isBold: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "isBold",
-				required: false
-			}]
-		}],
-		icon: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "icon",
-				required: false
-			}]
-		}]
-	}
-});
 var ProgressBarDataComponent = class ProgressBarDataComponent {
 	constructor() {
 		this.current = input(void 0, ...ngDevMode ? [{ debugName: "current" }] : /* istanbul ignore next */ []);
@@ -5285,85 +5765,6 @@ i0.ɵɵngDeclareClassMetadata({
 			}]
 		}]
 	}
-});
-var ENotificationCode;
-(function(ENotificationCode) {
-	ENotificationCode[ENotificationCode["none"] = 0] = "none";
-	ENotificationCode[ENotificationCode["error"] = 1] = "error";
-	ENotificationCode[ENotificationCode["warning"] = 2] = "warning";
-	ENotificationCode[ENotificationCode["information"] = 3] = "information";
-	ENotificationCode[ENotificationCode["success"] = 4] = "success";
-})(ENotificationCode || (ENotificationCode = {}));
-const getTypeClass = (code) => {
-	if (code === ENotificationCode.error) return "danger";
-	else if (code === ENotificationCode.warning) return "warning";
-	else if (code === ENotificationCode.information) return "info";
-	else if (code === ENotificationCode.success) return "success";
-	else return "";
-};
-var ToastComponent = class ToastComponent {
-	constructor() {
-		this.code = input(ENotificationCode.information, ...ngDevMode ? [{ debugName: "code" }] : /* istanbul ignore next */ []);
-		this.getTypeClass = getTypeClass;
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.2.6",
-			ngImport: i0,
-			type: ToastComponent,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Component
-		});
-	}
-	static {
-		this.ɵcmp = i0.ɵɵngDeclareComponent({
-			minVersion: "17.1.0",
-			version: "22.2.6",
-			type: ToastComponent,
-			isStandalone: true,
-			selector: "ta-toast",
-			inputs: { code: {
-				classPropertyName: "code",
-				publicName: "code",
-				isSignal: true,
-				isRequired: false,
-				transformFunction: null
-			} },
-			ngImport: i0,
-			template: "<div class=\"card\" [ngClass]=\"this.getTypeClass(this.code())\">\n  <ng-content></ng-content>\n</div>\n",
-			styles: [".card{box-shadow:var(--ta-components-feedback-shadow);border-radius:var(--ta-components-feedback-radius);overflow:hidden;padding:var(--ta-components-feedback-padding-vertical) var(--ta-components-feedback-padding-horizontal);background-color:var(--ta-components-feedback-background);color:var(--ta-components-feedback-color);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.card.success{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-success)}.card.danger{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-alert)}.card.warning{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-warning)}.card.info{background-color:var(--ta-components-feedback-invert-background);color:var(--ta-components-feedback-invert-color);border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-invert-accent-color)}\n"],
-			dependencies: [{
-				kind: "directive",
-				type: NgClass,
-				selector: "[ngClass]",
-				inputs: ["class", "ngClass"]
-			}]
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.2.6",
-	ngImport: i0,
-	type: ToastComponent,
-	decorators: [{
-		type: Component,
-		args: [{
-			selector: "ta-toast",
-			imports: [NgClass],
-			template: "<div class=\"card\" [ngClass]=\"this.getTypeClass(this.code())\">\n  <ng-content></ng-content>\n</div>\n",
-			styles: [".card{box-shadow:var(--ta-components-feedback-shadow);border-radius:var(--ta-components-feedback-radius);overflow:hidden;padding:var(--ta-components-feedback-padding-vertical) var(--ta-components-feedback-padding-horizontal);background-color:var(--ta-components-feedback-background);color:var(--ta-components-feedback-color);font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight)}.card.success{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-success)}.card.danger{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-alert)}.card.warning{border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-warning)}.card.info{background-color:var(--ta-components-feedback-invert-background);color:var(--ta-components-feedback-invert-color);border-left:var(--ta-components-feedback-accent-width) solid var(--ta-components-feedback-invert-accent-color)}\n"]
-		}]
-	}],
-	propDecorators: { code: [{
-		type: i0.Input,
-		args: [{
-			isSignal: true,
-			alias: "code",
-			required: false
-		}]
-	}] }
 });
 const NEVER_ASK_KEY = "askForPwaAbility";
 const SNOOZED_UNTIL_KEY = "askForPwaAbilityAfter";
@@ -6405,146 +6806,6 @@ i0.ɵɵngDeclareClassMetadata({
 				alias: "withHours",
 				required: false
 			}]
-		}]
-	}
-});
-var ToggleCardComponent = class ToggleCardComponent {
-	constructor() {
-		this.title = input("", ...ngDevMode ? [{ debugName: "title" }] : /* istanbul ignore next */ []);
-		this.description = input(void 0, ...ngDevMode ? [{ debugName: "description" }] : /* istanbul ignore next */ []);
-		this.icon = input(void 0, ...ngDevMode ? [{ debugName: "icon" }] : /* istanbul ignore next */ []);
-		this.isActive = input(false, ...ngDevMode ? [{ debugName: "isActive" }] : /* istanbul ignore next */ []);
-		this.disabled = input(false, ...ngDevMode ? [{ debugName: "disabled" }] : /* istanbul ignore next */ []);
-		this.toggle = output();
-	}
-	onToggle() {
-		if (!this.disabled()) this.toggle.emit(!this.isActive());
-	}
-	static {
-		this.ɵfac = i0.ɵɵngDeclareFactory({
-			minVersion: "12.0.0",
-			version: "22.2.6",
-			ngImport: i0,
-			type: ToggleCardComponent,
-			deps: [],
-			target: i0.ɵɵFactoryTarget.Component
-		});
-	}
-	static {
-		this.ɵcmp = i0.ɵɵngDeclareComponent({
-			minVersion: "17.0.0",
-			version: "22.2.6",
-			type: ToggleCardComponent,
-			isStandalone: true,
-			selector: "ta-toggle-card",
-			inputs: {
-				title: {
-					classPropertyName: "title",
-					publicName: "title",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				description: {
-					classPropertyName: "description",
-					publicName: "description",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				icon: {
-					classPropertyName: "icon",
-					publicName: "icon",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				isActive: {
-					classPropertyName: "isActive",
-					publicName: "isActive",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				},
-				disabled: {
-					classPropertyName: "disabled",
-					publicName: "disabled",
-					isSignal: true,
-					isRequired: false,
-					transformFunction: null
-				}
-			},
-			outputs: { toggle: "toggle" },
-			ngImport: i0,
-			template: "<div\n  class=\"toggle-card\"\n  [ngClass]=\"{\n    'toggle-card--active': isActive(),\n    'toggle-card--disabled': disabled()\n  }\"\n  (click)=\"this.onToggle()\"\n>\n  <div class=\"toggle-card__content\">\n    @if (icon()) {\n    <div class=\"toggle-card__icon\">\n      <i [class]=\"'icon-' + icon()\"></i>\n    </div>\n    }\n    <div class=\"toggle-card__text\">\n      <div class=\"toggle-card__title\">{{ this.title() }}</div>\n      @if (description()) {\n      <div class=\"toggle-card__description\">{{ this.description() }}</div>\n      }\n    </div>\n  </div>\n  <div class=\"toggle-card__indicator\">\n    <div\n      class=\"toggle-card__check\"\n      [ngClass]=\"{ 'toggle-card__check--active': isActive() }\"\n    >\n      @if (isActive()) {\n      <span>✓</span>\n      }\n    </div>\n  </div>\n</div>\n",
-			styles: [".toggle-card{display:flex;align-items:center;justify-content:space-between;padding:var(--ta-components-toggle-card-padding);cursor:pointer;transition:all var(--ta-transition-base);border:1.5px solid var(--ta-border-tertiary);border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:var(--ta-shadow-black-sm)}.toggle-card:hover:not(.toggle-card--disabled){border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-black-md);transform:translateY(-1px)}.toggle-card--active{border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-brand-sm)}.toggle-card--active:hover{border-color:var(--ta-border-hover-primary);background-color:var(--ta-surface-tertiary);box-shadow:var(--ta-shadow-brand-md)}.toggle-card--disabled{background-color:var(--ta-surface-tertiary);border-color:var(--ta-border-tertiary);cursor:not-allowed;opacity:.6}.toggle-card--disabled .toggle-card__title,.toggle-card--disabled .toggle-card__description{color:var(--ta-text-secondary)}.toggle-card__content{display:flex;align-items:center;flex:1}.toggle-card__icon{margin-right:var(--ta-space-md);color:var(--ta-icon-secondary);transition:color var(--ta-transition-fast)}.toggle-card--active .toggle-card__icon{color:var(--ta-icon-brand-primary)}.toggle-card__text{flex:1}.toggle-card__title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight);color:var(--ta-text-primary);margin:0 0 var(--ta-space-xs) 0}.toggle-card__description{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);margin:0}.toggle-card__indicator{margin-left:var(--ta-space-md)}.toggle-card__check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ta-border-tertiary);background-color:var(--ta-surface-primary);display:flex;align-items:center;justify-content:center;transition:all var(--ta-transition-base)}.toggle-card__check--active{background-color:var(--ta-surface-brand-primary);border-color:var(--ta-border-brand-primary);color:var(--ta-text-invert-primary)}\n"],
-			dependencies: [{
-				kind: "directive",
-				type: NgClass,
-				selector: "[ngClass]",
-				inputs: ["class", "ngClass"]
-			}]
-		});
-	}
-};
-i0.ɵɵngDeclareClassMetadata({
-	minVersion: "12.0.0",
-	version: "22.2.6",
-	ngImport: i0,
-	type: ToggleCardComponent,
-	decorators: [{
-		type: Component,
-		args: [{
-			selector: "ta-toggle-card",
-			imports: [NgClass],
-			template: "<div\n  class=\"toggle-card\"\n  [ngClass]=\"{\n    'toggle-card--active': isActive(),\n    'toggle-card--disabled': disabled()\n  }\"\n  (click)=\"this.onToggle()\"\n>\n  <div class=\"toggle-card__content\">\n    @if (icon()) {\n    <div class=\"toggle-card__icon\">\n      <i [class]=\"'icon-' + icon()\"></i>\n    </div>\n    }\n    <div class=\"toggle-card__text\">\n      <div class=\"toggle-card__title\">{{ this.title() }}</div>\n      @if (description()) {\n      <div class=\"toggle-card__description\">{{ this.description() }}</div>\n      }\n    </div>\n  </div>\n  <div class=\"toggle-card__indicator\">\n    <div\n      class=\"toggle-card__check\"\n      [ngClass]=\"{ 'toggle-card__check--active': isActive() }\"\n    >\n      @if (isActive()) {\n      <span>✓</span>\n      }\n    </div>\n  </div>\n</div>\n",
-			styles: [".toggle-card{display:flex;align-items:center;justify-content:space-between;padding:var(--ta-components-toggle-card-padding);cursor:pointer;transition:all var(--ta-transition-base);border:1.5px solid var(--ta-border-tertiary);border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:var(--ta-shadow-black-sm)}.toggle-card:hover:not(.toggle-card--disabled){border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-black-md);transform:translateY(-1px)}.toggle-card--active{border-color:var(--ta-border-brand-primary);background-color:var(--ta-surface-secondary);box-shadow:var(--ta-shadow-brand-sm)}.toggle-card--active:hover{border-color:var(--ta-border-hover-primary);background-color:var(--ta-surface-tertiary);box-shadow:var(--ta-shadow-brand-md)}.toggle-card--disabled{background-color:var(--ta-surface-tertiary);border-color:var(--ta-border-tertiary);cursor:not-allowed;opacity:.6}.toggle-card--disabled .toggle-card__title,.toggle-card--disabled .toggle-card__description{color:var(--ta-text-secondary)}.toggle-card__content{display:flex;align-items:center;flex:1}.toggle-card__icon{margin-right:var(--ta-space-md);color:var(--ta-icon-secondary);transition:color var(--ta-transition-fast)}.toggle-card--active .toggle-card__icon{color:var(--ta-icon-brand-primary)}.toggle-card__text{flex:1}.toggle-card__title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-bold-weight);color:var(--ta-text-primary);margin:0 0 var(--ta-space-xs) 0}.toggle-card__description{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);margin:0}.toggle-card__indicator{margin-left:var(--ta-space-md)}.toggle-card__check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ta-border-tertiary);background-color:var(--ta-surface-primary);display:flex;align-items:center;justify-content:center;transition:all var(--ta-transition-base)}.toggle-card__check--active{background-color:var(--ta-surface-brand-primary);border-color:var(--ta-border-brand-primary);color:var(--ta-text-invert-primary)}\n"]
-		}]
-	}],
-	propDecorators: {
-		title: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "title",
-				required: false
-			}]
-		}],
-		description: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "description",
-				required: false
-			}]
-		}],
-		icon: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "icon",
-				required: false
-			}]
-		}],
-		isActive: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "isActive",
-				required: false
-			}]
-		}],
-		disabled: [{
-			type: i0.Input,
-			args: [{
-				isSignal: true,
-				alias: "disabled",
-				required: false
-			}]
-		}],
-		toggle: [{
-			type: i0.Output,
-			args: ["toggle"]
 		}]
 	}
 });
@@ -12078,6 +12339,6 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}
 });
-export { ActionButtonComponent, AddressComponent, BadgeComponent, BannerComponent, BenefitItemComponent, BooleanIconComponent, BulletComponent, ButtonComponent, ButtonToolComponent, CardComponent, CardContentComponent, CardCtaComponent, CardHeaderComponent, CardImageComponent, CardSubtitleComponent, CardTagComponent, CardTitleComponent, CheckboxComponent, CivilityComponent, ContactInformationComponent, ContainerValidationComponent, CopyLinkButtonComponent, CriticityComponent, CriticityStatus, CultureComponent, DashboardCardComponent, DataGridComponent, DataGridItemComponent, DepartmentIconListComponent, DepartmentProfessionsComponent, DepartmentsComponent, DualButtonComponent, DurationComponent, EmptyComponent, ErrorComponent, ExpandableTextComponent, FileImageComponent, HourDateLineComponent, InlineProfileDataComponent, ItsmeButtonComponent, LabelComponent, LayoutContentComponent, LayoutFlexComponent, LayoutFullPanelComponent, LayoutHeaderComponent, LayoutHeaderDefaultComponent, LayoutHeaderLogoComponent, LayoutModalComponent, LayoutNavComponent, LayoutNotFoundComponent, LayoutPageComponent, LayoutPanelComponent, LayoutSideComponent, LayoutSideContentComponent, LayoutSideCtaComponent, LayoutTitleComponent, LayoutWithBottomNavComponent, LayoutWithPanelComponent, LinkComponent, ListContainerComponent, ListElementComponent, ListExtraInformationComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent, LoaderComponent, LogoComponent, MENU_MAX_HEIGHT, MENU_TEMPLATE, MegaoctetComponent, MessengerButtonComponent, NewComponent, NotificationBadgeComponent, NotificationBadgeContainerComponent, TaOverlayService as OverlayService, TaOverlayService, OverlineComponent, PictureInfoMessageComponent, ProgressBarComponent, ProgressBarDataComponent, ProgressCircleComponent, ProgressComponent, PwaComponent, RatingComponent, RatingDistributionComponent, ShareButtonComponent, StatTileComponent, SwiperComponent, SwiperLightComponent, TaDefaultPanelComponent, TaExpansionPanelComponent, TaModalComponent, TaOverlayPanelComponent, TaTranslationUI, TaTreeChildrenComponent, TaTreeContainerComponent, TaTreeItemComponent, TabBarComponent, TemplateModalContainerComponent as TemplateModalContainer, TemplateModalContainerComponent, TextComponent, TimeAgoComponent, TitleComponent, ToastComponent, ToggleCardComponent, TrigramComponent, TypedMessageComponent, UserLogoComponent, UsersListComponent, ValidationModal, VeriffButtonComponent, WebPushCardComponent, WhatsappButtonComponent, WrappedIconComponent, criticityLabel };
+export { ActionButtonComponent, AddressComponent, AnalyticsConsentBannerComponent, AnalyticsConsentSettingComponent, BadgeComponent, BannerComponent, BenefitItemComponent, BooleanIconComponent, BulletComponent, ButtonComponent, ButtonToolComponent, CardComponent, CardContentComponent, CardCtaComponent, CardHeaderComponent, CardImageComponent, CardSubtitleComponent, CardTagComponent, CardTitleComponent, CheckboxComponent, CivilityComponent, ContactInformationComponent, ContainerValidationComponent, CopyLinkButtonComponent, CriticityComponent, CriticityStatus, CultureComponent, DashboardCardComponent, DataGridComponent, DataGridItemComponent, DepartmentIconListComponent, DepartmentProfessionsComponent, DepartmentsComponent, DualButtonComponent, DurationComponent, EmptyComponent, ErrorComponent, ExpandableTextComponent, FileImageComponent, HourDateLineComponent, InlineProfileDataComponent, ItsmeButtonComponent, LabelComponent, LayoutContentComponent, LayoutFlexComponent, LayoutFullPanelComponent, LayoutHeaderComponent, LayoutHeaderDefaultComponent, LayoutHeaderLogoComponent, LayoutModalComponent, LayoutNavComponent, LayoutNotFoundComponent, LayoutPageComponent, LayoutPanelComponent, LayoutSideComponent, LayoutSideContentComponent, LayoutSideCtaComponent, LayoutTitleComponent, LayoutWithBottomNavComponent, LayoutWithPanelComponent, LinkComponent, ListContainerComponent, ListElementComponent, ListExtraInformationComponent, ListSubTitleComponent, ListTagComponent, ListTitleComponent, LoaderComponent, LogoComponent, MENU_MAX_HEIGHT, MENU_TEMPLATE, MegaoctetComponent, MessengerButtonComponent, NewComponent, NotificationBadgeComponent, NotificationBadgeContainerComponent, TaOverlayService as OverlayService, TaOverlayService, OverlineComponent, PictureInfoMessageComponent, ProgressBarComponent, ProgressBarDataComponent, ProgressCircleComponent, ProgressComponent, PwaComponent, RatingComponent, RatingDistributionComponent, ShareButtonComponent, StatTileComponent, SwiperComponent, SwiperLightComponent, TaDefaultPanelComponent, TaExpansionPanelComponent, TaModalComponent, TaOverlayPanelComponent, TaTranslationUI, TaTreeChildrenComponent, TaTreeContainerComponent, TaTreeItemComponent, TabBarComponent, TemplateModalContainerComponent as TemplateModalContainer, TemplateModalContainerComponent, TextComponent, TimeAgoComponent, TitleComponent, ToastComponent, ToggleCardComponent, TrigramComponent, TypedMessageComponent, UserLogoComponent, UsersListComponent, ValidationModal, VeriffButtonComponent, WebPushCardComponent, WhatsappButtonComponent, WrappedIconComponent, criticityLabel };
 
 //# sourceMappingURL=ta-ui.mjs.map

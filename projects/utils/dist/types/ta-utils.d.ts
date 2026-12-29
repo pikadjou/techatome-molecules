@@ -2,7 +2,7 @@
  * Generated bundle index. Do not edit.
  */
 import * as i0 from "@angular/core";
-import { InjectionToken, OnDestroy, PipeTransform, SimpleChanges } from "@angular/core";
+import { EnvironmentProviders, ErrorHandler, InjectionToken, OnDestroy, PipeTransform, SimpleChanges } from "@angular/core";
 import { DomSanitizer, SafeHtml, SafeResourceUrl, SafeScript, SafeStyle, SafeUrl } from "@angular/platform-browser";
 import { Location } from "@angular/common";
 import { ActivatedRoute, Router } from "@angular/router";
@@ -11,6 +11,8 @@ import { TaIconType } from "@ta/icons";
 import { BreakpointObserver } from "@angular/cdk/layout";
 import { addDays } from "date-fns";
 import { CameraSource } from "@capacitor/camera";
+import { CaptureResult, PostHog, PostHogConfig } from "posthog-js";
+import { HttpInterceptorFn } from "@angular/common/http";
 export declare class DndDirective {
   fileOver: boolean;
   fileDropped: import("@angular/core").OutputEmitterRef<FileList>;
@@ -641,4 +643,209 @@ export type TaBeforeLogoutHook = () => Promise<unknown> | void;
 export declare const TA_BEFORE_LOGOUT: InjectionToken<TaBeforeLogoutHook[]>;
 /** Exécute tous les hooks en parallèle, ignore leurs erreurs et rend la main au plus tard après `timeoutMs`. */
 export declare function runBeforeLogoutHooks(hooks: TaBeforeLogoutHook[], timeoutMs?: number): Promise<void>;
+/** Hôte d'ingestion par défaut : région UE (Francfort). */
+export declare const TA_ANALYTICS_DEFAULT_HOST = "https://eu.i.posthog.com";
+/**
+ * Libellés d'interface toujours lisibles, même dans une zone masquée (`[data-ph-mask]`) :
+ * la navigation, les intitulés de champs, les en-têtes de tableaux. `data-ph-unmask` permet
+ * d'en ajouter un ; jamais sur une donnée.
+ */
+export declare const TA_ANALYTICS_UNMASKED_TEXT_SELECTOR = "nav, label, th, legend, [data-ph-unmask]";
+/**
+ * Éléments remplacés par un bloc vide : photos, aperçus de pièces, cadres intégrés. Le
+ * masquage du texte ne couvre pas les images.
+ */
+export declare const TA_ANALYTICS_BLOCKED_SELECTOR = "img, picture, video, object, embed, iframe, canvas";
+export interface ITaAnalyticsConfig {
+  /**
+   * Clé du projet PostHog (publique par nature : elle part dans le bundle). Vide = mesure
+   * désactivée : rien n'est chargé, aucun bandeau de consentement.
+   */
+  key: string;
+  /** Hôte d'ingestion ; défaut : région UE. */
+  host?: string;
+  /** Nom de l'application, joint à chaque événement (un projet PostHog peut en recevoir plusieurs). */
+  app: string;
+  appVersion?: string;
+  /**
+   * Adresses des API de l'application : leurs requêtes portent l'identifiant de session, une
+   * erreur serveur se retrouve à côté de l'enregistrement qui l'a provoquée. Ces en-têtes
+   * (`X-POSTHOG-SESSION-ID`…) doivent être autorisés par le CORS de l'API, sinon ses requêtes
+   * échouent au preflight dès le consentement donné : ne renseigner qu'après l'avoir vérifié.
+   */
+  apiUrls?: string[];
+  /** À monter quand ce qui est collecté change : le bandeau redemande l'accord. Défaut : 1. */
+  consentVersion?: number;
+  /**
+   * SHA-256 de l'adresse e-mail (minuscules, sans espaces) des comptes de l'équipe, exclus de
+   * la mesure : l'adresse elle-même ne figure jamais dans le code livré aux navigateurs.
+   * `node -e "console.log(require('crypto').createHash('sha256').update('adresse').digest('hex'))"`
+   */
+  internalAccountHashes?: readonly string[];
+  /** Éléments remplacés par un bloc vide dans les enregistrements ; défaut : images, vidéos, cadres. */
+  blockSelector?: string;
+}
+export declare const TA_ANALYTICS_CONFIG: InjectionToken<ITaAnalyticsConfig>;
+/**
+ * Adresse sans paramètres ni ancre, jetons remplacés : les liens d'invitation, de
+ * réinitialisation ou de connexion ne doivent jamais partir chez PostHog.
+ */
+export declare function sanitizeAnalyticsUrl(value: string): string;
+/** Nettoie les adresses de chaque événement (propriétés et propriétés de personne). */
+export declare function sanitizeAnalyticsEvent(event: CaptureResult | null): CaptureResult | null;
+/**
+ * Texte d'un enregistrement : lisible, sauf les données sensibles (`redactText`) et tout le
+ * texte des zones masquées.
+ */
+export declare function maskAnalyticsText(text: string, element?: HTMLElement | null): string;
+/** Configuration PostHog commune aux applications. `isSuspended` : aucun événement ne part. */
+export declare function analyticsInitConfig(config: ITaAnalyticsConfig, isSuspended: () => boolean): Partial<PostHogConfig>;
+/**
+ * Gestionnaire d'erreurs posé par `provideAnalytics` : garde le comportement d'Angular (console)
+ * et remonte l'erreur à la mesure d'usage, dédoublonnée et plafonnée. Inerte sans consentement.
+ * Une application qui a son propre `ErrorHandler` le déclare après `provideAnalytics` et appelle
+ * `TaAnalyticsService.captureException`.
+ */
+export declare class TaAnalyticsErrorHandler extends ErrorHandler {
+  private readonly _analytics;
+  private readonly _lastSeen;
+  private _windowStart;
+  private _windowCount;
+  handleError(error: unknown): void;
+  private _report;
+  static ɵfac: i0.ɵɵFactoryDeclaration<TaAnalyticsErrorHandler, never>;
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
+/**
+ * Masquage ciblé des enregistrements de session : l'écran reste lisible, seules les données
+ * sensibles sont remplacées par des astérisques.
+ *
+ *  - adresses e-mail, numéros de téléphone, IBAN, communications structurées, montants :
+ *    reconnus par leur forme (`redactText`) ;
+ *  - noms de famille : appris dans les réponses de l'API (`taAnalyticsRedactionInterceptor`),
+ *    puis masqués partout où ils s'affichent ;
+ *  - écrans sensibles (finances, revenus, pièces justificatives) : tout le texte d'un élément
+ *    `[data-ph-mask]` est masqué, sauf les libellés d'interface.
+ *
+ * Les saisies et les images restent masquées en entier (`analytics-config.ts`).
+ */
+/** Zone dont tout le texte est masqué. */
+export declare const TA_ANALYTICS_MASKED_ZONE_SELECTOR = "[data-ph-mask]";
+/** Retient les mots d'un nom de famille (`skipFirst` : nom complet « Prénom Nom »). */
+export declare function registerSensitiveName(value: string, skipFirst?: boolean): void;
+export declare function clearSensitiveNames(): void;
+/** Parcourt une réponse JSON et retient les noms de famille qu'elle contient. */
+export declare function collectSensitiveNames(body: unknown): void;
+/** Texte affiché, données sensibles remplacées par des astérisques (longueur conservée). */
+export declare function redactText(text: string): string;
+/**
+ * Ce que la mesure d'usage retient sur l'appareil, par origine : le choix du bandeau et
+ * l'exclusion des appareils de l'équipe. Tout est best-effort : sans stockage local
+ * (navigation privée stricte), le choix vaut pour la page.
+ */
+export declare const TA_ANALYTICS_CONSENT_KEY = "ta-analytics-consent";
+export declare const TA_ANALYTICS_INTERNAL_KEY = "ta-analytics-internal";
+/** `?ph_optout=1` exclut l'appareil de la mesure, `?ph_optout=0` annule. */
+export declare const TA_ANALYTICS_OPTOUT_PARAM = "ph_optout";
+export type TaAnalyticsConsentChoice = 'granted' | 'denied';
+/** Choix enregistré pour cette version de la collecte ; `null` sans réponse, ou si la version a changé. */
+export declare function readStoredAnalyticsConsent(version: number): TaAnalyticsConsentChoice | null;
+export declare function storeAnalyticsConsent(choice: TaAnalyticsConsentChoice, version: number): void;
+export declare function storeAnalyticsInternalDevice(value: boolean): void;
+/** `?ph_optout=1|0` dans l'adresse : `true` / `false`, `null` sans paramètre. */
+export declare function analyticsOptOutParam(search: string): boolean | null;
+/** L'appareil est exclu de la mesure : paramètre de l'adresse courante, sinon ce qui a été retenu. */
+export declare function readAnalyticsInternalDevice(search: string): boolean;
+/** Empreinte SHA-256 (hexadécimal) de l'adresse normalisée. */
+export declare function analyticsEmailHash(email: string): Promise<string>;
+export declare function isInternalAnalyticsEmail(email: string | null | undefined, hashes: readonly string[]): Promise<boolean>;
+export type TaAnalyticsProperties = Record<string, string | number | boolean | null | undefined>;
+/** Télécharge PostHog à la demande (import dynamique) ; remplaçable dans les tests. */
+export declare const TA_ANALYTICS_LOADER: InjectionToken<() => Promise<PostHog>>;
+/**
+ * Mesure d'usage, enregistrement des sessions et remontée des erreurs (PostHog, région UE).
+ *
+ * Règles :
+ *  - sans clé de projet (`provideAnalytics` absent ou `key` vide) tout est inerte et aucun
+ *    bandeau ne s'affiche ;
+ *  - sans consentement, la bibliothèque n'est même pas téléchargée (import dynamique) : rien
+ *    n'est déposé sur l'appareil, rien ne part ;
+ *  - suspendue (`suspend(true)` : on agit au nom d'un autre), rien n'est enregistré ;
+ *  - sur un appareil de l'équipe (compte interne, `?ph_optout=1`), rien n'est chargé ni envoyé ;
+ *  - les textes sensibles et les images sont masqués dans les enregistrements, les adresses
+ *    partent sans paramètres.
+ *
+ * L'état voulu (identité, contexte, suspension) est mémorisé et appliqué dès que PostHog est chargé.
+ */
+export declare class TaAnalyticsService {
+  private readonly _config;
+  private readonly _document;
+  private readonly _loader;
+  private readonly _consentVersion;
+  private readonly _consent;
+  private readonly _internalDevice;
+  private _client;
+  private _loading;
+  private _identity;
+  private _context;
+  private _suspended;
+  /** Choix courant : `null` tant que la personne n'a pas répondu au bandeau. */
+  readonly consent: import("@angular/core").Signal<TaAnalyticsConsentChoice | null>;
+  /** Cet appareil est exclu de la mesure. */
+  readonly internalDevice: import("@angular/core").Signal<boolean>;
+  /**
+   * La mesure peut s'appliquer : une clé de projet est configurée et l'appareil n'est pas un
+   * appareil de l'équipe. Sinon, ni bandeau ni réglage de confidentialité.
+   */
+  readonly available: import("@angular/core").Signal<boolean>;
+  /** Le bandeau attend une réponse. */
+  readonly consentPending: import("@angular/core").Signal<boolean>;
+  /** Les événements partent : consentement donné sur un appareil qui n'est pas exclu. */
+  readonly collecting: import("@angular/core").Signal<boolean>;
+  /** Appelé par `provideAnalytics` au démarrage : charge PostHog si l'accord est déjà donné. */
+  start(): void;
+  setConsent(choice: TaAnalyticsConsentChoice): void;
+  setInternalDevice(value: boolean): void;
+  /**
+   * À la connexion : un compte de l'équipe (`internalAccountHashes`) rend l'appareil interne,
+   * la mesure s'arrête aussitôt. Renvoie `true` si le compte est interne.
+   */
+  excludeInternalAccount(email: string | null | undefined): Promise<boolean>;
+  /** Identifie la personne (`user:<id>`). Mémorisé si PostHog n'est pas encore chargé. */
+  identify(id: string, props?: TaAnalyticsProperties): void;
+  /** Contexte joint à tous les événements suivants (organisation courante, rôle…). */
+  setContext(props: TaAnalyticsProperties): void;
+  /** Événement métier. Inerte sans consentement. */
+  capture(event: string, props?: TaAnalyticsProperties): void;
+  /** Déconnexion : la personne suivante sur cet appareil ne doit pas hériter de l'identité. */
+  reset(): void;
+  /** On agit au nom d'un autre (impersonation) : rien n'est enregistré tant que cela dure. */
+  suspend(value: boolean): void;
+  /** Erreur du navigateur, déjà dédoublonnée par l'appelant (`TaAnalyticsErrorHandler`). */
+  captureException(error: unknown, props?: TaAnalyticsProperties): void;
+  /** Lien vers l'enregistrement de la session en cours, à joindre à une demande de support. */
+  replayUrl(): string | undefined;
+  private _active;
+  private _sync;
+  private _resume;
+  /** Retrait du consentement : on coupe et on oublie l'identité sur cet appareil. */
+  private _stop;
+  private _load;
+  private _registerApp;
+  private _applyState;
+  static ɵfac: i0.ɵɵFactoryDeclaration<TaAnalyticsService, never>;
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>;
+}
+/**
+ * À déclarer dans `app.config.ts`. Sans clé (`key` vide) tout reste inerte. Charge PostHog au
+ * démarrage si l'accord est déjà donné ; le bandeau (`ta-analytics-consent-banner`, @ta/ui) et
+ * l'interrupteur des réglages (`ta-analytics-consent-setting`) font le reste.
+ */
+export declare function provideAnalytics(config: ITaAnalyticsConfig): EnvironmentProviders;
+/**
+ * À déclarer dans `provideHttpClient(withInterceptors([...]))` : apprend les noms de famille des
+ * réponses de l'API pour les masquer dans les enregistrements, seulement quand la mesure est
+ * acceptée (sinon rien n'est retenu).
+ */
+export declare const taAnalyticsRedactionInterceptor: HttpInterceptorFn;
 export { TaReadOnlyContextService as ReadOnlyContextService, addDays };
