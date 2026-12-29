@@ -1571,7 +1571,8 @@ var FormComponent = class FormComponent extends TaBaseComponent {
 					inputs: [
 						"message",
 						"code",
-						"showClose"
+						"showClose",
+						"reference"
 					],
 					outputs: ["askClose"]
 				},

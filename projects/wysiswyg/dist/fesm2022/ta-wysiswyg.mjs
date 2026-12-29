@@ -69,7 +69,8 @@ var BlockTextComponent = class BlockTextComponent extends TaBaseComponent {
 					inputs: [
 						"message",
 						"code",
-						"showClose"
+						"showClose",
+						"reference"
 					],
 					outputs: ["askClose"]
 				},

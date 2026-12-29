@@ -2362,7 +2362,8 @@ var TaAnalyticsService = class TaAnalyticsService {
 	_registerApp(client) {
 		client.register({
 			app: this._config?.app ?? "",
-			app_version: this._config?.appVersion ?? ""
+			app_version: this._config?.appVersion ?? "",
+			...this._config?.environment ? { environment: this._config.environment } : {}
 		});
 	}
 	_applyState() {

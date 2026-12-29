@@ -2,7 +2,7 @@ import * as i0 from "@angular/core";
 import { Component, Injectable, InjectionToken, computed, inject, input, output, signal } from "@angular/core";
 import { tap } from "rxjs/operators";
 import { ModalState, TaBaseComponent, TaBaseModal, copyTextToClipboard, getUniqueArray, isNonNullable, newGuid } from "@ta/utils";
-import { Subject, map, of, switchMap } from "rxjs";
+import { Subject, map, of, switchMap, tap as tap$1 } from "rxjs";
 import { AsyncPipe, NgClass } from "@angular/common";
 import * as i1 from "@ngx-translate/core";
 import { TranslateModule } from "@ngx-translate/core";
@@ -10,6 +10,7 @@ import { FontIconComponent } from "@ta/icons";
 import { BulletComponent as BulletComponent$1, ButtonComponent, LinkComponent, TaModalComponent, TextComponent } from "@ta/ui";
 import { TaLazyTranslationService } from "@ta/translation";
 import { Apollo_gql, GraphSchema, HandleComplexRequest, TaBaseService, TaServerErrorService, graphQlPaginationFields, graphQlTake, keyValueProps } from "@ta/server";
+import { HttpErrorResponse, HttpResponse } from "@angular/common/http";
 var ENotificationCode;
 (function(ENotificationCode) {
 	ENotificationCode[ENotificationCode["none"] = 0] = "none";
@@ -18,24 +19,40 @@ var ENotificationCode;
 	ENotificationCode[ENotificationCode["information"] = 3] = "information";
 	ENotificationCode[ENotificationCode["success"] = 4] = "success";
 })(ENotificationCode || (ENotificationCode = {}));
+const ERROR_REFERENCE_TTL_MS = 1e4;
 const LAZY_SERVICE_TOKEN = new InjectionToken("TaNotificationService");
 var TaNotificationService = class TaNotificationService {
 	constructor() {
 		this.id = Math.random();
 		this.newNotification$ = new Subject();
 		this.removeNotification$ = new Subject();
+		this._errorReference = null;
+	}
+	setErrorReference(reference) {
+		this._errorReference = {
+			at: Date.now(),
+			value: reference
+		};
 	}
 	addNotification(message, code, persistent) {
 		const isPersistent = persistent !== void 0 ? persistent : code === ENotificationCode.error;
+		const reference = code === ENotificationCode.error ? this._takeErrorReference() : void 0;
 		this.newNotification$.next({
 			id: newGuid(),
 			message,
 			code,
-			persistent: isPersistent
+			persistent: isPersistent,
+			...reference ? { reference } : {}
 		});
 	}
 	removeNotification(id) {
 		this.removeNotification$.next(id);
+	}
+	_takeErrorReference() {
+		const pending = this._errorReference;
+		this._errorReference = null;
+		if (!pending || Date.now() - pending.at > ERROR_REFERENCE_TTL_MS) return;
+		return pending.value;
 	}
 	static {
 		this.ɵfac = i0.ɵɵngDeclareFactory({
@@ -232,6 +249,7 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}]
 });
+const REFERENCE_DISPLAY_LENGTH = 8;
 var NotificationInlineComponent = class NotificationInlineComponent extends TaBaseComponent {
 	constructor() {
 		super();
@@ -241,7 +259,13 @@ var NotificationInlineComponent = class NotificationInlineComponent extends TaBa
 		});
 		this.code = input(ENotificationCode.information, ...ngDevMode ? [{ debugName: "code" }] : /* istanbul ignore next */ []);
 		this.showClose = input(true, ...ngDevMode ? [{ debugName: "showClose" }] : /* istanbul ignore next */ []);
+		this.reference = input("", ...ngDevMode ? [{ debugName: "reference" }] : /* istanbul ignore next */ []);
 		this.askClose = output();
+		this.referenceCopied = signal(false, ...ngDevMode ? [{ debugName: "referenceCopied" }] : /* istanbul ignore next */ []);
+		this.shortReference = computed(() => {
+			const reference = this.reference();
+			return reference.length > REFERENCE_DISPLAY_LENGTH ? `${reference.slice(0, REFERENCE_DISPLAY_LENGTH)}…` : reference;
+		}, ...ngDevMode ? [{ debugName: "shortReference" }] : /* istanbul ignore next */ []);
 		this.showMessage = computed(() => !!this.messageInput(), ...ngDevMode ? [{ debugName: "showMessage" }] : /* istanbul ignore next */ []);
 		this.errorModal = new ModalState();
 		this.message = computed(() => this.messageInput(), ...ngDevMode ? [{ debugName: "message" }] : /* istanbul ignore next */ []);
@@ -279,6 +303,9 @@ var NotificationInlineComponent = class NotificationInlineComponent extends TaBa
 	}
 	getDefaultMessageKey() {
 		return "notification.inline.label." + this.getTypeKey();
+	}
+	copyReference() {
+		return copyTextToClipboard(this.reference(), () => this.referenceCopied.set(true), () => this.referenceCopied.set(false));
 	}
 	openErrorBox() {
 		this.errorModal.asked(null);
@@ -321,13 +348,20 @@ var NotificationInlineComponent = class NotificationInlineComponent extends TaBa
 					isSignal: true,
 					isRequired: false,
 					transformFunction: null
+				},
+				reference: {
+					classPropertyName: "reference",
+					publicName: "reference",
+					isSignal: true,
+					isRequired: false,
+					transformFunction: null
 				}
 			},
 			outputs: { askClose: "askClose" },
 			usesInheritance: true,
 			ngImport: i0,
-			template: "@if (this.showMessage()) {\n  <div class=\"notification\" [ngClass]=\"this.getTypeClass()\">\n    <div class=\"notification_sidebar\"></div>\n    <div class=\"notification_content\">\n      <div class=\"notification_header\">\n        <div class=\"notification_type\">\n          <ta-font-icon [name]=\"this.getIcon()\" type=\"md\"></ta-font-icon>\n          <span class=\"notification_title\">{{ this.getTypeLabel() | translate }}</span>\n        </div>\n        @if (this.showClose()) {\n          <button class=\"notification_close\" (click)=\"this.close()\">\n            <ta-font-icon name=\"close\" type=\"sm\"></ta-font-icon>\n          </button>\n        }\n      </div>\n      <div class=\"notification_body\">\n        @if (this.message()) {\n          <span class=\"notification_message\">{{ this.message() | translate }}</span>\n        } @else {\n          <span class=\"notification_message\">{{ this.getDefaultMessageKey() | translate }}</span>\n        }\n      </div>\n      @if (this.isError()) {\n        <div class=\"notification_footer\">\n          <ta-link size=\"sm\" (action)=\"this.openErrorBox()\">\n            {{ 'notification.action.viewDetails' | translate }}\n          </ta-link>\n        </div>\n      }\n    </div>\n  </div>\n} @else {\n  <ng-content></ng-content>\n}\n\n<ta-error-box [modalState]=\"this.errorModal\"></ta-error-box>\n",
-			styles: [".notification{display:flex;overflow:hidden;border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:0 4px 12px #0000001f}.notification_sidebar{width:4px;flex-shrink:0}.notification_content{display:flex;flex-direction:column;gap:var(--ta-space-xs);padding:var(--ta-space-sm) var(--ta-space-md);flex:1;min-width:0}.notification_header{display:flex;align-items:center;justify-content:space-between;gap:var(--ta-space-sm)}.notification_type{display:flex;align-items:center;gap:var(--ta-space-xs)}.notification_title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-font-weight-bold)}.notification_close{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:none;background:none;cursor:pointer;border-radius:var(--ta-radius-minimal);color:var(--ta-text-secondary);flex-shrink:0;padding:0;transition:background-color .15s ease}.notification_close:hover{background-color:var(--ta-surface-hover)}.notification_body{padding-left:calc(16px + var(--ta-space-xs))}.notification_message{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);word-break:break-word}.notification_footer{padding-left:calc(16px + var(--ta-space-xs));padding-top:var(--ta-space-xs)}.notification.success .notification_sidebar{background-color:var(--ta-semantic-token-success)}.notification.success .notification_type{color:var(--ta-semantic-token-success)}.notification.danger .notification_sidebar{background-color:var(--ta-semantic-token-alert)}.notification.danger .notification_type{color:var(--ta-semantic-token-alert)}.notification.warning .notification_sidebar{background-color:var(--ta-semantic-token-warning)}.notification.warning .notification_type{color:var(--ta-semantic-token-warning)}.notification.info .notification_sidebar{background-color:var(--ta-semantic-token-link)}.notification.info .notification_type{color:var(--ta-semantic-token-link)}\n"],
+			template: "@if (this.showMessage()) {\n  <div class=\"notification\" [ngClass]=\"this.getTypeClass()\">\n    <div class=\"notification_sidebar\"></div>\n    <div class=\"notification_content\">\n      <div class=\"notification_header\">\n        <div class=\"notification_type\">\n          <ta-font-icon [name]=\"this.getIcon()\" type=\"md\"></ta-font-icon>\n          <span class=\"notification_title\">{{ this.getTypeLabel() | translate }}</span>\n        </div>\n        @if (this.showClose()) {\n          <button class=\"notification_close\" (click)=\"this.close()\">\n            <ta-font-icon name=\"close\" type=\"sm\"></ta-font-icon>\n          </button>\n        }\n      </div>\n      <div class=\"notification_body\">\n        @if (this.message()) {\n          <span class=\"notification_message\">{{ this.message() | translate }}</span>\n        } @else {\n          <span class=\"notification_message\">{{ this.getDefaultMessageKey() | translate }}</span>\n        }\n        @if (this.isError() && this.reference()) {\n          <div class=\"notification_reference\">\n            <span class=\"notification_reference-label\">\n              {{ 'notification.reference.label' | translate }}\n              <span class=\"notification_reference-code\" [title]=\"this.reference()\">{{ this.shortReference() }}</span>\n            </span>\n            <ta-link size=\"sm\" (action)=\"this.copyReference()\">\n              {{\n                (this.referenceCopied() ? 'notification.reference.copied' : 'notification.reference.copy') | translate\n              }}\n            </ta-link>\n          </div>\n        }\n      </div>\n      @if (this.isError()) {\n        <div class=\"notification_footer\">\n          <ta-link size=\"sm\" (action)=\"this.openErrorBox()\">\n            {{ 'notification.action.viewDetails' | translate }}\n          </ta-link>\n        </div>\n      }\n    </div>\n  </div>\n} @else {\n  <ng-content></ng-content>\n}\n\n<ta-error-box [modalState]=\"this.errorModal\"></ta-error-box>\n",
+			styles: [".notification{display:flex;overflow:hidden;border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:0 4px 12px #0000001f}.notification_sidebar{width:4px;flex-shrink:0}.notification_content{display:flex;flex-direction:column;gap:var(--ta-space-xs);padding:var(--ta-space-sm) var(--ta-space-md);flex:1;min-width:0}.notification_header{display:flex;align-items:center;justify-content:space-between;gap:var(--ta-space-sm)}.notification_type{display:flex;align-items:center;gap:var(--ta-space-xs)}.notification_title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-font-weight-bold)}.notification_close{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:none;background:none;cursor:pointer;border-radius:var(--ta-radius-minimal);color:var(--ta-text-secondary);flex-shrink:0;padding:0;transition:background-color .15s ease}.notification_close:hover{background-color:var(--ta-surface-hover)}.notification_body{padding-left:calc(16px + var(--ta-space-xs))}.notification_message{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);word-break:break-word}.notification_reference{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ta-space-xs);padding-top:var(--ta-space-xs)}.notification_reference-label{font-size:var(--ta-font-body-xs-default-size);font-weight:var(--ta-font-body-xs-default-weight);color:var(--ta-text-secondary)}.notification_reference-code{font-weight:var(--ta-font-weight-bold);-webkit-user-select:all;user-select:all}.notification_footer{padding-left:calc(16px + var(--ta-space-xs));padding-top:var(--ta-space-xs)}.notification.success .notification_sidebar{background-color:var(--ta-semantic-token-success)}.notification.success .notification_type{color:var(--ta-semantic-token-success)}.notification.danger .notification_sidebar{background-color:var(--ta-semantic-token-alert)}.notification.danger .notification_type{color:var(--ta-semantic-token-alert)}.notification.warning .notification_sidebar{background-color:var(--ta-semantic-token-warning)}.notification.warning .notification_type{color:var(--ta-semantic-token-warning)}.notification.info .notification_sidebar{background-color:var(--ta-semantic-token-link)}.notification.info .notification_type{color:var(--ta-semantic-token-link)}\n"],
 			dependencies: [
 				{
 					kind: "component",
@@ -388,8 +422,8 @@ i0.ɵɵngDeclareClassMetadata({
 				NgClass,
 				TranslateModule
 			],
-			template: "@if (this.showMessage()) {\n  <div class=\"notification\" [ngClass]=\"this.getTypeClass()\">\n    <div class=\"notification_sidebar\"></div>\n    <div class=\"notification_content\">\n      <div class=\"notification_header\">\n        <div class=\"notification_type\">\n          <ta-font-icon [name]=\"this.getIcon()\" type=\"md\"></ta-font-icon>\n          <span class=\"notification_title\">{{ this.getTypeLabel() | translate }}</span>\n        </div>\n        @if (this.showClose()) {\n          <button class=\"notification_close\" (click)=\"this.close()\">\n            <ta-font-icon name=\"close\" type=\"sm\"></ta-font-icon>\n          </button>\n        }\n      </div>\n      <div class=\"notification_body\">\n        @if (this.message()) {\n          <span class=\"notification_message\">{{ this.message() | translate }}</span>\n        } @else {\n          <span class=\"notification_message\">{{ this.getDefaultMessageKey() | translate }}</span>\n        }\n      </div>\n      @if (this.isError()) {\n        <div class=\"notification_footer\">\n          <ta-link size=\"sm\" (action)=\"this.openErrorBox()\">\n            {{ 'notification.action.viewDetails' | translate }}\n          </ta-link>\n        </div>\n      }\n    </div>\n  </div>\n} @else {\n  <ng-content></ng-content>\n}\n\n<ta-error-box [modalState]=\"this.errorModal\"></ta-error-box>\n",
-			styles: [".notification{display:flex;overflow:hidden;border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:0 4px 12px #0000001f}.notification_sidebar{width:4px;flex-shrink:0}.notification_content{display:flex;flex-direction:column;gap:var(--ta-space-xs);padding:var(--ta-space-sm) var(--ta-space-md);flex:1;min-width:0}.notification_header{display:flex;align-items:center;justify-content:space-between;gap:var(--ta-space-sm)}.notification_type{display:flex;align-items:center;gap:var(--ta-space-xs)}.notification_title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-font-weight-bold)}.notification_close{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:none;background:none;cursor:pointer;border-radius:var(--ta-radius-minimal);color:var(--ta-text-secondary);flex-shrink:0;padding:0;transition:background-color .15s ease}.notification_close:hover{background-color:var(--ta-surface-hover)}.notification_body{padding-left:calc(16px + var(--ta-space-xs))}.notification_message{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);word-break:break-word}.notification_footer{padding-left:calc(16px + var(--ta-space-xs));padding-top:var(--ta-space-xs)}.notification.success .notification_sidebar{background-color:var(--ta-semantic-token-success)}.notification.success .notification_type{color:var(--ta-semantic-token-success)}.notification.danger .notification_sidebar{background-color:var(--ta-semantic-token-alert)}.notification.danger .notification_type{color:var(--ta-semantic-token-alert)}.notification.warning .notification_sidebar{background-color:var(--ta-semantic-token-warning)}.notification.warning .notification_type{color:var(--ta-semantic-token-warning)}.notification.info .notification_sidebar{background-color:var(--ta-semantic-token-link)}.notification.info .notification_type{color:var(--ta-semantic-token-link)}\n"]
+			template: "@if (this.showMessage()) {\n  <div class=\"notification\" [ngClass]=\"this.getTypeClass()\">\n    <div class=\"notification_sidebar\"></div>\n    <div class=\"notification_content\">\n      <div class=\"notification_header\">\n        <div class=\"notification_type\">\n          <ta-font-icon [name]=\"this.getIcon()\" type=\"md\"></ta-font-icon>\n          <span class=\"notification_title\">{{ this.getTypeLabel() | translate }}</span>\n        </div>\n        @if (this.showClose()) {\n          <button class=\"notification_close\" (click)=\"this.close()\">\n            <ta-font-icon name=\"close\" type=\"sm\"></ta-font-icon>\n          </button>\n        }\n      </div>\n      <div class=\"notification_body\">\n        @if (this.message()) {\n          <span class=\"notification_message\">{{ this.message() | translate }}</span>\n        } @else {\n          <span class=\"notification_message\">{{ this.getDefaultMessageKey() | translate }}</span>\n        }\n        @if (this.isError() && this.reference()) {\n          <div class=\"notification_reference\">\n            <span class=\"notification_reference-label\">\n              {{ 'notification.reference.label' | translate }}\n              <span class=\"notification_reference-code\" [title]=\"this.reference()\">{{ this.shortReference() }}</span>\n            </span>\n            <ta-link size=\"sm\" (action)=\"this.copyReference()\">\n              {{\n                (this.referenceCopied() ? 'notification.reference.copied' : 'notification.reference.copy') | translate\n              }}\n            </ta-link>\n          </div>\n        }\n      </div>\n      @if (this.isError()) {\n        <div class=\"notification_footer\">\n          <ta-link size=\"sm\" (action)=\"this.openErrorBox()\">\n            {{ 'notification.action.viewDetails' | translate }}\n          </ta-link>\n        </div>\n      }\n    </div>\n  </div>\n} @else {\n  <ng-content></ng-content>\n}\n\n<ta-error-box [modalState]=\"this.errorModal\"></ta-error-box>\n",
+			styles: [".notification{display:flex;overflow:hidden;border-radius:var(--ta-radius-rounded);background-color:var(--ta-surface-primary);box-shadow:0 4px 12px #0000001f}.notification_sidebar{width:4px;flex-shrink:0}.notification_content{display:flex;flex-direction:column;gap:var(--ta-space-xs);padding:var(--ta-space-sm) var(--ta-space-md);flex:1;min-width:0}.notification_header{display:flex;align-items:center;justify-content:space-between;gap:var(--ta-space-sm)}.notification_type{display:flex;align-items:center;gap:var(--ta-space-xs)}.notification_title{font-size:var(--ta-font-body-md-default-size);font-weight:var(--ta-font-body-md-default-weight);font-weight:var(--ta-font-weight-bold)}.notification_close{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:none;background:none;cursor:pointer;border-radius:var(--ta-radius-minimal);color:var(--ta-text-secondary);flex-shrink:0;padding:0;transition:background-color .15s ease}.notification_close:hover{background-color:var(--ta-surface-hover)}.notification_body{padding-left:calc(16px + var(--ta-space-xs))}.notification_message{font-size:var(--ta-font-body-sm-default-size);font-weight:var(--ta-font-body-sm-default-weight);color:var(--ta-text-secondary);word-break:break-word}.notification_reference{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ta-space-xs);padding-top:var(--ta-space-xs)}.notification_reference-label{font-size:var(--ta-font-body-xs-default-size);font-weight:var(--ta-font-body-xs-default-weight);color:var(--ta-text-secondary)}.notification_reference-code{font-weight:var(--ta-font-weight-bold);-webkit-user-select:all;user-select:all}.notification_footer{padding-left:calc(16px + var(--ta-space-xs));padding-top:var(--ta-space-xs)}.notification.success .notification_sidebar{background-color:var(--ta-semantic-token-success)}.notification.success .notification_type{color:var(--ta-semantic-token-success)}.notification.danger .notification_sidebar{background-color:var(--ta-semantic-token-alert)}.notification.danger .notification_type{color:var(--ta-semantic-token-alert)}.notification.warning .notification_sidebar{background-color:var(--ta-semantic-token-warning)}.notification.warning .notification_type{color:var(--ta-semantic-token-warning)}.notification.info .notification_sidebar{background-color:var(--ta-semantic-token-link)}.notification.info .notification_type{color:var(--ta-semantic-token-link)}\n"]
 		}]
 	}],
 	ctorParameters: () => [],
@@ -415,6 +449,14 @@ i0.ɵɵngDeclareClassMetadata({
 			args: [{
 				isSignal: true,
 				alias: "showClose",
+				required: false
+			}]
+		}],
+		reference: [{
+			type: i0.Input,
+			args: [{
+				isSignal: true,
+				alias: "reference",
 				required: false
 			}]
 		}],
@@ -463,7 +505,7 @@ var NotificationBoxComponent = class NotificationBoxComponent extends TaBaseComp
 			selector: "ta-notification-box",
 			usesInheritance: true,
 			ngImport: i0,
-			template: "<div class=\"notification-box_container flex-column g-space-sm\">\n  @for (item of this.list(); track item.id) {\n  <ta-notification-inline\n    [message]=\"item.message\"\n    [code]=\"item.code\"\n    [showClose]=\"item.persistent\"\n    (askClose)=\"this.dismiss(item.id)\"\n  ></ta-notification-inline>\n  }\n</div>\n",
+			template: "<div class=\"notification-box_container flex-column g-space-sm\">\n  @for (item of this.list(); track item.id) {\n  <ta-notification-inline\n    [message]=\"item.message\"\n    [code]=\"item.code\"\n    [showClose]=\"item.persistent\"\n    [reference]=\"item.reference ?? ''\"\n    (askClose)=\"this.dismiss(item.id)\"\n  ></ta-notification-inline>\n  }\n</div>\n",
 			styles: [".notification-box_container{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));right:var(--ta-space-md);z-index:5000;width:calc(100% - var(--ta-space-lg));max-width:420px}@media(max-width:575px){.notification-box_container{right:var(--ta-space-sm);width:calc(100% - var(--ta-space-md))}}\n"],
 			dependencies: [{
 				kind: "component",
@@ -472,7 +514,8 @@ var NotificationBoxComponent = class NotificationBoxComponent extends TaBaseComp
 				inputs: [
 					"message",
 					"code",
-					"showClose"
+					"showClose",
+					"reference"
 				],
 				outputs: ["askClose"]
 			}]
@@ -489,7 +532,7 @@ i0.ɵɵngDeclareClassMetadata({
 		args: [{
 			selector: "ta-notification-box",
 			imports: [NotificationInlineComponent],
-			template: "<div class=\"notification-box_container flex-column g-space-sm\">\n  @for (item of this.list(); track item.id) {\n  <ta-notification-inline\n    [message]=\"item.message\"\n    [code]=\"item.code\"\n    [showClose]=\"item.persistent\"\n    (askClose)=\"this.dismiss(item.id)\"\n  ></ta-notification-inline>\n  }\n</div>\n",
+			template: "<div class=\"notification-box_container flex-column g-space-sm\">\n  @for (item of this.list(); track item.id) {\n  <ta-notification-inline\n    [message]=\"item.message\"\n    [code]=\"item.code\"\n    [showClose]=\"item.persistent\"\n    [reference]=\"item.reference ?? ''\"\n    (askClose)=\"this.dismiss(item.id)\"\n  ></ta-notification-inline>\n  }\n</div>\n",
 			styles: [".notification-box_container{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));right:var(--ta-space-md);z-index:5000;width:calc(100% - var(--ta-space-lg));max-width:420px}@media(max-width:575px){.notification-box_container{right:var(--ta-space-sm);width:calc(100% - var(--ta-space-md))}}\n"]
 		}]
 	}],
@@ -751,6 +794,32 @@ i0.ɵɵngDeclareClassMetadata({
 		}]
 	}] }
 });
-export { BulletComponent, ENotificationCode, LAZY_SERVICE_TOKEN, NotificationBoxComponent, NotificationInlineComponent, TaNotificationService };
+const TA_ERROR_REFERENCE_HEADER = "X-Trace-Id";
+const TA_ERROR_REFERENCE_EXTENSION = "traceId";
+function errorReferenceOfBody(body) {
+	const errors = body?.errors;
+	if (!Array.isArray(errors)) return null;
+	for (const error of errors) {
+		const reference = error?.extensions?.[TA_ERROR_REFERENCE_EXTENSION];
+		if (typeof reference === "string" && reference) return reference;
+	}
+	return null;
+}
+const taErrorReferenceInterceptor = (request, next) => {
+	const notifications = inject(TaNotificationService);
+	return next(request).pipe(tap$1({
+		error: (error) => {
+			if (!(error instanceof HttpErrorResponse)) return;
+			const reference = errorReferenceOfBody(error.error) ?? error.headers?.get("X-Trace-Id");
+			if (reference) notifications.setErrorReference(reference);
+		},
+		next: (event) => {
+			if (!(event instanceof HttpResponse)) return;
+			const reference = errorReferenceOfBody(event.body);
+			if (reference) notifications.setErrorReference(reference);
+		}
+	}));
+};
+export { BulletComponent, ENotificationCode, LAZY_SERVICE_TOKEN, NotificationBoxComponent, NotificationInlineComponent, TA_ERROR_REFERENCE_EXTENSION, TA_ERROR_REFERENCE_HEADER, TaNotificationService, errorReferenceOfBody, taErrorReferenceInterceptor };
 
 //# sourceMappingURL=ta-notification.mjs.map
