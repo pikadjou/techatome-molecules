@@ -29,7 +29,8 @@ export const TA_ANALYTICS_LOADER = new InjectionToken<() => Promise<PostHog>>('t
  *  - sans clé de projet (`provideAnalytics` absent ou `key` vide) tout est inerte et aucun
  *    bandeau ne s'affiche ;
  *  - sans consentement, la bibliothèque n'est même pas téléchargée (import dynamique) : rien
- *    n'est déposé sur l'appareil, rien ne part ;
+ *    n'est déposé sur l'appareil, rien ne part (`consentGrantedByDefault` : accord acquis, sans
+ *    bandeau, pour les environnements de test) ;
  *  - suspendue (`suspend(true)` : on agit au nom d'un autre), rien n'est enregistré ;
  *  - sur un appareil de l'équipe (compte interne, `?ph_optout=1`), rien n'est chargé ni envoyé ;
  *  - les textes sensibles et les images sont masqués dans les enregistrements, les adresses
@@ -44,7 +45,9 @@ export class TaAnalyticsService {
   private readonly _loader = inject(TA_ANALYTICS_LOADER);
 
   private readonly _consentVersion = this._config?.consentVersion ?? 1;
-  private readonly _consent = signal<TaAnalyticsConsentChoice | null>(readStoredAnalyticsConsent(this._consentVersion));
+  private readonly _consent = signal<TaAnalyticsConsentChoice | null>(
+    readStoredAnalyticsConsent(this._consentVersion) ?? (this._config?.consentGrantedByDefault ? 'granted' : null)
+  );
   private readonly _internalDevice = signal<boolean>(
     readAnalyticsInternalDevice(this._document.defaultView?.location?.search ?? '')
   );

@@ -46,6 +46,12 @@ export interface ITaAnalyticsConfig {
   /** À monter quand ce qui est collecté change : le bandeau redemande l'accord. Défaut : 1. */
   consentVersion?: number;
   /**
+   * Accord acquis sans le demander : pas de bandeau, la mesure démarre aussitôt. Un refus posé
+   * dans les réglages reste respecté. Réservé aux environnements de test, sans vraies personnes :
+   * en production, l'accord doit être demandé. Défaut : `false`.
+   */
+  consentGrantedByDefault?: boolean;
+  /**
    * SHA-256 de l'adresse e-mail (minuscules, sans espaces) des comptes de l'équipe, exclus de
    * la mesure : l'adresse elle-même ne figure jamais dans le code livré aux navigateurs.
    * `node -e "console.log(require('crypto').createHash('sha256').update('adresse').digest('hex'))"`

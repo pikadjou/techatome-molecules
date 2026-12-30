@@ -31,6 +31,7 @@ provideAnalytics({
   app: 'mon-app',
   appVersion: environment.version,
   consentVersion: 1, // à monter quand ce qui est collecté change : le bandeau redemande l'accord
+  // consentGrantedByDefault: environment.development, // test seulement : accord acquis, sans bandeau
   internalAccountHashes: ['<sha256 de l’e-mail en minuscules>'],
   // apiUrls: [environment.GRAPHQL_SERVER_CONFIG.url],
 }),
@@ -60,6 +61,7 @@ interface ITaAnalyticsConfig {
   appVersion?: string;
   apiUrls?: string[];
   consentVersion?: number;
+  consentGrantedByDefault?: boolean; // défaut false ; un refus posé dans les réglages reste respecté
   internalAccountHashes?: readonly string[];
   blockSelector?: string; // défaut : 'img, picture, video, object, embed, iframe, canvas'
 }

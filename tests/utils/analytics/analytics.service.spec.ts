@@ -89,6 +89,24 @@ describe('TaAnalyticsService', () => {
     expect(loader).not.toHaveBeenCalled();
   });
 
+  it('démarre sans bandeau quand l’accord est acquis par défaut', async () => {
+    const analytics = setup({ consentGrantedByDefault: true });
+    analytics.start();
+    await loaded();
+    expect(analytics.consentPending()).toBeFalse();
+    expect(analytics.collecting()).toBeTrue();
+    expect(client.init).toHaveBeenCalledTimes(1);
+  });
+
+  it('respecte un refus enregistré même quand l’accord est acquis par défaut', async () => {
+    storeAnalyticsConsent('denied', 1);
+    const analytics = setup({ consentGrantedByDefault: true });
+    analytics.start();
+    await loaded();
+    expect(analytics.collecting()).toBeFalse();
+    expect(loader).not.toHaveBeenCalled();
+  });
+
   it('joint l’environnement à chaque événement quand il est configuré', async () => {
     const analytics = setup({ environment: 'prod' });
     analytics.setConsent('granted');
