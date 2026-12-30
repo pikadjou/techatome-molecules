@@ -41,7 +41,6 @@ export class InputBase<T> implements IInputBase<T> {
   type: string;
   message: string;
   controlType: string;
-  validators: ValidatorFn[];
   formControl?: AbstractControl;
   class: string;
   children: (InputBase<any> | InputLabel)[];
@@ -52,6 +51,7 @@ export class InputBase<T> implements IInputBase<T> {
 
   protected _value = signal<T | null>(null);
   private _isVisible!: boolean;
+  private _validators = signal<ValidatorFn[]>([]);
 
   protected _subscriberHandler = new SubscriberHandler();
 
@@ -62,6 +62,19 @@ export class InputBase<T> implements IInputBase<T> {
     this._value.set(value);
     this.formControl?.setValue(value);
   }
+
+  /**
+   * Validateurs du champ. Portés par un signal : les remplacer après coup redemande le rendu
+   * des gabarits qui les lisent (marque d'obligation du libellé). Le contrôle déjà créé, lui,
+   * ne suit pas tout seul : passer par `setValidators()` pour l'aligner.
+   */
+  get validators() {
+    return this._validators();
+  }
+  set validators(validators: ValidatorFn[]) {
+    this._validators.set(validators);
+  }
+
   constructor(options: IInputBase<any> = {}) {
     if (options.value$) {
       this._subscriberHandler.registerSubscription(
@@ -144,6 +157,23 @@ export class InputBase<T> implements IInputBase<T> {
    */
   protected syncFromControl(value: T | null) {
     this._value.set(value);
+  }
+
+  /**
+   * Remplace les validateurs du champ, contrôle compris, puis signale le nouveau statut —
+   * sans rejouer `valueChanges` : la valeur n'a pas bougé, seuls les affichages d'erreur
+   * et de marque d'obligation doivent suivre.
+   */
+  public setValidators(validators: ValidatorFn[]) {
+    this.validators = validators;
+    const control = this.formControl;
+    if (!control) {
+      return;
+    }
+    control.setValidators(validators);
+    control.updateValueAndValidity({ emitEvent: false });
+    // `setErrors` est le seul moyen d'émettre le statut sans émettre la valeur.
+    control.setErrors(control.errors);
   }
 
   public launchChangeValue() {

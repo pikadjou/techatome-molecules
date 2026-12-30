@@ -131,6 +131,16 @@ export class InputLocalityComponent
     super.ngOnDestroy();
   }
 
+  /**
+   * Réaligne les champs internes sur `input.validators` quand ils ont été remplacés après
+   * l'initialisation (adresse facultative : la commune n'est requise qu'une fois l'adresse
+   * commencée). Leur valeur n'est pas rejouée : seul leur affichage en dépend.
+   */
+  public refreshValidators() {
+    const validators = this.input().validators;
+    this._fields().forEach(field => field.setValidators(validators));
+  }
+
   public onChoicesChanged() {
     if (this._isApplyingValue) {
       return;

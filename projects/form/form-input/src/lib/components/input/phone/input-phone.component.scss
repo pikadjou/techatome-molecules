@@ -1,12 +1,12 @@
-@use "ta/utils/mixins/common";
+// Feuille d'intl-tel-input, drapeaux compris : embarquée à la compilation de la lib, depuis la
+// version installée de la dépendance. Aucune ressource n'est demandée à un CDN à l'exécution.
+@use "intl-tel-input/build/css/intlTelInput.css";
 
-.textbox-container {
-  width: 100%;
+// Hors encapsulation (`ViewEncapsulation.None`) : chaque règle est préfixée par le sélecteur du composant.
+ta-input-phone {
+  .ta-input-phone__field--hidden {
+    display: none;
+  }
 }
 
-.ta-input-phone__field--hidden {
-  display: none;
-}
-
-// Le champ Material et le sélecteur de pays d'intl-tel-input sont du DOM tiers :
-// leur habillage vit dans @ta/styles (`ta/vendors`).
+// L'habillage du champ Material et du sélecteur de pays (DOM tiers) vit dans @ta/styles (`ta/vendors`).

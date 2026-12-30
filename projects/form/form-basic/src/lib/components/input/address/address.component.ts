@@ -51,6 +51,7 @@ export class InputAddressComponent
   implements OnInit, AfterViewInit, OnDestroy
 {
   googleSearchInput = viewChild<ElementRef<HTMLInputElement>>('googleSearchInput');
+  private readonly _localityRef = viewChild(InputLocalityComponent);
   private readonly _countryItemTpl = viewChild.required<TemplateRef<unknown>>('countryItemTpl');
 
   // La recherche Google n'est affichée que si l'API Maps/Places a bien été
@@ -81,6 +82,9 @@ export class InputAddressComponent
   private _geo: AddressGeo = { latitude: null, longitude: null, placeId: null };
   private _isApplyingValue = false;
   private _locality: AddressLocality | null = null;
+  /** Rue et commune exigées ? Toujours, sauf adresse facultative encore vide. */
+  private _partsRequired = true;
+  private _viewReady = false;
 
   constructor() {
     super();
@@ -131,12 +135,15 @@ export class InputAddressComponent
       // Adresse vide : on sème le pays par défaut (Belgique) dans la valeur.
       this._updateValueFromInputs();
     }
+    // Avant la création des sous-champs : une adresse facultative vide naît sans obligation.
+    this._syncRequirement();
     this._currentCountry = this.countryInput.value?.[0] ?? null;
     this._country$.next(this._currentCountry ?? DEFAULT_COUNTRY);
   }
 
   public override ngAfterViewInit() {
     super.ngAfterViewInit();
+    this._viewReady = true;
     if (this.searchEnabled()) {
       this._bindAutocomplete(this.googleSearchInput()?.nativeElement);
     }
@@ -177,6 +184,7 @@ export class InputAddressComponent
       this._country$.next(country ?? '');
     }
     this._updateValueFromInputs();
+    this._syncRequirement();
     this._refreshValidity();
   }
 
@@ -192,13 +200,45 @@ export class InputAddressComponent
       placeId: null,
     };
     this._updateValueFromInputs();
+    this._syncRequirement();
     this._refreshValidity();
   }
 
   private _refreshValidity() {
-    this.input().formControl?.setErrors(
-      this.detailsInputs.some(i => i.formControl?.invalid ?? false) ? { invalid: true } : null
-    );
+    const control = this.input().formControl;
+    if (!control) {
+      return;
+    }
+    const partsError = this.detailsInputs.some(i => i.formControl?.invalid ?? false) ? { invalid: true } : null;
+    if (!this.input().optional) {
+      control.setErrors(partsError);
+      return;
+    }
+    // Adresse facultative : `setErrors` remplace les erreurs du contrôle, on y garde donc celles
+    // de ses propres validateurs (« complète ou vide ») au lieu de les effacer.
+    const ownErrors = control.validator ? control.validator(control) : null;
+    control.setErrors(ownErrors || partsError ? { ...ownErrors, ...partsError } : null);
+  }
+
+  /**
+   * Adresse facultative : la rue et la commune ne sont requises qu'une fois l'adresse
+   * commencée. Vide, elle ne porte ni validateur ni marque d'obligation sur ses sous-champs.
+   */
+  private _syncRequirement() {
+    if (!this.input().optional) {
+      return;
+    }
+    const required = !InputAddress.isEmpty(this.input().value);
+    if (required === this._partsRequired) {
+      return;
+    }
+    this._partsRequired = required;
+    [this.streetInput, this.localityInput].forEach(part => part.setValidators(required ? [Validators.required] : []));
+    // Avant la vue, la brique localité n'a pas encore créé ses champs : elle lira elle-même
+    // les validateurs posés ci-dessus.
+    if (this._viewReady) {
+      this._localityRef()?.refreshValidators();
+    }
   }
 
   private _applyValueToFields(value: Partial<IAddressValue>) {
@@ -268,6 +308,7 @@ export class InputAddressComponent
       zipCode: getComponent('postal_code'),
     });
     this._updateValueFromInputs();
+    this._syncRequirement();
     const searchInput = this.googleSearchInput()?.nativeElement;
     if (searchInput) {
       searchInput.value = '';

@@ -3,7 +3,11 @@
 .menu-panel {
   width: 100%;
   box-sizing: border-box;
-  background: common.get-var(neutral, white);
+  // Le panneau vit dans l'overlay CDK, hors de tout conteneur thématisé : il porte lui-même son
+  // fond et sa couleur. Jetons `components.popover` quand le thème les définit (thème sombre) ;
+  // à défaut, le rendu historique — fond `neutral.white`, couleur héritée.
+  background: var(--ta-components-popover-background, #{common.get-var(neutral, white)});
+  color: var(--ta-components-popover-color, inherit);
   border-radius: common.get-var(radius, rounded);
   box-shadow: common.get-var(shadow, black, md);
   overflow-y: auto;

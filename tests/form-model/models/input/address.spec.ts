@@ -27,6 +27,40 @@ describe('InputAddress', () => {
     expect(input.value).toBeNull();
   });
 
+  it('should not be optional by default', () => {
+    expect(new InputAddress({ key: 'address' }).optional).toBeFalse();
+    expect(new InputAddress({ key: 'address', optional: false }).optional).toBeFalse();
+  });
+
+  it('should be optional on request', () => {
+    expect(new InputAddress({ key: 'address', optional: true }).optional).toBeTrue();
+  });
+
+  describe('isEmpty (static)', () => {
+    it('should hold for a missing address', () => {
+      expect(InputAddress.isEmpty(null)).toBeTrue();
+      expect(InputAddress.isEmpty(undefined)).toBeTrue();
+      expect(InputAddress.isEmpty({})).toBeTrue();
+    });
+
+    // Le composant sème le pays par défaut : il ne fait pas une adresse commencée.
+    it('should ignore the country and the geographic marks', () => {
+      expect(InputAddress.isEmpty({ country: 'BE', latitude: 50.8, longitude: 4.3, placeId: 'abc' })).toBeTrue();
+    });
+
+    it('should ignore blank parts', () => {
+      expect(InputAddress.isEmpty({ city: '', floor: ' ', number: null, street: '  ', zipCode: '' })).toBeTrue();
+    });
+
+    it('should fail as soon as one part is filled', () => {
+      expect(InputAddress.isEmpty({ street: 'Rue du Test' })).toBeFalse();
+      expect(InputAddress.isEmpty({ number: '12' })).toBeFalse();
+      expect(InputAddress.isEmpty({ floor: '2' })).toBeFalse();
+      expect(InputAddress.isEmpty({ zipCode: '1050' })).toBeFalse();
+      expect(InputAddress.isEmpty({ city: 'Ixelles' })).toBeFalse();
+    });
+  });
+
   describe('EAddressValues enum', () => {
     it('should have all address field keys', () => {
       expect(EAddressValues.city).toBe('city');

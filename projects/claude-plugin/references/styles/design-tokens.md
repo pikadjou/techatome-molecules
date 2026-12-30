@@ -169,6 +169,7 @@ Chaque composant a sa map dans `_vars.scss` : c'est là qu'on ajoute un espaceme
 | `common.get-var(components, lightbox, background\|scrim\|scrim-hover\|thumb-gradient\|text-shadow)`                          | Visionneuse plein écran — scène dérivée de `brand 900`                    |
 | `common.get-var(components, lightbox, max-width\|control-size\|control-size-mobile\|key-size\|thumb-width\|thumb-height)`    | Tailles de la visionneuse                                                 |
 | `common.get-var(components, header, background\|color\|padding-vertical\|padding-horizontal)`                                | Bandeau de marque (en-tête, modale `tone="brand"`)                        |
+| `--ta-components-popover-background`, `--ta-components-popover-color`                                                        | Panneau de `ta-overlay-panel` (listes de choix, communes). **Facultatifs**, absents de `_vars.scss` : un thème les pose par `apply-theme((components: (popover: (background: …, color: …))))` ; à défaut, fond `neutral.white` et couleur héritée |
 | `common.get-var(components, button, radius\|padding-vertical\|padding-horizontal)`                                           | Bouton                                                                    |
 | `common.get-var(components, chip, …)`, `(components, segment, …)`, `(components, badge, …)`                                  | Chip, segment, badge                                                      |
 
