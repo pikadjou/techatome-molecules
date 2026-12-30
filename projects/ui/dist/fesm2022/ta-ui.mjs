@@ -12102,7 +12102,7 @@ var TaDefaultPanelComponent = class TaDefaultPanelComponent {
 			host: { styleAttribute: "display: block; width: 100%;" },
 			ngImport: i0,
 			template: "<div class=\"menu-panel\" [style.max-height.px]=\"this.maxHeight\">\n  @if (this.templateRef) {\n  <ng-container [ngTemplateOutlet]=\"this.templateRef\"></ng-container>\n  } @else {\n  <ng-template>\n    Ceci est le template par defaut. Il faut renseigner un template.\n  </ng-template>\n  }\n</div>\n",
-			styles: [".menu-panel{width:100%;box-sizing:border-box;background:var(--ta-neutral-white);border-radius:var(--ta-radius-rounded);box-shadow:var(--ta-shadow-black-md);overflow-y:auto}.custom-panel-header{flex:0 0 auto;padding:var(--ta-space-md);border-bottom:1px solid var(--ta-neutral-200)}.custom-panel-content{flex:1 1 auto;overflow-y:auto;padding:var(--ta-space-md)}.custom-panel-cta{flex:0 0 auto;padding:var(--ta-space-md);border-top:1px solid var(--ta-neutral-200);background:var(--ta-neutral-white)}\n"],
+			styles: [".menu-panel{width:100%;box-sizing:border-box;background:var(--ta-components-popover-background, var(--ta-neutral-white));color:var(--ta-components-popover-color, inherit);border-radius:var(--ta-radius-rounded);box-shadow:var(--ta-shadow-black-md);overflow-y:auto}.custom-panel-header{flex:0 0 auto;padding:var(--ta-space-md);border-bottom:1px solid var(--ta-neutral-200)}.custom-panel-content{flex:1 1 auto;overflow-y:auto;padding:var(--ta-space-md)}.custom-panel-cta{flex:0 0 auto;padding:var(--ta-space-md);border-top:1px solid var(--ta-neutral-200);background:var(--ta-neutral-white)}\n"],
 			dependencies: [{
 				kind: "ngmodule",
 				type: CommonModule
@@ -12131,7 +12131,7 @@ i0.ɵɵngDeclareClassMetadata({
 			host: { style: "display: block; width: 100%;" },
 			imports: [CommonModule],
 			template: "<div class=\"menu-panel\" [style.max-height.px]=\"this.maxHeight\">\n  @if (this.templateRef) {\n  <ng-container [ngTemplateOutlet]=\"this.templateRef\"></ng-container>\n  } @else {\n  <ng-template>\n    Ceci est le template par defaut. Il faut renseigner un template.\n  </ng-template>\n  }\n</div>\n",
-			styles: [".menu-panel{width:100%;box-sizing:border-box;background:var(--ta-neutral-white);border-radius:var(--ta-radius-rounded);box-shadow:var(--ta-shadow-black-md);overflow-y:auto}.custom-panel-header{flex:0 0 auto;padding:var(--ta-space-md);border-bottom:1px solid var(--ta-neutral-200)}.custom-panel-content{flex:1 1 auto;overflow-y:auto;padding:var(--ta-space-md)}.custom-panel-cta{flex:0 0 auto;padding:var(--ta-space-md);border-top:1px solid var(--ta-neutral-200);background:var(--ta-neutral-white)}\n"]
+			styles: [".menu-panel{width:100%;box-sizing:border-box;background:var(--ta-components-popover-background, var(--ta-neutral-white));color:var(--ta-components-popover-color, inherit);border-radius:var(--ta-radius-rounded);box-shadow:var(--ta-shadow-black-md);overflow-y:auto}.custom-panel-header{flex:0 0 auto;padding:var(--ta-space-md);border-bottom:1px solid var(--ta-neutral-200)}.custom-panel-content{flex:1 1 auto;overflow-y:auto;padding:var(--ta-space-md)}.custom-panel-cta{flex:0 0 auto;padding:var(--ta-space-md);border-top:1px solid var(--ta-neutral-200);background:var(--ta-neutral-white)}\n"]
 		}]
 	}],
 	ctorParameters: () => [{

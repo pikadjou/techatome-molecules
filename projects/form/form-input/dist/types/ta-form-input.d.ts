@@ -341,11 +341,10 @@ export declare class WysiswygComponent extends TaAbstractInputComponent<InputWys
 export declare class InputPhoneComponent extends TaAbstractInputComponent<InputPhone> {
   phoneInput: import("@angular/core").Signal<ElementRef<HTMLInputElement>>;
   readonly isReady: import("@angular/core").WritableSignal<boolean>;
+  private _destroyed;
   private _iti?;
-  private _stylesheetReady$?;
   private _syncingFromControl;
   private _validator?;
-  ngOnInit(): void;
   ngAfterViewInit(): void;
   private _initPhoneInput;
   ngOnDestroy(): void;

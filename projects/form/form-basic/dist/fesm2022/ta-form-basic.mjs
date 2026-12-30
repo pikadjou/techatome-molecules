@@ -11,7 +11,7 @@ import { ButtonComponent, LinkComponent, LoaderComponent, TextComponent, TitleCo
 import { Culture, StopPropagationDirective, TaAddressLookupService, TaBaseComponent, extractEnum, getCountryList, isNonNullable, resolveCountryCode, toArray } from "@ta/utils";
 import { CheckboxComponent, ComponentInputComponent, CultureComponent, DatePickerComponent, DropdownComponent, FormLabelComponent, InputChoicesComponent, InputImageComponent, InputImagesComponent, InputLogoComponent, InputPhoneComponent, InputSchemaComponent, LabelComponent, RadioComponent, RangeSliderComponent, RatingComponent, SliderComponent, SwitchComponent, TaAbstractInputComponent, TextBoxComponent, TextareaComponent, TimePickerComponent, ToggleComponent, UploadComponent, WysiswygComponent } from "@ta/form-input";
 import { TranslateService } from "@ngx-translate/core";
-import { InputChoices, InputLocality, InputTextBox } from "@ta/form-model";
+import { InputAddress, InputChoices, InputLocality, InputTextBox } from "@ta/form-model";
 import { FontIconComponent, LocalIconComponent } from "@ta/icons";
 import * as i1$1 from "@angular/material/menu";
 import { MatMenuModule } from "@angular/material/menu";
@@ -109,6 +109,10 @@ var InputLocalityComponent = class InputLocalityComponent extends TaAbstractInpu
 	ngOnDestroy() {
 		this._fields().forEach((field) => field.destroy());
 		super.ngOnDestroy();
+	}
+	refreshValidators() {
+		const validators = this.input().validators;
+		this._fields().forEach((field) => field.setValidators(validators));
 	}
 	onChoicesChanged() {
 		if (this._isApplyingValue) return;
@@ -248,6 +252,7 @@ var InputAddressComponent = class InputAddressComponent extends TaAbstractInputC
 	constructor() {
 		super();
 		this.googleSearchInput = viewChild("googleSearchInput", ...ngDevMode ? [{ debugName: "googleSearchInput" }] : /* istanbul ignore next */ []);
+		this._localityRef = viewChild(InputLocalityComponent, ...ngDevMode ? [{ debugName: "_localityRef" }] : /* istanbul ignore next */ []);
 		this._countryItemTpl = viewChild.required("countryItemTpl", ...ngDevMode ? [{ debugName: "_countryItemTpl" }] : /* istanbul ignore next */ []);
 		this.searchEnabled = signal(false, ...ngDevMode ? [{ debugName: "searchEnabled" }] : /* istanbul ignore next */ []);
 		this.complementInput = new InputTextBox({
@@ -273,6 +278,8 @@ var InputAddressComponent = class InputAddressComponent extends TaAbstractInputC
 		};
 		this._isApplyingValue = false;
 		this._locality = null;
+		this._partsRequired = true;
+		this._viewReady = false;
 		TaTranslationForm.getInstance();
 		this.countryInput = new InputChoices({
 			key: "displayCountry",
@@ -309,11 +316,13 @@ var InputAddressComponent = class InputAddressComponent extends TaAbstractInputC
 		const value = this.input().value;
 		if (value) this._applyValueToFields(value);
 		else this._updateValueFromInputs();
+		this._syncRequirement();
 		this._currentCountry = this.countryInput.value?.[0] ?? null;
 		this._country$.next(this._currentCountry ?? DEFAULT_COUNTRY);
 	}
 	ngAfterViewInit() {
 		super.ngAfterViewInit();
+		this._viewReady = true;
 		if (this.searchEnabled()) this._bindAutocomplete(this.googleSearchInput()?.nativeElement);
 		queueMicrotask(() => this._refreshValidity());
 		const control = this.input().formControl;
@@ -336,6 +345,7 @@ var InputAddressComponent = class InputAddressComponent extends TaAbstractInputC
 			this._country$.next(country ?? "");
 		}
 		this._updateValueFromInputs();
+		this._syncRequirement();
 		this._refreshValidity();
 	}
 	onLocalityChanged(value) {
@@ -347,10 +357,30 @@ var InputAddressComponent = class InputAddressComponent extends TaAbstractInputC
 			placeId: null
 		};
 		this._updateValueFromInputs();
+		this._syncRequirement();
 		this._refreshValidity();
 	}
 	_refreshValidity() {
-		this.input().formControl?.setErrors(this.detailsInputs.some((i) => i.formControl?.invalid ?? false) ? { invalid: true } : null);
+		const control = this.input().formControl;
+		if (!control) return;
+		const partsError = this.detailsInputs.some((i) => i.formControl?.invalid ?? false) ? { invalid: true } : null;
+		if (!this.input().optional) {
+			control.setErrors(partsError);
+			return;
+		}
+		const ownErrors = control.validator ? control.validator(control) : null;
+		control.setErrors(ownErrors || partsError ? {
+			...ownErrors,
+			...partsError
+		} : null);
+	}
+	_syncRequirement() {
+		if (!this.input().optional) return;
+		const required = !InputAddress.isEmpty(this.input().value);
+		if (required === this._partsRequired) return;
+		this._partsRequired = required;
+		[this.streetInput, this.localityInput].forEach((part) => part.setValidators(required ? [Validators.required] : []));
+		if (this._viewReady) this._localityRef()?.refreshValidators();
 	}
 	_applyValueToFields(value) {
 		this._geo = {
@@ -405,6 +435,7 @@ var InputAddressComponent = class InputAddressComponent extends TaAbstractInputC
 			zipCode: getComponent("postal_code")
 		});
 		this._updateValueFromInputs();
+		this._syncRequirement();
 		const searchInput = this.googleSearchInput()?.nativeElement;
 		if (searchInput) searchInput.value = "";
 	}
@@ -456,19 +487,29 @@ var InputAddressComponent = class InputAddressComponent extends TaAbstractInputC
 			type: InputAddressComponent,
 			isStandalone: true,
 			selector: "ta-input-address",
-			viewQueries: [{
-				propertyName: "googleSearchInput",
-				first: true,
-				predicate: ["googleSearchInput"],
-				descendants: true,
-				isSignal: true
-			}, {
-				propertyName: "_countryItemTpl",
-				first: true,
-				predicate: ["countryItemTpl"],
-				descendants: true,
-				isSignal: true
-			}],
+			viewQueries: [
+				{
+					propertyName: "googleSearchInput",
+					first: true,
+					predicate: ["googleSearchInput"],
+					descendants: true,
+					isSignal: true
+				},
+				{
+					propertyName: "_localityRef",
+					first: true,
+					predicate: InputLocalityComponent,
+					descendants: true,
+					isSignal: true
+				},
+				{
+					propertyName: "_countryItemTpl",
+					first: true,
+					predicate: ["countryItemTpl"],
+					descendants: true,
+					isSignal: true
+				}
+			],
 			usesInheritance: true,
 			ngImport: i0,
 			template: "<ta-form-label [input]=\"this.input()\"></ta-form-label>\n\n<div class=\"address-form flex-column g-space-md\">\n  @if (this.searchEnabled()) {\n    <div class=\"address-search\">\n      <ta-font-icon class=\"address-search__icon\" name=\"search\" type=\"sm\"></ta-font-icon>\n      <input\n        #googleSearchInput\n        class=\"address-search__input\"\n        type=\"text\"\n        autocomplete=\"off\"\n        [placeholder]=\"'form.address.search-google' | translate\"\n      />\n    </div>\n    <span class=\"address-search__hint\">{{ 'form.address.search-hint' | translate }}</span>\n  }\n\n  <div class=\"grid g-space-sm\">\n    <div class=\"one-half mobile-full\">\n      <ta-input-textbox\n        [input]=\"this.streetInput\"\n        [standalone]=\"true\"\n        (valueChanged)=\"this.onSubInputChanged()\"\n      ></ta-input-textbox>\n    </div>\n    <div class=\"one-fourth mobile-one-half\">\n      <ta-input-textbox\n        [input]=\"this.numberInput\"\n        [standalone]=\"true\"\n        (valueChanged)=\"this.onSubInputChanged()\"\n      ></ta-input-textbox>\n    </div>\n    <div class=\"one-fourth mobile-one-half\">\n      <ta-input-textbox\n        [input]=\"this.complementInput\"\n        [standalone]=\"true\"\n        (valueChanged)=\"this.onSubInputChanged()\"\n      ></ta-input-textbox>\n    </div>\n\n    <div class=\"full\">\n      <ta-input-locality\n        [input]=\"this.localityInput\"\n        [standalone]=\"true\"\n        (valueChanged)=\"this.onLocalityChanged($event)\"\n      ></ta-input-locality>\n    </div>\n\n    <div class=\"full\">\n      <ta-input-choices\n        [input]=\"this.countryInput\"\n        [standalone]=\"true\"\n        (valueChanged)=\"this.onSubInputChanged()\"\n      ></ta-input-choices>\n    </div>\n  </div>\n</div>\n\n<ng-template #countryItemTpl let-item=\"item\">\n  <span class=\"locality-option\">{{ item.name }}</span>\n</ng-template>\n",
@@ -541,6 +582,10 @@ i0.ɵɵngDeclareClassMetadata({
 		googleSearchInput: [{
 			type: i0.ViewChild,
 			args: ["googleSearchInput", { isSignal: true }]
+		}],
+		_localityRef: [{
+			type: i0.ViewChild,
+			args: [i0.forwardRef(() => InputLocalityComponent), { isSignal: true }]
 		}],
 		_countryItemTpl: [{
 			type: i0.ViewChild,

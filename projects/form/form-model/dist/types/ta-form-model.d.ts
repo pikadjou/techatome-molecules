@@ -60,7 +60,6 @@ export declare class InputBase<T> implements IInputBase<T> {
   type: string;
   message: string;
   controlType: string;
-  validators: ValidatorFn[];
   formControl?: AbstractControl;
   class: string;
   children: (InputBase<any> | InputLabel)[];
@@ -70,9 +69,17 @@ export declare class InputBase<T> implements IInputBase<T> {
   changeValue$: Subject<T | null>;
   protected _value: import("@angular/core").WritableSignal<T | null>;
   private _isVisible;
+  private _validators;
   protected _subscriberHandler: SubscriberHandler;
   get value(): T | null;
   set value(value: T | null);
+  /**
+   * Validateurs du champ. Portés par un signal : les remplacer après coup redemande le rendu
+   * des gabarits qui les lisent (marque d'obligation du libellé). Le contrôle déjà créé, lui,
+   * ne suit pas tout seul : passer par `setValidators()` pour l'aligner.
+   */
+  get validators(): ValidatorFn[];
+  set validators(validators: ValidatorFn[]);
   constructor(options?: IInputBase<any>);
   createFormControl(group?: FormGroup): void;
   /**
@@ -81,6 +88,12 @@ export declare class InputBase<T> implements IInputBase<T> {
    * saisie intermédiaire comme « 1. » écrasée).
    */
   protected syncFromControl(value: T | null): void;
+  /**
+   * Remplace les validateurs du champ, contrôle compris, puis signale le nouveau statut —
+   * sans rejouer `valueChanges` : la valeur n'a pas bougé, seuls les affichages d'erreur
+   * et de marque d'obligation doivent suivre.
+   */
+  setValidators(validators: ValidatorFn[]): void;
   launchChangeValue(): void;
   disable(): void;
   setReadonly(value: boolean): void;
@@ -448,13 +461,27 @@ export type IPostalAddress = Partial<IAddressValue> & {
   zipCode: string;
 };
 export interface IInputAddress extends IInputBase<Partial<IAddressValue>> {
+  /**
+   * Adresse facultative : laissée entièrement vide, elle est valide et ses sous-champs
+   * n'affichent pas leur marque d'obligation ; dès qu'une partie est saisie, la rue et la
+   * commune redeviennent requises. Le pays, semé par défaut, ne compte pas comme une saisie.
+   * Les validateurs posés sur le champ lui-même restent alors actifs (« complète ou vide »).
+   * `false` à défaut : la rue et la commune sont toujours exigées.
+   */
+  optional?: boolean;
   /** Codes pays ISO alpha-2 à mettre en évidence en tête de liste (ex. ['BE', 'FR']). */
   priorityCountries?: string[];
 }
 export declare class InputAddress extends InputBase<Partial<IAddressValue>> {
   controlType: string;
+  optional: boolean;
   priorityCountries: string[];
   constructor(options?: IInputAddress);
+  /**
+   * Aucune partie de l'adresse n'est saisie ? Le pays ne compte pas — le composant le sème
+   * par défaut — ni les repères géographiques, qui n'existent pas sans adresse.
+   */
+  static isEmpty(address: Partial<IAddressValue> | null | undefined): boolean;
   /**
    * Valeur brute du formulaire → adresse normalisée.
    *

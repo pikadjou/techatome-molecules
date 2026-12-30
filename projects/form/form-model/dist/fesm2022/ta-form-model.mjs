@@ -35,9 +35,16 @@ var InputBase = class InputBase {
 		this._value.set(value);
 		this.formControl?.setValue(value);
 	}
+	get validators() {
+		return this._validators();
+	}
+	set validators(validators) {
+		this._validators.set(validators);
+	}
 	constructor(options = {}) {
 		this.changeValue$ = new Subject();
 		this._value = signal(null, ...ngDevMode ? [{ debugName: "_value" }] : /* istanbul ignore next */ []);
+		this._validators = signal([], ...ngDevMode ? [{ debugName: "_validators" }] : /* istanbul ignore next */ []);
 		this._subscriberHandler = new SubscriberHandler();
 		if (options.value$) this._subscriberHandler.registerSubscription(options.value$.subscribe({ next: (value) => {
 			if (this.value) return;
@@ -79,6 +86,14 @@ var InputBase = class InputBase {
 	}
 	syncFromControl(value) {
 		this._value.set(value);
+	}
+	setValidators(validators) {
+		this.validators = validators;
+		const control = this.formControl;
+		if (!control) return;
+		control.setValidators(validators);
+		control.updateValueAndValidity({ emitEvent: false });
+		control.setErrors(control.errors);
 	}
 	launchChangeValue() {
 		this.changeValue$.next(this.value);
@@ -441,12 +456,23 @@ var InputAddress = class InputAddress extends InputBase {
 		super(options);
 		this.controlType = "address";
 		this.type = "address";
+		this.optional = options.optional === true;
 		this.priorityCountries = options.priorityCountries ?? [
 			"BE",
 			"FR",
 			"DE",
 			"NL"
 		];
+	}
+	static isEmpty(address) {
+		if (!address) return true;
+		return [
+			address.street,
+			address.number,
+			address.floor,
+			address.zipCode,
+			address.city
+		].every((value) => !InputAddress._trim(value));
 	}
 	static formatAddressForm(data) {
 		if (!data) return null;
