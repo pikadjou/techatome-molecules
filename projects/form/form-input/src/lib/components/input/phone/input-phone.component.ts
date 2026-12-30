@@ -1,11 +1,10 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, ViewEncapsulation, signal, viewChild } from '@angular/core';
 import { ValidatorFn } from '@angular/forms';
 
 import intlTelInput from 'intl-tel-input';
 
 import { InputPhone, phoneValidator } from '@ta/form-model';
 import { LoaderComponent } from '@ta/ui';
-import { loadStylesheet } from '@ta/utils';
 
 import { TaAbstractInputComponent } from '../../abstract.component';
 import { InputLayoutComponent } from '../../input-layout/input-layout.component';
@@ -16,43 +15,48 @@ intlTelInput.attachUtils(() => import('intl-tel-input/utils') as any);
   selector: 'ta-input-phone',
   templateUrl: './input-phone.component.html',
   styleUrl: './input-phone.component.scss',
+  // La feuille d'intl-tel-input est embarquée dans celle du composant, et son DOM ne porte aucun
+  // attribut d'encapsulation : hors encapsulation, chaque règle propre est préfixée par le sélecteur.
+  encapsulation: ViewEncapsulation.None,
   imports: [InputLayoutComponent, LoaderComponent],
 })
 export class InputPhoneComponent extends TaAbstractInputComponent<InputPhone> {
   phoneInput = viewChild.required<ElementRef<HTMLInputElement>>('phoneInput');
 
   public readonly isReady = signal(false);
+  private _destroyed = false;
   private _iti?: ReturnType<typeof intlTelInput>;
-  private _stylesheetReady$?: Promise<void>;
   private _syncingFromControl = false;
   private _validator?: ValidatorFn;
 
-  override ngOnInit() {
-    super.ngOnInit();
-    this._stylesheetReady$ = loadStylesheet(
-      'intl-tel-input-css',
-      'https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.0/build/css/intlTelInput.min.css'
-    );
-  }
-
   override ngAfterViewInit() {
     super.ngAfterViewInit();
-    (this._stylesheetReady$ ?? Promise.resolve()).catch(() => undefined).then(() => this._initPhoneInput());
+    // Hors du cycle courant : l'initialisation ajoute un validateur au contrôle, déjà vérifié.
+    queueMicrotask(() => this._initPhoneInput());
   }
 
   private _initPhoneInput() {
-    this._iti = intlTelInput(this.phoneInput().nativeElement, {
+    // Écran quitté avant l'initialisation : rien à monter sur un champ déjà détruit.
+    if (this._destroyed) {
+      return;
+    }
+    const iti = intlTelInput(this.phoneInput().nativeElement, {
       initialCountry: 'be',
       countryOrder: this.input().preferredCountries as any,
       separateDialCode: true,
     });
+    this._iti = iti;
 
     const control = this.input().formControl;
     if (!control) {
       return;
     }
 
-    this._iti.promise.then(() => {
+    iti.promise.then(() => {
+      // Les utilitaires arrivent en différé : le composant a pu être détruit entre-temps.
+      if (this._destroyed) {
+        return;
+      }
       if (control.value) {
         this._writeFromControl(control.value);
       }
@@ -82,10 +86,13 @@ export class InputPhoneComponent extends TaAbstractInputComponent<InputPhone> {
   }
 
   override ngOnDestroy() {
+    this._destroyed = true;
     if (this._validator) {
       this.input().formControl?.removeValidators(this._validator);
+      this._validator = undefined;
     }
     this._iti?.destroy();
+    this._iti = undefined;
     super.ngOnDestroy();
   }
 
