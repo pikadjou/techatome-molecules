@@ -682,6 +682,12 @@ export interface ITaAnalyticsConfig {
   /** À monter quand ce qui est collecté change : le bandeau redemande l'accord. Défaut : 1. */
   consentVersion?: number;
   /**
+   * Accord acquis sans le demander : pas de bandeau, la mesure démarre aussitôt. Un refus posé
+   * dans les réglages reste respecté. Réservé aux environnements de test, sans vraies personnes :
+   * en production, l'accord doit être demandé. Défaut : `false`.
+   */
+  consentGrantedByDefault?: boolean;
+  /**
    * SHA-256 de l'adresse e-mail (minuscules, sans espaces) des comptes de l'équipe, exclus de
    * la mesure : l'adresse elle-même ne figure jamais dans le code livré aux navigateurs.
    * `node -e "console.log(require('crypto').createHash('sha256').update('adresse').digest('hex'))"`
@@ -774,7 +780,8 @@ export declare const TA_ANALYTICS_LOADER: InjectionToken<() => Promise<PostHog>>
  *  - sans clé de projet (`provideAnalytics` absent ou `key` vide) tout est inerte et aucun
  *    bandeau ne s'affiche ;
  *  - sans consentement, la bibliothèque n'est même pas téléchargée (import dynamique) : rien
- *    n'est déposé sur l'appareil, rien ne part ;
+ *    n'est déposé sur l'appareil, rien ne part (`consentGrantedByDefault` : accord acquis, sans
+ *    bandeau, pour les environnements de test) ;
  *  - suspendue (`suspend(true)` : on agit au nom d'un autre), rien n'est enregistré ;
  *  - sur un appareil de l'équipe (compte interne, `?ph_optout=1`), rien n'est chargé ni envoyé ;
  *  - les textes sensibles et les images sont masqués dans les enregistrements, les adresses
